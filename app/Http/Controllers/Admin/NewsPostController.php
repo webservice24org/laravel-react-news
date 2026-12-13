@@ -726,12 +726,12 @@ class NewsPostController extends Controller
             ->firstOrFail();
 
         $publishedAt = '';
-        if ($newsPost->published_at !== null) {
+        if ($newsPost->published_at) {
             $publishedAt = $newsPost->published_at->toIso8601String();
         }
 
         $featuredImage = '';
-        if ($newsPost->news_thumbnail !== null && $newsPost->news_thumbnail !== '') {
+        if ($newsPost->news_thumbnail) {
             $featuredImage = Storage::url($newsPost->news_thumbnail);
         }
 
