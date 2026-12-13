@@ -125,9 +125,7 @@ class NewsPostController extends Controller
          * Default values
          */
         $user = auth()->user();
-        $isOwnNewsOnly = $user?->can('news.manage.own') && ! $user->can('news.manage.all');
-
-        if ($isOwnNewsOnly) {
+        if ($user && $user->can('news.manage.own') && ! $user->can('news.manage.all')) {
             $validated['user_id'] = $user->getKey();
             $validated['status'] = 'draft';
             $validated['is_active'] = false;
@@ -397,9 +395,7 @@ class NewsPostController extends Controller
         ]);
 
         $user = auth()->user();
-        $isOwnNewsOnly = $user?->can('news.manage.own') && ! $user->can('news.manage.all');
-
-        if ($isOwnNewsOnly) {
+        if ($user && $user->can('news.manage.own') && ! $user->can('news.manage.all')) {
             unset($validated['user_id']);
             $validated['status'] = $newsPost->status;
             $validated['is_active'] = $newsPost->is_active;
