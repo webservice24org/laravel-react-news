@@ -3,7 +3,7 @@ declare function route(
     name: string,
     params?: any
 ): string;
-import { Head, Link, router } from "@inertiajs/react"
+import { Head, Link, router, usePage } from "@inertiajs/react"
 import { MoreHorizontal, Pencil, Power, FilterX, ImageIcon } from "lucide-react"
 import React, { useMemo, useState } from "react"
 import { toast } from "react-hot-toast"
@@ -80,7 +80,14 @@ interface IndexProps {
   authors?: Author[]
 }
 
+interface PermissionPageProps extends Record<string, unknown> {
+  auth?: { permissions?: string[] }
+}
+
 export default function Index({ newsPosts, categories = [], authors = [] }: IndexProps) {
+  const { props } = usePage<PermissionPageProps>()
+  const permissions = props.auth?.permissions ?? []
+  const can = (permission: string) => permissions.includes(permission)
   const [q, setQ] = useState("")
   const [selected, setSelected] = useState<number[]>([])
 
@@ -247,14 +254,18 @@ export default function Index({ newsPosts, categories = [], authors = [] }: Inde
           </div>
 
           <div className="flex items-center gap-2">
-            <BulkDeleteNewsButton
-              ids={selected}
-              onDeleted={() => setSelected([])}
-            />
+            {can("news.posts.delete") && (
+              <BulkDeleteNewsButton
+                ids={selected}
+                onDeleted={() => setSelected([])}
+              />
+            )}
 
-            <Link href={route("admin.news-posts.create")}>
-              <Button type="button">Add New</Button>
-            </Link>
+            {can("news.posts.create") && (
+              <Link href={route("admin.news-posts.create")}>
+                <Button type="button">Add New</Button>
+              </Link>
+            )}
           </div>
         </div>
 
@@ -339,7 +350,7 @@ export default function Index({ newsPosts, categories = [], authors = [] }: Inde
             <TableHeader>
               <TableRow>
                 <TableHead className="w-12 border-r text-center">
-                  <input type="checkbox" checked={allChecked} onChange={toggleAllOnPage} />
+                  {can("news.posts.delete") && <input type="checkbox" checked={allChecked} onChange={toggleAllOnPage} />}
                 </TableHead>
 
                 <TableHead className="w-15 border-r">SL</TableHead>
@@ -367,11 +378,13 @@ export default function Index({ newsPosts, categories = [], authors = [] }: Inde
                   return (
                     <TableRow key={n.id}>
                       <TableCell className="border-r text-center">
-                        <input
-                          type="checkbox"
-                          checked={selected.includes(n.id)}
-                          onChange={() => toggleOne(n.id)}
-                        />
+                        {can("news.posts.delete") && (
+                          <input
+                            type="checkbox"
+                            checked={selected.includes(n.id)}
+                            onChange={() => toggleOne(n.id)}
+                          />
+                        )}
                       </TableCell>
 
                       <TableCell className="text-neutral-600 border-r">{n.id}</TableCell>
@@ -413,7 +426,7 @@ export default function Index({ newsPosts, categories = [], authors = [] }: Inde
                       <TableCell className="border-r text-center">{statusBadge(n.status)}</TableCell>
 
                       <TableCell className="border-r text-center">
-                        <button
+{can("news.posts.publish") ? (                        <button
                           type="button"
                           onClick={() => handleToggleActive(n.id, n.news_title)}
                           className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer transition-colors ${
@@ -424,7 +437,7 @@ export default function Index({ newsPosts, categories = [], authors = [] }: Inde
                         >
                           <span className={`h-1.5 w-1.5 rounded-full ${isActive ? "bg-emerald-500" : "bg-rose-500"}`} />
                           {isActive ? "Active" : "Inactive"}
-                        </button>
+                        </button>) : (isActive ? "Active" : "Inactive")}
                       </TableCell>
 
                       <TableCell className="text-right">
@@ -439,7 +452,7 @@ export default function Index({ newsPosts, categories = [], authors = [] }: Inde
                               align="end"
                               className="w-56"
                           >
-                              <DropdownMenuItem asChild>
+                              {can("news.posts.edit") && (                              <DropdownMenuItem asChild>
                                   <Link
                                       href={route(
                                           "admin.news-posts.edit",
@@ -450,9 +463,9 @@ export default function Index({ newsPosts, categories = [], authors = [] }: Inde
                                       <Pencil className="h-4 w-4" />
                                       Edit
                                   </Link>
-                              </DropdownMenuItem>
+                              </DropdownMenuItem>)}
 
-                              <DropdownMenuItem
+                              {can("news.posts.publish") && (                              <DropdownMenuItem
                                   onClick={() =>
                                       handleToggleActive(
                                           n.id,
@@ -466,10 +479,10 @@ export default function Index({ newsPosts, categories = [], authors = [] }: Inde
                                   {isActive
                                       ? "Inactive"
                                       : "Active"}
-                              </DropdownMenuItem>
+                              </DropdownMenuItem>)}
 
                               {/* Create Social Card */}
-                              <DropdownMenuItem
+                              {can("seo.manage") && (                              <DropdownMenuItem
                                     onClick={() => {
                                         setSocialCardNews(n);
                                         setSocialCardPresetOpen(true);
@@ -478,11 +491,11 @@ export default function Index({ newsPosts, categories = [], authors = [] }: Inde
                                 >
                                     <ImageIcon className="h-4 w-4" />
                                     Create Social Card
-                                </DropdownMenuItem>
+                                </DropdownMenuItem>)}
 
                               <DropdownMenuSeparator />
 
-                              <DropdownMenuItem
+                              {can("news.posts.delete") && (                              <DropdownMenuItem
                                   onSelect={(e) =>
                                       e.preventDefault()
                                   }
@@ -492,7 +505,7 @@ export default function Index({ newsPosts, categories = [], authors = [] }: Inde
                                       id={n.id}
                                       title={n.news_title}
                                   />
-                              </DropdownMenuItem>
+                              </DropdownMenuItem>)}
                           </DropdownMenuContent>
                       </DropdownMenu>
                   </TableCell>
