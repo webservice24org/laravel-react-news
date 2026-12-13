@@ -69,7 +69,6 @@ const mainNavItems: SidebarNavItem[] = [
   },
   {
     title: "User Management",
-      permission: 'users.manage',
     icon: Users,
     items: [
       {
@@ -199,7 +198,6 @@ const mainNavItems: SidebarNavItem[] = [
   },
   {
     title: "Frontend Settings",
-      permission: 'frontend.manage',
     icon: Settings,
     items: [
       {
