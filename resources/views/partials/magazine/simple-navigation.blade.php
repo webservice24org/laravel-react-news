@@ -3,21 +3,25 @@
     @include('partials.magazine.navigation', ['items' => $items])
 </div>
 
-<nav class="w-full lg:hidden" aria-label="বিভাগসমূহ" data-simple-magazine-mobile-navigation>
-    <div class="flex h-14 min-w-0 items-center overflow-hidden rounded-lg bg-red-700 text-white shadow-sm">
-        <details class="relative z-20 h-full shrink-0">
+<nav class="relative w-full lg:hidden" aria-label="বিভাগসমূহ" data-simple-magazine-mobile-navigation>
+    <div class="flex h-14 min-w-0 items-center rounded-lg bg-red-700 text-white shadow-sm">
+        <details class="group h-full shrink-0">
             <summary
                 class="flex h-full w-14 cursor-pointer list-none items-center justify-center border-r border-white/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white [&::-webkit-details-marker]:hidden"
-                aria-label="সব বিভাগ দেখুন" title="সব বিভাগ দেখুন">
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="h-6 w-6 fill-none stroke-current" stroke-width="2"
-                    stroke-linecap="round">
+                aria-label="বিভাগের মেনু খুলুন বা বন্ধ করুন" title="বিভাগের মেনু খুলুন বা বন্ধ করুন">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="h-6 w-6 fill-none stroke-current group-open:hidden"
+                    stroke-width="2" stroke-linecap="round">
                     <path d="M4 6h16M4 12h16M4 18h16"></path>
                 </svg>
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="hidden h-6 w-6 fill-none stroke-current group-open:block"
+                    stroke-width="2" stroke-linecap="round">
+                    <path d="m6 6 12 12M18 6 6 18"></path>
+                </svg>
             </summary>
-            <div class="absolute left-0 top-full z-30 mt-1 max-h-[70vh] w-72 max-w-[85vw] overflow-y-auto rounded-lg border border-neutral-200 bg-white p-2 text-neutral-900 shadow-xl">
-                <ul class="divide-y divide-neutral-100">
+            <div class="absolute left-0 right-0 top-full z-30 max-h-[70vh] overflow-y-auto rounded-b-lg bg-red-700 px-2 py-2 text-white shadow-xl">
+                <ul class="divide-y divide-white/15">
                     @foreach($items as $item)
-                        @include('partials.magazine.navigation-item', ['item' => $item])
+                        @include('partials.magazine.simple-mobile-navigation-item', ['item' => $item])
                     @endforeach
                 </ul>
             </div>
