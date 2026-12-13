@@ -39,6 +39,7 @@ interface CategoryData {
 }
 
 interface Props {
+  canViewAnalytics: boolean
   totalPosts: number
   totalAuthors: number
   totalVisitors: number
@@ -54,6 +55,7 @@ interface Props {
 const timeRanges = ["Daily", "Weekly", "Monthly", "Yearly", "All Time"]
 
 export default function Dashboard({
+  canViewAnalytics,
   totalPosts,
   totalAuthors,
   totalVisitors,
@@ -73,11 +75,13 @@ export default function Dashboard({
 
   // Live visitors simulation / WebSocket hook placeholder
   useEffect(()=>{
+    if (!canViewAnalytics) return;
+
     const interval = setInterval(()=>{
       setLiveVisitors(prev => Math.max(0, prev + Math.floor(Math.random()*10 - 5)))
     },3000)
     return ()=> clearInterval(interval)
-  },[])
+  },[canViewAnalytics])
 
   // Define allowed sort fields
 type PostSortField = 'title' | 'view_count';
@@ -97,6 +101,49 @@ const sortedPosts = [...mostViewedPosts].sort((a, b) => {
 
   return 0; // fallback
 });
+
+  if (!canViewAnalytics) {
+    return (
+      <AppLayout breadcrumbs={[{ title: "Dashboard", href: "/dashboard" }]}>
+        <Head title="Dashboard" />
+        <div className="mx-auto grid w-full max-w-5xl gap-6 px-4 py-8">
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight">Your workspace</h1>
+            <p className="mt-1 text-sm text-muted-foreground">A role-scoped view of your newsroom activity.</p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Card className="text-center">
+              <CardHeader><CardTitle>Your news posts</CardTitle></CardHeader>
+              <CardContent><p className="text-3xl font-bold">{totalPosts}</p></CardContent>
+            </Card>
+            <Card className="text-center">
+              <CardHeader><CardTitle>Posts shown here</CardTitle></CardHeader>
+              <CardContent><p className="text-3xl font-bold">{mostViewedPosts.length}</p></CardContent>
+            </Card>
+          </div>
+
+          <Card>
+            <CardHeader><CardTitle>Your recent posts</CardTitle></CardHeader>
+            <CardContent>
+              {sortedPosts.length ? (
+                <div className="space-y-3">
+                  {sortedPosts.map((post) => (
+                    <div key={post.id} className="flex items-center justify-between gap-4 rounded-lg border p-3">
+                      <span className="font-medium">{post.title}</span>
+                      <span className="shrink-0 text-sm text-muted-foreground">{post.view_count} views</span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-sm text-muted-foreground">No posts are available for your account yet.</p>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      </AppLayout>
+    )
+  }
 
   // Map config
   const geoUrl = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json"
