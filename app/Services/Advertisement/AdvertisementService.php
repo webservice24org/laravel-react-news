@@ -97,23 +97,52 @@ class AdvertisementService
 
     public function shared(): array
     {
-        return [
-
-            'header' => $this->byName('header'),
-
-            'global_header_bottom' => $this->byName('Global Header Bottom'),
-
-            'single_news_below_article' => $this->byName('Single Page Below Article'),
-
-            'sidebar_top' => $this->byName('Home Right Sidebar One'),
-
-            'global_sidebar_one' => $this->byName('Global Sidebar One'),
-
-            'global_sidebar_two' => $this->byName('Global Sidebar Two'),
-
-            'footer' => $this->byName('Global Before Footer'),
-
+        $placements = [
+            'header' => 'header',
+            'global_header_bottom' => 'Global Header Bottom',
+            'single_news_below_article' => 'Single Page Below Article',
+            'sidebar_top' => 'Home Right Sidebar One',
+            'global_sidebar_one' => 'Global Sidebar One',
+            'global_sidebar_two' => 'Global Sidebar Two',
+            'footer' => 'Global Before Footer',
         ];
+
+        $ads = Advertisement::query()
+            ->where('status', true)
+            ->whereIn('ad_name', array_values($placements))
+            ->orderBy('id')
+            ->get()
+            ->unique('ad_name')
+            ->keyBy('ad_name');
+
+        $shared = [];
+        foreach ($placements as $key => $name) {
+            $shared[$key] = $ads->get($name);
+        }
+
+        return $shared;
+    }
+
+    /**
+     * Load global homepage placements together instead of issuing one query per slot.
+     *
+     * @param  list<string>  $names
+     * @return array<string, Advertisement>
+     */
+    public function homeSections(array $names): array
+    {
+        if ($names === []) {
+            return [];
+        }
+
+        return Advertisement::active()
+            ->where('is_global', true)
+            ->whereIn('ad_name', array_values(array_unique($names)))
+            ->orderBy('id')
+            ->get()
+            ->unique('ad_name')
+            ->keyBy('ad_name')
+            ->all();
     }
 
     public function homeSection(string $adName, ?int $categoryId = null): ?Advertisement

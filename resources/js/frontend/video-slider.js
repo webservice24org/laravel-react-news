@@ -6,7 +6,7 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
-document.addEventListener('DOMContentLoaded', () => {
+const initializeVideoSliders = () => {
     document.querySelectorAll(".homepage-video-slider").forEach((slider) => {
         new Swiper(slider, {
             modules: [Navigation, Pagination, Autoplay],
@@ -38,4 +38,10 @@ document.addEventListener('DOMContentLoaded', () => {
             },
         });
     });
-});
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeVideoSliders, { once: true });
+} else {
+    initializeVideoSliders();
+}

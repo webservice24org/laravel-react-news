@@ -19,26 +19,32 @@ class BaseFrontendController extends Controller
     /**
      * Shared frontend data.
      */
-    protected function sharedData(): array
+    protected function sharedData(array $provided = [], bool $includeSidebarNews = true): array
     {
-        return [
+        $data = [];
 
-            'latestNews' => $this->newsService->latest(8),
+        if ($includeSidebarNews && ! array_key_exists('latestNews', $provided)) {
+            $data['latestNews'] = $this->newsService->latest(8);
+        }
 
-            'mostViewedNews' => $this->newsService->mostViewed(8),
+        if ($includeSidebarNews && ! array_key_exists('mostViewedNews', $provided)) {
+            $data['mostViewedNews'] = $this->newsService->mostViewed(8);
+        }
 
-            'ads' => $this->advertisementService->shared(),
+        if (! array_key_exists('ads', $provided)) {
+            $data['ads'] = $this->advertisementService->shared();
+        }
 
-        ];
+        return $data;
     }
 
     /**
-     * Merge shared frontend data with page-specific data.
+     * Merge shared frontend data with page-specific data without repeating queries.
      */
-    protected function frontend(array $data = []): array
+    protected function frontend(array $data = [], bool $includeSidebarNews = true): array
     {
         return array_merge(
-            $this->sharedData(),
+            $this->sharedData($data, $includeSidebarNews),
             $data
         );
     }

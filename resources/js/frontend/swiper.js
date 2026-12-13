@@ -1,4 +1,7 @@
 import Swiper from 'swiper';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 import { Navigation, Pagination, Scrollbar } from 'swiper/modules';
 
 const swiper = new Swiper('.swiper:not(.homepage-video-slider)', {

@@ -165,7 +165,7 @@ class NewsService
         }
 
         return NewsPost::query()
-            ->with(['categories', 'author'])
+            ->select(['id', 'slug', 'news_title', 'news_thumbnail', 'published_at', 'view_count'])
             ->where('status', 'published')
             ->where('is_active', true)
             ->where('id', '!=', $news->id)
@@ -180,6 +180,7 @@ class NewsService
     public function previous(NewsPost $news): ?NewsPost
     {
         return NewsPost::query()
+            ->select(['id', 'slug', 'news_title'])
             ->where('status', 'published')
             ->where('is_active', true)
             ->where('id', '<', $news->id)
@@ -190,6 +191,7 @@ class NewsService
     public function next(NewsPost $news): ?NewsPost
     {
         return NewsPost::query()
+            ->select(['id', 'slug', 'news_title'])
             ->where('status', 'published')
             ->where('is_active', true)
             ->where('id', '>', $news->id)
@@ -218,9 +220,34 @@ class NewsService
     |--------------------------------------------------------------------------
     */
 
+    public function latestForSidebar(int $limit = 5, ?int $excludeId = null)
+    {
+        return NewsPost::query()
+            ->select(['id', 'slug', 'news_title', 'news_thumbnail', 'published_at', 'view_count'])
+            ->when($excludeId, fn ($query) => $query->where('id', '!=', $excludeId))
+            ->published()
+            ->where('is_active', true)
+            ->latest('published_at')
+            ->take($limit)
+            ->get();
+    }
+
+    public function mostViewedForSidebar(int $limit = 5, ?int $excludeId = null)
+    {
+        return NewsPost::query()
+            ->select(['id', 'slug', 'news_title', 'news_thumbnail', 'published_at', 'view_count'])
+            ->when($excludeId, fn ($query) => $query->where('id', '!=', $excludeId))
+            ->published()
+            ->where('is_active', true)
+            ->orderByDesc('view_count')
+            ->take($limit)
+            ->get();
+    }
+
     public function latest(int $limit = 5, ?int $excludeId = null)
     {
         return NewsPost::query()
+            ->select(['id', 'user_id', 'slug', 'news_title', 'news_thumbnail', 'published_at', 'view_count'])
             ->with('categories')
             ->when($excludeId, function ($query) use ($excludeId) {
                 $query->where('id', '!=', $excludeId);
@@ -235,6 +262,7 @@ class NewsService
     public function mostViewed(int $limit = 5, ?int $excludeId = null)
     {
         return NewsPost::query()
+            ->select(['id', 'user_id', 'slug', 'news_title', 'news_thumbnail', 'published_at', 'view_count'])
             ->with('categories')
             ->when($excludeId, function ($query) use ($excludeId) {
                 $query->where('id', '!=', $excludeId);
@@ -255,7 +283,7 @@ class NewsService
     public function categoryArchive(Category $category, int $perPage = 12)
     {
         return NewsPost::query()
-            ->with(['categories', 'author'])
+            ->select(['id', 'slug', 'news_title', 'news_thumbnail', 'published_at'])
             ->where('status', 'published')
             ->where('is_active', true)
             ->whereHas('categories', function ($query) use ($category) {
@@ -268,7 +296,7 @@ class NewsService
     public function subCategoryArchive(SubCategory $subCategory, int $perPage = 12)
     {
         return NewsPost::query()
-            ->with(['categories', 'author'])
+            ->select(['id', 'slug', 'news_title', 'news_thumbnail', 'published_at'])
             ->where('status', 'published')
             ->where('is_active', true)
             ->whereHas('subCategories', function ($query) use ($subCategory) {

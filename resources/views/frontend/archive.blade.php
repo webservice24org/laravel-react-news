@@ -44,6 +44,7 @@
                         'news'=>$item,
                         'showExcerpt'=>false,
                         'showDate'=>false,
+                        'eager'=>$loop->first,
                         'cardClass'=>'shadow-sm',
                         'titleClass'=>'hover:text-red-600 transition p-3'
                     ])

@@ -25,12 +25,12 @@ class NewsController extends BaseFrontendController
                 'news' => $news,
                 'comments' => $comments,
 
-                'latestNews' => $this->newsService->latest(
+                'latestNews' => $this->newsService->latestForSidebar(
                     6,
                     $news->id
                 ),
 
-                'mostViewedNews' => $this->newsService->mostViewed(
+                'mostViewedNews' => $this->newsService->mostViewedForSidebar(
                     6,
                     $news->id
                 ),

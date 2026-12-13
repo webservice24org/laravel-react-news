@@ -3,6 +3,7 @@
 
     'showCategory' => false,
     'showExcerpt' => true,
+    'eager' => false,
     'showDate' => true,
     'contentClass' => 'p-4',
 
@@ -19,7 +20,7 @@
 
 
 @php
-    $category = $news->categories->first();
+    $category = $showCategory ? $news->categories->first() : null;
 @endphp
 
 <article class="group {{ $cardClass }}">
@@ -31,7 +32,9 @@
             <img
                 src="{{ news_thumbnail($news->news_thumbnail) }}"
                 alt="{{ $news->news_title }}"
-                loading="lazy"
+                loading="{{ $eager ? 'eager' : 'lazy' }}"
+                decoding="async"
+                @if($eager) fetchpriority="high" @endif
                 class="aspect-16/10 w-full object-cover"
             >
 
