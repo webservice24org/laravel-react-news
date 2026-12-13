@@ -40,7 +40,7 @@ class FrontendHeaderRenderingTest extends TestCase
 
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('Main navigation', false);
+            ->assertSee('Toggle menu', false);
     }
 
     public function test_design_two_renders_on_homepage(): void
@@ -127,23 +127,22 @@ class FrontendHeaderRenderingTest extends TestCase
             resource_path('views/partials/headers/design-2.blade.php')
         );
 
+        $homepage = file_get_contents(
+            resource_path('views/frontend/home.blade.php')
+        );
+
         $this->assertIsString($dispatcher);
         $this->assertIsString($designOne);
         $this->assertIsString($designTwo);
+        $this->assertIsString($homepage);
 
         $this->assertSame(
             1,
-            substr_count($dispatcher, 'global_header_bottom')
+            substr_count($homepage, 'global_header_bottom')
         );
 
-        $this->assertStringNotContainsString(
-            'global_header_bottom',
-            $designOne
-        );
-
-        $this->assertStringNotContainsString(
-            'global_header_bottom',
-            $designTwo
-        );
+        $this->assertStringNotContainsString('global_header_bottom', $dispatcher);
+        $this->assertStringNotContainsString('global_header_bottom', $designOne);
+        $this->assertStringNotContainsString('global_header_bottom', $designTwo);
     }
 }
