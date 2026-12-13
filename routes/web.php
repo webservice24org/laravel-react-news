@@ -43,6 +43,7 @@ use App\Http\Controllers\Frontend\FrontCategoryController;
 use App\Http\Controllers\Frontend\FrontPageController;
 use App\Http\Controllers\Frontend\FrontTagController;
 use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Frontend\MagazineEditionPageController;
 use App\Http\Controllers\Frontend\NewsCommentController;
 use App\Http\Controllers\Frontend\NewsController;
 use App\Http\Controllers\Frontend\PublicNewsCommentController;
@@ -52,11 +53,12 @@ use App\Http\Controllers\Frontend\SectionController;
 use App\Http\Controllers\Frontend\VideoController;
 use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Middleware\EnsureActiveAdminAccount;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/magazine/editions/{editionKey}', [\App\Http\Controllers\Frontend\MagazineEditionPageController::class, 'show'])
+Route::get('/magazine/editions/{editionKey}', [MagazineEditionPageController::class, 'show'])
     ->where('editionKey', '(weekly-[0-9]{4}-w[0-9]{2}|monthly-[0-9]{4}-[0-9]{2})')
     ->name('magazine.editions.show');
 
@@ -87,7 +89,7 @@ Route::middleware(['auth', 'verified'])
 
 Route::middleware(['auth'])->group(function () {
 
-    Route::middleware(['role:Admin', \App\Http\Middleware\EnsureActiveAdminAccount::class])->prefix('admin/')->name('admin.')->group(function () {
+    Route::middleware(['role:Admin', EnsureActiveAdminAccount::class])->prefix('admin/')->name('admin.')->group(function () {
         require __DIR__.'/magazine-admin.php';
 
         Route::get('users', [UserController::class, 'index'])->name('users.index');
