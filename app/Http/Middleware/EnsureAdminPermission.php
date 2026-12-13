@@ -72,7 +72,13 @@ final class EnsureAdminPermission
             $ids = $request->input('ids', []);
             abort_unless(is_array($ids), 403);
             abort_unless(
-                NewsPost::query()->whereIn('id', $ids)->where('user_id', '!=', $user->getKey())->doesntExist(),
+                NewsPost::query()
+                    ->whereIn('id', $ids)
+                    ->where(function ($query) use ($user) {
+                        $query->whereNull('user_id')
+                            ->orWhere('user_id', '!=', $user->getKey());
+                    })
+                    ->doesntExist(),
                 403
             );
         }
