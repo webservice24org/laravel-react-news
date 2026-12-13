@@ -14,7 +14,6 @@ use App\Services\PdfService;
 
 class FrontendController extends Controller
 {
-
     public function show(NewsPost $newsPost)
     {
         $newsPost->load([
@@ -111,8 +110,6 @@ class FrontendController extends Controller
             ->get();
     }
 
-
-
     public function downloadPdf($slug)
     {
         $news = NewsPost::with([
@@ -172,8 +169,6 @@ class FrontendController extends Controller
         ]);
     }
 
-
-
     public function subCategory($categorySlug, $subSlug)
     {
         $category = Category::where('slug', $categorySlug)->firstOrFail();
@@ -208,8 +203,6 @@ class FrontendController extends Controller
             'mostViewedNews' => $mostViewedNews,
         ]);
     }
-
-
 
     public function author($id)
     {
@@ -257,6 +250,5 @@ class FrontendController extends Controller
             'authors' => $authors,
         ]);
     }
-
 
 }
