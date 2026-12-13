@@ -15,7 +15,7 @@ import {
   ChartColumnStacked, UserRound, BookOpen, LayoutGrid, Users, 
    BookText, BookAudio, BrickWall, Tag, Mail, Image, 
   BetweenHorizontalStart, Waypoints, House, LayoutTemplate,
-  Share2
+  Share2, ShieldCheck
 } from 'lucide-react';
 
 //import { NavFooter } from '@/components/nav-footer';
@@ -79,6 +79,13 @@ const mainNavItems: SidebarNavItem[] = [
         routeName: "admin.users.*",
       },
       {
+        title: "Roles & Permissions",
+        permission: 'roles.manage',
+        icon: ShieldCheck,
+        href: route("admin.roles.index"),
+        routeName: "admin.roles.*",
+      },
+      {
         title: "Author Analytics",
       permission: 'analytics.view',
         icon: UserRound,
@@ -93,14 +100,14 @@ const mainNavItems: SidebarNavItem[] = [
     items: [
       {
         title: "News Posts",
-      permission: 'news.manage',
+      permission: 'news.posts.view',
         icon: LayoutGrid,
         href: route("admin.news-posts.index"),
         routeName: "admin.news-posts.index",
       },
       {
         title: "Add News Post",
-      permission: 'news.manage',
+      permission: 'news.posts.create',
         icon: FilePlus,
         href: route("admin.news-posts.create"),
         routeName: "admin.news-posts.create",

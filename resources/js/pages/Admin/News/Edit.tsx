@@ -31,6 +31,8 @@ export default function EditNews({
   upazilas = [],
   unions = [],
   users = [],
+  canPublish = false,
+  canDelete = false,
 }: any) {
   const { data, setData, put, post, processing, errors } = useForm({
     top_title: newsPost.top_title ?? "",
@@ -170,7 +172,7 @@ export default function EditNews({
           <div className="space-y-6 lg:col-span-3">
             <div className="rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
               <SidebarBox title="Publish">
-                <PublishBox data={data} setData={setData} />
+                <PublishBox data={data} setData={setData} canPublish={canPublish} />
 
                 <button
                   type="submit"
@@ -180,13 +182,16 @@ export default function EditNews({
                   {processing ? "Updating..." : "Update News"}
                 </button>
 
-                <DeleteNewsButton
-                  id={newsPost.id}
-                  title={newsPost.news_title}
-                />
+                {canDelete && (
+                  <DeleteNewsButton
+                    id={newsPost.id}
+                    title={newsPost.news_title}
+                  />
+                )}
               </SidebarBox>
             </div>
 
+            {canPublish && (
             <div className="rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
               <SidebarBox title="Publish Date / Archive Date">
                 <input
@@ -197,6 +202,7 @@ export default function EditNews({
                 />
               </SidebarBox>
             </div>
+            )}
 
             <div className="rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
               <SidebarBox title="Location">

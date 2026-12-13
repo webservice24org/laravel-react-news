@@ -25,6 +25,7 @@ use App\Http\Controllers\Admin\NewsCommentModerationController;
 use App\Http\Controllers\Admin\NewsPostController;
 use App\Http\Controllers\Admin\OfficeInfoController;
 use App\Http\Controllers\Admin\PageController;
+use App\Http\Controllers\Admin\RolePermissionController;
 use App\Http\Controllers\Admin\SeoSettingController;
 use App\Http\Controllers\Admin\SocialCardTemplateController;
 use App\Http\Controllers\Admin\SocialConnectionController;
@@ -94,6 +95,9 @@ Route::middleware(['auth'])->group(function () {
 
     Route::middleware([EnsureActiveAdminAccount::class, EnsureAdminPermission::class])->prefix('admin/')->name('admin.')->group(function () {
         require __DIR__.'/magazine-admin.php';
+
+        Route::get('roles', [RolePermissionController::class, 'index'])->name('roles.index');
+        Route::put('roles/{role}/permissions', [RolePermissionController::class, 'update'])->name('roles.permissions.update');
 
         Route::get('users', [UserController::class, 'index'])->name('users.index');
         Route::post('users', [UserController::class, 'store'])->name('users.store');

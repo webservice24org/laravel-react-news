@@ -47,6 +47,7 @@ export default function CreateNews({
   upazilas = [],
   unions = [],
   users = [],
+  canPublish = false,
 }: any) {
   const { data, setData, post, processing, errors, reset } = useForm({
     top_title: "",
@@ -244,7 +245,7 @@ export default function CreateNews({
                 <div className="text-sm font-semibold text-neutral-900 dark:text-white">Publish</div>
               </div>
               <div className="p-4 space-y-4">
-                <PublishBox data={data} setData={setData} />
+                <PublishBox data={data} setData={setData} canPublish={canPublish} />
 
                 {/* Actions (inside publish box) */}
                 <div className="flex items-center justify-between gap-2 pt-2 border-t">
@@ -271,6 +272,7 @@ export default function CreateNews({
               </div>
             </div>
             
+            {canPublish && (
             <div className="rounded border bg-white shadow-sm dark:bg-gray-900">
                 <div className="border-b px-4 py-3">
                   <div className="text-sm font-semibold text-neutral-900 dark:text-white">Publication Date</div>
@@ -300,6 +302,7 @@ export default function CreateNews({
                   </div>
                 </div>
             </div>
+            )}
             {/* LocationSelector */}
             <div className="rounded border bg-white shadow-sm dark:bg-gray-900">
               <div className="border-b px-4 py-3">
