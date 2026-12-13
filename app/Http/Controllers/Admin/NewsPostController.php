@@ -32,7 +32,7 @@ class NewsPostController extends Controller
         $user = auth()->user();
         $newsPostQuery = NewsPost::query();
 
-        if ($user && ! $user->can('news.manage.all')) {
+        if ($user && ! $user->can('news.posts.view.all')) {
             $newsPostQuery->where('user_id', $user->getKey());
         }
 
@@ -62,7 +62,7 @@ class NewsPostController extends Controller
             'districts' => District::where('status', true)->get(['id', 'name', 'division_id']),
             'upazilas' => Upazila::where('status', true)->get(['id', 'name', 'district_id']),
             'unions' => Union::where('status', true)->get(['id', 'name', 'upazila_id']),
-            'users' => auth()->user()?->can('news.manage.all')
+            'users' => auth()->user()?->can('news.posts.view.all')
                 ? User::orderBy('name')->get(['id', 'name', 'email'])
                 : User::query()->whereKey(auth()->id())->get(['id', 'name', 'email']),
 
@@ -125,15 +125,18 @@ class NewsPostController extends Controller
          * Default values
          */
         $user = auth()->user();
-        if ($user && $user->can('news.manage.own') && ! $user->can('news.manage.all')) {
+        if ($user && ! $user->can('news.posts.view.all')) {
             $validated['user_id'] = $user->getKey();
+        } else {
+            $validated['user_id'] = $validated['user_id'] ?? auth()->id();
+            $validated['is_active'] = $request->boolean('is_active', true);
+        }
+
+        if (! $user?->can('news.posts.publish')) {
             $validated['status'] = 'draft';
             $validated['is_active'] = false;
             $validated['published_at'] = null;
             $validated['scheduled_at'] = null;
-        } else {
-            $validated['user_id'] = $validated['user_id'] ?? auth()->id();
-            $validated['is_active'] = $request->boolean('is_active', true);
         }
 
         $validated['view_count'] = 0;
@@ -395,10 +398,15 @@ class NewsPostController extends Controller
         ]);
 
         $user = auth()->user();
-        if ($user && $user->can('news.manage.own') && ! $user->can('news.manage.all')) {
+        if ($user && ! $user->can('news.posts.view.all')) {
             unset($validated['user_id']);
+        }
+
+        if (! $user?->can('news.posts.publish')) {
             $validated['status'] = $newsPost->status;
             $validated['is_active'] = $newsPost->is_active;
+            $validated['published_at'] = $newsPost->published_at;
+            $validated['scheduled_at'] = $newsPost->scheduled_at;
         } else {
             $validated['is_active'] = $request->boolean('is_active');
         }
