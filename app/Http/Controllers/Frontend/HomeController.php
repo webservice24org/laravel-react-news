@@ -98,7 +98,7 @@ class HomeController extends BaseFrontendController
         $data = $this->frontend(array_merge(
             app(ClassicHomepageDataProvider::class)->data($settings),
             ['homepageSettings' => $settings]
-        ), false);
+        ));
 
         if ($magazineEnabled) {
             return response()->view($layout->view, $data, 200, ['Cache-Control' => 'private, no-store, max-age=0']);
