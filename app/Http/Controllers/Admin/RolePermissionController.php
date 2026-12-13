@@ -58,7 +58,7 @@ class RolePermissionController extends Controller
                 ->where('guard_name', 'web')
                 ->orderBy('name')
                 ->get()
-                ->map(fn (Role $role) => [
+                ->map(fn ($role) => [
                     'id' => $role->id,
                     'name' => $role->name,
                     'permissions' => $role->permissions->pluck('name')->values(),
