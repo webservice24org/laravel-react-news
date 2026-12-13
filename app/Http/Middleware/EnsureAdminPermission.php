@@ -30,7 +30,9 @@ final class EnsureAdminPermission
             abort(403);
         }
 
-        if ($permission === 'news.manage' && $user->can('news.manage.own') && ! $user->can('news.manage.all')) {
+        if (str_starts_with($permission, 'news.posts.')
+            && $user->can('news.posts.manage.own')
+            && ! $user->can('news.posts.view.all')) {
             $this->authorizeOwnNewsAction($request, $user);
         }
 
@@ -49,12 +51,30 @@ final class EnsureAdminPermission
             'admin.uploads.images',
         ];
 
+        if ($user->can('news.posts.delete')) {
+            $allowedRoutes[] = 'admin.news-posts.destroy';
+            $allowedRoutes[] = 'admin.news-posts.bulk-destroy';
+        }
+
+        if ($user->can('news.posts.publish')) {
+            $allowedRoutes[] = 'admin.news-posts.toggle-active';
+        }
+
         abort_unless(is_string($routeName) && in_array($routeName, $allowedRoutes, true), 403);
 
         $newsPost = $request->route('newsPost');
 
         if ($newsPost instanceof NewsPost) {
             abort_unless((int) $newsPost->user_id === (int) $user->getKey(), 403);
+        }
+
+        if ($routeName === 'admin.news-posts.bulk-destroy') {
+            $ids = $request->input('ids', []);
+            abort_unless(is_array($ids), 403);
+            abort_unless(
+                NewsPost::query()->whereIn('id', $ids)->where('user_id', '!=', $user->getKey())->doesntExist(),
+                403
+            );
         }
     }
 
