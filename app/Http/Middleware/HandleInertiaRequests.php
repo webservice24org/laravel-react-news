@@ -54,7 +54,7 @@ class HandleInertiaRequests extends Middleware
                     ? $request->user()->loadMissing(['profile', 'roles'])
                     : null,
                 'permissions' => fn () => $request->user()
-                    ? $request->user()->getAllPermissions()->pluck('name')->values()
+                    ? $request->user()->getAllPermissions()->pluck('name')->push('dashboard.view')->unique()->values()
                     : [],
             ],
 
