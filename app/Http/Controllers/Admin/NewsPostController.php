@@ -29,7 +29,14 @@ class NewsPostController extends Controller
      */
     public function index()
     {
-        $newsPosts = NewsPost::with([
+        $user = auth()->user();
+        $newsPostQuery = NewsPost::query();
+
+        if ($user && ! $user->can('news.manage.all')) {
+            $newsPostQuery->where('user_id', $user->getKey());
+        }
+
+        $newsPosts = $newsPostQuery->with([
             'categories:id,name',
             'tags:id,name',
             'author:id,name',
@@ -55,7 +62,9 @@ class NewsPostController extends Controller
             'districts' => District::where('status', true)->get(['id', 'name', 'division_id']),
             'upazilas' => Upazila::where('status', true)->get(['id', 'name', 'district_id']),
             'unions' => Union::where('status', true)->get(['id', 'name', 'upazila_id']),
-            'users' => User::orderBy('name')->get(['id', 'name', 'email']),
+            'users' => auth()->user()?->can('news.manage.all')
+                ? User::orderBy('name')->get(['id', 'name', 'email'])
+                : User::query()->whereKey(auth()->id())->get(['id', 'name', 'email']),
 
         ]);
     }
@@ -115,10 +124,21 @@ class NewsPostController extends Controller
         /**
          * Default values
          */
-        $validated['user_id'] = $validated['user_id'] ?? auth()->id();
-        $validated['view_count'] = 0;
+        $user = auth()->user();
+        $isOwnNewsOnly = $user?->can('news.manage.own') && ! $user->can('news.manage.all');
 
-        $validated['is_active'] = $request->boolean('is_active', true);
+        if ($isOwnNewsOnly) {
+            $validated['user_id'] = $user->getKey();
+            $validated['status'] = 'draft';
+            $validated['is_active'] = false;
+            $validated['published_at'] = null;
+            $validated['scheduled_at'] = null;
+        } else {
+            $validated['user_id'] = $validated['user_id'] ?? auth()->id();
+            $validated['is_active'] = $request->boolean('is_active', true);
+        }
+
+        $validated['view_count'] = 0;
 
         /**
          * Publication Workflow
@@ -215,7 +235,9 @@ class NewsPostController extends Controller
          */
         $tagIds = $request->input('tags', []);
 
-        $newNames = $request->input('new_tags', []);
+        $newNames = $user?->can('taxonomy.manage')
+            ? $request->input('new_tags', [])
+            : [];
 
         if (is_array($newNames) && count($newNames)) {
 
@@ -316,7 +338,9 @@ class NewsPostController extends Controller
             'categories' => Category::where('status', true)->get(['id', 'name']),
             'subcategories' => SubCategory::where('status', true)->get(['id', 'name', 'category_id']),
             'tags' => Tag::orderBy('name')->get(['id', 'name']),
-            'users' => User::select('id', 'name')->orderBy('name')->get(),
+            'users' => auth()->user()?->can('news.manage.all')
+                ? User::select('id', 'name')->orderBy('name')->get()
+                : User::query()->whereKey(auth()->id())->get(['id', 'name']),
 
             'divisions' => Division::where('status', true)->get(['id', 'name']),
             'districts' => District::where('status', true)->get(['id', 'name', 'division_id']),
@@ -372,7 +396,16 @@ class NewsPostController extends Controller
             'user_id' => 'nullable|integer|exists:users,id',
         ]);
 
-        $validated['is_active'] = $request->boolean('is_active');
+        $user = auth()->user();
+        $isOwnNewsOnly = $user?->can('news.manage.own') && ! $user->can('news.manage.all');
+
+        if ($isOwnNewsOnly) {
+            unset($validated['user_id']);
+            $validated['status'] = $newsPost->status;
+            $validated['is_active'] = $newsPost->is_active;
+        } else {
+            $validated['is_active'] = $request->boolean('is_active');
+        }
 
         // ✅ auto slug
         if (empty($validated['slug'])) {
