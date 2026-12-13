@@ -1,8 +1,35 @@
 <?php
 
+use App\Models\FrontendSetting;
+use App\Models\Logo;
+use App\Models\MailConfig;
+use App\Models\Menu;
+use App\Models\OfficeInfo;
+use App\Models\SeoSetting;
+use App\Models\SocialConnection;
+use App\Models\VideoCategory;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
+use Illuminate\Support\Collection as SupportCollection;
 use Illuminate\Support\Str;
 
 return [
+
+    /*
+    | Laravel 13 restricts classes restored from cache. This allowlist covers
+    | the models and collections intentionally cached by the application.
+    */
+    'serializable_classes' => [
+        FrontendSetting::class,
+        Logo::class,
+        MailConfig::class,
+        Menu::class,
+        OfficeInfo::class,
+        SeoSetting::class,
+        SocialConnection::class,
+        VideoCategory::class,
+        EloquentCollection::class,
+        SupportCollection::class,
+    ],
 
     /*
     |--------------------------------------------------------------------------
