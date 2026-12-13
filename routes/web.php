@@ -54,6 +54,7 @@ use App\Http\Controllers\Frontend\VideoController;
 use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\EnsureActiveAdminAccount;
+use App\Http\Middleware\EnsureAdminPermission;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
