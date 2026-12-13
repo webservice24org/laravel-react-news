@@ -100,70 +100,64 @@ export default function Login({
                         className="login-form"
                     >
                         {({ processing, errors }) => (
-                            <>
-                                <div className="grid gap-5">
-                                    <div className="grid gap-2">
-                                        <Label htmlFor="email">Email address</Label>
-                                        <Input
-                                            id="email"
-                                            type="email"
-                                            name="email"
-                                            required
-                                            autoFocus
-                                            tabIndex={1}
-                                            autoComplete="email"
-                                            placeholder="email@example.com"
-                                        />
-                                        <InputError message={errors.email} />
-                                    </div>
-
-                                    <div className="grid gap-2">
-                                        <div className="flex items-center justify-between gap-3">
-                                            <Label htmlFor="password">Password</Label>
-                                            {canResetPassword && (
-                                                <TextLink
-                                                    href={request()}
-                                                    className="login-forgot-link"
-                                                    tabIndex={5}
-                                                >
-                                                    Forgot password?
-                                                </TextLink>
-                                            )}
-                                        </div>
-                                        <Input
-                                            id="password"
-                                            type="password"
-                                            name="password"
-                                            required
-                                            tabIndex={2}
-                                            autoComplete="current-password"
-                                            placeholder="Password"
-                                        />
-                                        <InputError message={errors.password} />
-                                    </div>
-
-                                    <div className="flex items-center gap-3">
-                                        <Checkbox id="remember" name="remember" tabIndex={3} />
-                                        <Label htmlFor="remember">Remember me</Label>
-                                    </div>
-
-                                    <Button
-                                        type="submit"
-                                        className="login-submit mt-1 h-12 w-full"
-                                        tabIndex={4}
-                                        disabled={processing}
-                                        data-test="login-button"
-                                    >
-                                        {processing && <Spinner />}
-                                        Log in
-                                        {!processing && <span aria-hidden="true">→</span>}
-                                    </Button>
+                            <div className="grid gap-5">
+                                <div className="grid gap-2">
+                                    <Label htmlFor="email">Email address</Label>
+                                    <Input
+                                        id="email"
+                                        type="email"
+                                        name="email"
+                                        required
+                                        autoFocus
+                                        tabIndex={1}
+                                        autoComplete="email"
+                                        placeholder="email@example.com"
+                                    />
+                                    <InputError message={errors.email} />
                                 </div>
 
-                                {errors.email && errors.email !== ' ' && (
-                                    <p className="sr-only" role="alert">{errors.email}</p>
-                                )}
-                            </>
+                                <div className="grid gap-2">
+                                    <div className="flex items-center justify-between gap-3">
+                                        <Label htmlFor="password">Password</Label>
+                                        {canResetPassword && (
+                                            <TextLink
+                                                href={request()}
+                                                className="login-forgot-link"
+                                                tabIndex={5}
+                                            >
+                                                Forgot password?
+                                            </TextLink>
+                                        )}
+                                    </div>
+                                    <Input
+                                        id="password"
+                                        type="password"
+                                        name="password"
+                                        required
+                                        tabIndex={2}
+                                        autoComplete="current-password"
+                                        placeholder="Password"
+                                    />
+                                    <InputError message={errors.password} />
+                                </div>
+
+                                <div className="flex items-center gap-3">
+                                    <Checkbox id="remember" name="remember" tabIndex={3} />
+                                    <Label htmlFor="remember">Remember me</Label>
+                                </div>
+
+                                <Button
+                                    type="submit"
+                                    className="login-submit mt-1 h-12 w-full"
+                                    tabIndex={4}
+                                    disabled={processing}
+                                    data-test="login-button"
+                                >
+                                    {processing && <Spinner />}
+                                    Log in
+                                    {!processing && <span aria-hidden="true">→</span>}
+                                </Button>
+                            </div>
                         )}
                     </Form>
 
