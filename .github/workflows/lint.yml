@@ -44,6 +44,12 @@ jobs:
       - name: Check PHP formatting
         run: composer test:lint
 
+      - name: Show PHP formatting diff
+        if: failure()
+        run: |
+          vendor/bin/pint app/Http/Controllers/Admin/NewsPostController.php
+          git diff -- app/Http/Controllers/Admin/NewsPostController.php
+
       - name: Build assets and generate Wayfinder types
         run: npm run build
 
