@@ -15,8 +15,10 @@ class HomepageDatabaseFoundationTest extends TestCase
     {
         $classic = HomepageLayout::query()->where('key', 'classic-news')->firstOrFail();
         $magazine = HomepageLayout::query()->where('key', 'magazine-edition')->firstOrFail();
+        $simpleMagazine = HomepageLayout::query()->where('key', 'simple-magazine')->firstOrFail();
         $this->assertSame(HomepageLayoutStatus::Ready, $classic->status);
         $this->assertSame(HomepageLayoutStatus::Draft, $magazine->status);
+        $this->assertSame(HomepageLayoutStatus::Ready, $simpleMagazine->status);
         $setting = HomepageSetting::current();
         $this->assertNotNull($setting);
         $this->assertSame($classic->getKey(), $setting->active_layout_id);
