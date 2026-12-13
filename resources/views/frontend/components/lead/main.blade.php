@@ -29,7 +29,8 @@
             <img
                 src="{{ news_thumbnail($news->news_thumbnail) }}"
                 alt="{{ $news->news_title }}"
-                loading="lazy"
+                loading="eager"
+                fetchpriority="high"
                 decoding="async"
                 class="w-full h-64 object-cover rounded-lg"
             >
