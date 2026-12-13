@@ -44,9 +44,8 @@ final class HomepageDesignController extends Controller
     public function updateSettings(UpdateHomepageLayoutSettingRequest $request, HomepageLayoutConfiguration $configuration): RedirectResponse
     {
         $data = $request->validated();
-        $configuration->updateSetting(HomepageLayoutKey::from($data['layout']), $data['setting'], $data['enabled']);
+        $configuration->updateSetting(HomepageLayoutKey::from((string) $data['layout']), (string) $data['setting'], (bool) $data['enabled']);
 
         return redirect()->route('admin.homepage-designs.index')->with('success', 'Homepage configuration saved.');
     }
-
 }
