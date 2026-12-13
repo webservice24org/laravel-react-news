@@ -22,8 +22,13 @@ final class EnsureAdminPermission
 
         // A missing mapping fails closed so a newly-added admin route cannot
         // accidentally become available to every authenticated role.
-        abort_unless(is_string($permission) && $permission !== '', 403);
-        abort_unless($user->hasRole('Admin') || $user->can($permission), 403);
+        if (! is_string($permission) || $permission === '') {
+            abort(403);
+        }
+
+        if (! $user->hasRole('Admin') && ! $user->can($permission)) {
+            abort(403);
+        }
 
         if ($permission === 'news.manage' && $user->can('news.manage.own') && ! $user->can('news.manage.all')) {
             $this->authorizeOwnNewsAction($request, $user);
