@@ -19,6 +19,18 @@ class HomepageLayoutSettingsTest extends TestCase
         $this->assertTrue($schema->defaults(HomepageLayoutKey::SimpleMagazine)['show_advertisements']);
     }
 
+    public function test_legacy_ticker_setting_is_ignored_for_simple_magazine(): void
+    {
+        $settings = (new HomepageLayoutSettings)->resolve(HomepageLayoutKey::SimpleMagazine, [
+            'show_ticker' => false,
+        ]);
+
+        $this->assertSame([
+            'show_category_navigation' => true,
+            'show_advertisements' => true,
+        ], $settings);
+    }
+
     public function test_cross_layout_key_is_rejected(): void
     {
         $this->expectException(InvalidArgumentException::class);
