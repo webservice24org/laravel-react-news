@@ -10,11 +10,11 @@ class PdfService
 {
     public static function make(): Mpdf
     {
-        $defaultConfig = (new \Mpdf\Config\ConfigVariables())->getDefaults();
+        $defaultConfig = (new ConfigVariables())->getDefaults();
 
         $fontDirs = $defaultConfig['fontDir'];
 
-        $fontConfig = (new \Mpdf\Config\FontVariables())->getDefaults();
+        $fontConfig = (new FontVariables())->getDefaults();
 
         $fontData = $fontConfig['fontdata'];
 
