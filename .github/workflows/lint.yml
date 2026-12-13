@@ -11,7 +11,7 @@ on:
       - main
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   quality:
@@ -23,23 +23,29 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
+          tools: composer:v2
+          coverage: none
 
-      - name: Install Dependencies
-        run: |
-          composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
-          npm install
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
 
-      - name: Run Pint
-        run: composer lint
+      - name: Prepare SQLite database
+        run: mkdir -p database && touch database/database.sqlite
 
-      - name: Format Frontend
-        run: npm run format
+      - name: Install PHP dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
 
-      - name: Lint Frontend
-        run: npm run lint
+      - name: Install Node dependencies
+        run: npm ci
 
-      # - name: Commit Changes
-      #   uses: stefanzweifel/git-auto-commit-action@v7
-      #   with:
-      #     commit_message: fix code style
-      #     commit_options: '--no-verify'
+      - name: Check PHP formatting
+        run: composer test:lint
+
+      - name: Build assets and generate Wayfinder types
+        run: npm run build
+
+      - name: Check TypeScript
+        run: npm run types

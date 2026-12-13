@@ -2,21 +2,19 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Support\Str;
-use App\Models\User;
-use App\Models\Category;
-use App\Models\SubCategory;
-use App\Models\Tag;
-use App\Models\Division;
-use App\Models\District;
-use App\Models\Upazila;
-use App\Models\Union;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use RyanChandler\Comments\Concerns\HasComments;
 
 class NewsPost extends Model
 {
+    use HasComments;
     use HasFactory;
 
     protected $fillable = [
@@ -34,15 +32,17 @@ class NewsPost extends Model
         'is_sub_lead',
         'view_count',
         'status',
+        'is_active',
         'scheduled_at',
         'published_at',
     ];
 
     protected $casts = [
-        'is_lead'       => 'boolean',
-        'is_sub_lead'   => 'boolean',
-        'scheduled_at'  => 'datetime',
-        'published_at'  => 'datetime',
+        'is_lead' => 'boolean',
+        'is_sub_lead' => 'boolean',
+        'scheduled_at' => 'datetime',
+        'published_at' => 'datetime',
+        'is_active' => 'boolean',
     ];
 
     protected static function booted()
@@ -61,20 +61,21 @@ class NewsPost extends Model
 
     }
 
-    
-
-    public function categories()
+    /** @return BelongsToMany<Category, $this> */
+    public function categories(): BelongsToMany
     {
         return $this->belongsToMany(Category::class, 'category_news_post', 'news_post_id', 'category_id');
     }
 
-    public function subCategories()
+    /** @return BelongsToMany<SubCategory, $this> */
+    public function subCategories(): BelongsToMany
     {
         // pivot column is sub_category_id ✅ matches your migration
         return $this->belongsToMany(SubCategory::class, 'subcategory_news_post', 'news_post_id', 'sub_category_id');
     }
 
-    public function tags()
+    /** @return BelongsToMany<Tag, $this> */
+    public function tags(): BelongsToMany
     {
         return $this->belongsToMany(Tag::class, 'tag_news_post', 'news_post_id', 'tag_id');
     }
@@ -100,8 +101,35 @@ class NewsPost extends Model
         return $this->belongsToMany(Union::class, 'union_news_post', 'news_post_id', 'union_id');
     }
 
-    public function author()
+    /** @return BelongsTo<User, $this> */
+    public function author(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    /**
+     * Scope published news.
+     */
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query
+            ->where('status', 'published')
+            ->where(function ($query) {
+                $query->whereNull('published_at')
+                    ->orWhere('published_at', '<=', now());
+            });
+    }
+
+    public function socialCardTemplate()
+    {
+        return $this->belongsTo(
+            SocialCardTemplate::class,
+            'social_card_template_id'
+        );
+    }
+
+    public function newsComments(): HasMany
+    {
+        return $this->hasMany(NewsComment::class);
     }
 }

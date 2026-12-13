@@ -2,8 +2,8 @@
 
 namespace App\Console\Commands;
 
-use Illuminate\Console\Command;
 use App\Models\NewsPost;
+use Illuminate\Console\Command;
 
 class PublishScheduledNews extends Command
 {

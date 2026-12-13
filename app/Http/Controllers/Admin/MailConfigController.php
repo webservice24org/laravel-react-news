@@ -3,20 +3,19 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\MailConfig;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Inertia\Inertia;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Config;
 
 class MailConfigController extends Controller
 {
     public function index()
     {
         $config = MailConfig::first();
+
         return Inertia::render('Admin/MailConfig/Index', [
-            'config' => $config
+            'config' => $config,
         ]);
     }
 

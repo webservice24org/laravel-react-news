@@ -13,5 +13,8 @@ class FrontendSetting extends Model
         'related_news_title',
         'previous_news_text',
         'next_news_text',
+        'date_language',
+        'fb_widget_title',
+        'yt_widget_title',
     ];
 }

@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-         Schema::create('advertisements', function (Blueprint $table) {
+        Schema::create('advertisements', function (Blueprint $table) {
             $table->id();
             $table->string('ad_name');          // Name of the ad
             $table->string('ad_image')->nullable(); // Image path

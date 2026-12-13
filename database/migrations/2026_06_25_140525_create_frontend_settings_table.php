@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-         Schema::create('frontend_settings', function (Blueprint $table) {
+        Schema::create('frontend_settings', function (Blueprint $table) {
             $table->id();
 
             $table->string('sub_lead_title')->default('Sub Lead News');

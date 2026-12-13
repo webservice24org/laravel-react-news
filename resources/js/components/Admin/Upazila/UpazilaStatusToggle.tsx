@@ -1,8 +1,10 @@
 declare function route(name: string, params?: any): string
-import { useState } from "react"
 import { router } from "@inertiajs/react"
-import { Switch } from "@/components/ui/switch"
+import { useState } from "react"
 import toast from "react-hot-toast"
+
+import { Switch } from "@/components/ui/switch"
+
 
 interface UpazilaStatusToggleProps {
   upazila: {

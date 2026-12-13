@@ -1,15 +1,16 @@
 "use client"
 
+import { Check, ChevronDown, Search } from "lucide-react"
 import { useMemo, useState } from "react"
-import { Label } from "@/components/ui/label"
+
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Check, ChevronDown, Search } from "lucide-react"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 
 type User = { id: number; name: string; email?: string }
 

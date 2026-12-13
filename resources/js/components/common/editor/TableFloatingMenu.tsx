@@ -1,8 +1,8 @@
 "use client"
 
-import React, { useEffect, useMemo, useRef, useState } from "react"
 import type { Editor as TiptapEditor } from "@tiptap/react"
 import { Trash2, Columns2, Rows2, SplitSquareHorizontal, Combine } from "lucide-react"
+import React, { useEffect, useMemo, useRef, useState } from "react"
 
 type Props = {
   editor: TiptapEditor

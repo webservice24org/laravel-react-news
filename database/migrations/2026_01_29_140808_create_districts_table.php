@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('districts', function (Blueprint $table) {
             $table->id();
-             $table->foreignId('division_id')
-                  ->constrained()
-                  ->onDelete('cascade'); // delete districts if division is deleted
+            $table->foreignId('division_id')
+                ->constrained()
+                ->onDelete('cascade'); // delete districts if division is deleted
             $table->string('name');
             $table->string('slug')->unique();
             $table->boolean('status')->default(true); // active by default

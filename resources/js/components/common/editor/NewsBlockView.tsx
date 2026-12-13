@@ -1,9 +1,9 @@
 "use client"
 
-import React, { useMemo } from "react"
 import { NodeViewWrapper } from "@tiptap/react"
 import type { NodeViewProps } from "@tiptap/react"
 import { ExternalLink, Pencil, Trash2 } from "lucide-react"
+import React, { useMemo } from "react"
 
 function safeHref(href: string) {
   const v = (href || "").trim()

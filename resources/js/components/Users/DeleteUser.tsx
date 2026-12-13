@@ -2,6 +2,9 @@ declare function route(
   name: string,
   params?: any
 ): string
+import { useForm } from "@inertiajs/react"
+import toast from "react-hot-toast"
+
 import {
   AlertDialog,
   AlertDialogAction,
@@ -12,8 +15,6 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
-import { useForm } from "@inertiajs/react"
-import toast from "react-hot-toast"
 
 interface DeleteUserProps {
   user: any

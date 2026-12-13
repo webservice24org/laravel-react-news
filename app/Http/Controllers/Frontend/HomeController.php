@@ -2,126 +2,98 @@
 
 namespace App\Http\Controllers\Frontend;
 
-use App\Http\Controllers\Controller;
-use App\Models\NewsPost;
-use App\Models\HomeSection;
-use Inertia\Inertia;
-use App\Models\Menu;
+use App\Domain\Homepage\HomepageLayoutKey;
+use App\Domain\Homepage\HomepageLayoutRegistry;
+use App\Domain\Magazine\MagazineEditionType;
+use App\Services\Frontend\ClassicHomepageDataProvider;
+use App\Services\Frontend\HomepageLayoutConfiguration;
+use App\Services\Frontend\HomepageLayoutResolver;
+use App\Services\Magazine\MagazineCenterAdvertisement;
+use App\Services\Magazine\MagazineEditionNavigation;
+use App\Services\Magazine\MagazineHomepageDataResolver;
+use App\Services\Magazine\MagazineNavigation;
+use App\Services\Magazine\MagazineRightAdvertisements;
+use App\Services\Magazine\MagazineTopAdvertisements;
+use DateTimeImmutable;
+use Illuminate\Support\Facades\Log;
+use InvalidArgumentException;
 
-class HomeController extends Controller
+class HomeController extends BaseFrontendController
 {
-   /* public function index()
+    public function index()
     {
-        // Lead and Sub-Lead
-        $leadNews    = $this->getLeadNews();
-        $subLeadNews = $this->getSubLeadNews();
+        $layout = app(HomepageLayoutResolver::class)->resolve();
 
-        // Fetch homepage sections ordered by 'order'
-        $sectionsConfig = HomeSection::with(['category'])
-                        ->where('status', true)
-                        ->orderBy('order')
-                        ->get();
-
-        $sections = [];
-
-        foreach ($sectionsConfig as $section) {
-            $news = $this->getCategoryNews(
-                $section->category_slug,
-                $section->limit
-            );
-
-            $sections = $sectionsConfig->map(function ($section) {
-
-                return [
-                    'id' => $section->id,
-                    'type' => $section->type,
-                    'category_slug' => $section->category_slug,
-                    'category' => $section->category,
-                    'news' => $this->getCategoryNews(
-                        $section->category_slug,
-                        $section->limit
-                    ),
-                ];
-            });
+        $magazineEnabled = config('magazine.public_homepage_enabled') === true;
+        $magazineRequested = $layout->key === HomepageLayoutKey::MagazineEdition && $magazineEnabled;
+        if ($magazineRequested) {
+            $configuredType = config('magazine.public_homepage_type');
+            $type = is_string($configuredType) ? MagazineEditionType::tryFrom($configuredType) : null;
+            if ($type !== null) {
+                try {
+                    $magazineSettings = app(HomepageLayoutConfiguration::class)->resolve($layout->key);
+                } catch (InvalidArgumentException) {
+                    Log::warning('Invalid stored Magazine homepage configuration; Classic fallback used.');
+                    $magazineSettings = null;
+                }
+                if ($magazineSettings !== null) {
+                    $shared = $this->frontend([
+                        'homepageSettings' => $magazineSettings,
+                        'magazineEditionLinks' => app(MagazineEditionNavigation::class)->catalog(DateTimeImmutable::createFromInterface(now())),
+                        'magazineNavigation' => app(MagazineNavigation::class)->resolve(url()->current()),
+                        'magazineTopBanners' => app(MagazineTopAdvertisements::class)->resolve($magazineSettings['show_advertisements']),
+                        'magazineCenterBanner' => app(MagazineCenterAdvertisement::class)->resolve($magazineSettings['show_advertisements']),
+                        'magazineRightBanners' => app(MagazineRightAdvertisements::class)->resolve($magazineSettings['show_advertisements']),
+                        'latestTickerNews' => $magazineSettings['show_ticker'] ? $this->newsService->getLatestTickerNews(10) : collect(),
+                    ]);
+                    $magazine = app(MagazineHomepageDataResolver::class)->resolve($type, DateTimeImmutable::createFromInterface(now()));
+                    if ($magazine !== null && $this->magazineStillSelected($magazineSettings)) {
+                        return response()->view($layout->view, array_merge($shared, [
+                            'magazine' => $magazine['data'],
+                            'magazineSource' => $magazine['source'],
+                        ]), 200, ['Cache-Control' => 'private, no-store, max-age=0']);
+                    }
+                }
+            }
         }
 
-         // 🔹 MENU
-        
-        //dd($menus);
+        // An unavailable or disabled Magazine layout always uses Classic configuration.
+        if ($layout->key !== HomepageLayoutKey::ClassicNews) {
+            $layout = app(HomepageLayoutRegistry::class)->default();
+        }
 
-        return Inertia::render('Frontend/Home', [
-            'leadNews'    => $leadNews,
-            'subLeadNews' => $subLeadNews,
-            'sections'    => $sections,
-            //'menus'       => $menus,
-        ]);
-        
-    }*/
+        try {
+            $settings = app(HomepageLayoutConfiguration::class)->resolve($layout->key);
+        } catch (InvalidArgumentException) {
+            // A corrupt stored setting must not expose optional content or take down the homepage.
+            // Do not repair the database or log the untrusted setting payload on a public request.
+            Log::warning('Invalid stored Classic News homepage configuration; optional content suppressed.');
+            $settings = ['show_ticker' => false, 'show_lead' => false, 'show_advertisements' => false];
+        }
 
-        public function index()
-{
-    // Lead and Sub-Lead
-    $leadNews    = $this->getLeadNews();
-    $subLeadNews = $this->getSubLeadNews();
+        $data = $this->frontend(array_merge(
+            app(ClassicHomepageDataProvider::class)->data($settings),
+            ['homepageSettings' => $settings]
+        ));
 
-    // Fetch homepage sections ordered by 'order'
-    $sectionsConfig = HomeSection::with(['category'])
-        ->where('status', true)
-        ->orderBy('order')
-        ->get();
+        if ($magazineEnabled) {
+            return response()->view($layout->view, $data, 200, ['Cache-Control' => 'private, no-store, max-age=0']);
+        }
 
-    // ✅ FIXED: Proper map (NO foreach needed)
-    $sections = $sectionsConfig->map(function ($section) {
-        return [
-            'id'            => $section->id,
-            'type'          => $section->type,
-            'title'         => $section->category->name ?? $section->title ?? '',
-            'category_slug' => $section->category_slug ?? null,
-            'category'      => $section->category,
-            'news'          => $this->getCategoryNews(
-                $section->category_slug,
-                $section->limit
-            ),
-        ];
-    });
-
-    return Inertia::render('Frontend/Home', [
-        'leadNews'    => $leadNews,
-        'subLeadNews' => $subLeadNews,
-        'sections'    => $sections,
-    ]);
-}
-
-    private function getLeadNews()
-    {
-        return NewsPost::query()
-            ->where('status', 'published')
-            ->where('is_lead', true)
-            ->latest('published_at')
-            ->take(10)
-            ->get();
+        return view($layout->view, $data);
     }
 
-    private function getSubLeadNews()
+    /** @param  array<string, bool>  $settings */
+    private function magazineStillSelected(array $settings): bool
     {
-        return NewsPost::query()
-            ->where('status', 'published')
-            ->where('is_sub_lead', true)
-            ->latest('published_at')
-            ->take(5)
-            ->get();
-    }
+        if (app(HomepageLayoutResolver::class)->resolve()->key !== HomepageLayoutKey::MagazineEdition) {
+            return false;
+        }
 
-    private function getCategoryNews(string $slug, int $limit = 5)
-    {
-        return NewsPost::query()
-            ->with('categories:id,name,slug')
-            ->where('status', 'published')
-            ->whereHas('categories', fn($q) => $q->where('slug', $slug))
-            ->latest('published_at')
-            ->take($limit)
-            ->get();
+        try {
+            return app(HomepageLayoutConfiguration::class)->resolve(HomepageLayoutKey::MagazineEdition) === $settings;
+        } catch (InvalidArgumentException) {
+            return false;
+        }
     }
-
-    
 }

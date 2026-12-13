@@ -1,9 +1,8 @@
-import { useState } from "react"
 import { router } from "@inertiajs/react"
+import { useState } from "react"
 import toast from "react-hot-toast"
 
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import {
   Dialog,
   DialogContent,
@@ -13,6 +12,7 @@ import {
   DialogTrigger,
   DialogClose,
 } from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
 
 declare function route(name: string, params?: any): string
 

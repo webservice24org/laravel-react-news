@@ -1,35 +1,37 @@
 declare function route(name: string, params?: any): string
-import { useEffect, useMemo, useRef, useState } from "react"
-import { Head, Link, router } from "@inertiajs/react"
-import { Button } from "@/components/ui/button"
+import { Head, Link } from "@inertiajs/react"
 import { useForm } from "@inertiajs/react"
+import { ArrowLeft, FilePenLine } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react"
 import toast from "react-hot-toast"
-import AppLayout from "@/layouts/app-layout"
-
-import NewsTitles from "@/components/Admin/News/NewsTitles"
-import NewsDescription from "@/components/Admin/News/NewsDescription"
-import MetaSeoAccordion from "@/components/Admin/News/MetaSeoAccordion"
-
-import PublishBox from "@/components/Admin/News/PublishBox"
-import ThumbnailUpload from "@/components/Admin/News/ThumbnailUpload"
-import TagSelector from "@/components/Admin/News/TagSelector"
 
 import CategoryTreeWp from "@/components/Admin/News/CategoryTree" // ✅ you will create/use this
-import UserSelect from "@/components/Admin/News/UserSelector" // ✅ you will create/use this
 import LocationSelector from "@/components/Admin/News/LocationSelector" // ✅ you will create/use this
-import { ArrowLeft, FilePenLine } from "lucide-react";
+import MetaSeoAccordion from "@/components/Admin/News/MetaSeoAccordion"
+import NewsDescription from "@/components/Admin/News/NewsDescription"
+import NewsTitles from "@/components/Admin/News/NewsTitles"
+import PublishBox from "@/components/Admin/News/PublishBox"
+import TagSelector from "@/components/Admin/News/TagSelector"
+import ThumbnailUpload from "@/components/Admin/News/ThumbnailUpload"
+import UserSelect from "@/components/Admin/News/UserSelector" // ✅ you will create/use this
+import { Button } from "@/components/ui/button"
+import AppLayout from "@/layouts/app-layout"
+
 
 declare function route(name: string, params?: any): string
 
-function slugify(input: string) {
-  return (input || "")
-    .toLowerCase()
-    .trim()
-    .replace(/&/g, " and ")
-    .replace(/[^a-z0-9\u0980-\u09FF]+/g, "-") // keep Bangla too
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "")
+export function slugify(input: string): string {
+    return (input ?? "")
+        .normalize("NFKC")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ")
+        .replace(/&/g, " and ")
+        .replace(/[^a-z0-9\u0980-\u09FF]+/g, "-")
+        .replace(/-+/g, "-")
+        .replace(/^-|-$/g, "");
 }
+
 import { type BreadcrumbItem } from "@/types";
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -74,6 +76,7 @@ export default function CreateNews({
 
     // ✅ thumb
     news_thumbnail: null as File | null,
+    remove_thumbnail: "",
     thumbnail_caption: "",
 
     // ✅ seo
@@ -83,6 +86,7 @@ export default function CreateNews({
     is_lead: false,
     is_sub_lead: false,
     status: "draft",
+    is_active: true,
     scheduled_at: "",
     published_at: "",
   })
@@ -348,8 +352,14 @@ export default function CreateNews({
               <div className="p-4 space-y-2">
                 <ThumbnailUpload
                   data={data}
-                  setData={(k: string, v: any) => {
-                    setData(k, v)
+                  setData={(k: string, v: unknown) => {
+                    if (k === "news_thumbnail" && (v === null || v instanceof File)) {
+                      setData(k, v)
+                    } else if ((k === "thumbnail_caption" || k === "remove_thumbnail") && typeof v === "string") {
+                      setData(k, v)
+                    } else {
+                      return
+                    }
                     if (k === "news_thumbnail") {
                       // clear required error as soon as a file is picked
                       setClientErrors((p) => ({ ...p, news_thumbnail: undefined }))

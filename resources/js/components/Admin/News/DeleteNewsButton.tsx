@@ -1,6 +1,8 @@
 "use client"
 
 import { router } from "@inertiajs/react"
+import { Trash2 } from "lucide-react"
+
 import {
   AlertDialog,
   AlertDialogTrigger,
@@ -13,7 +15,6 @@ import {
   AlertDialogAction,
 } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
-import { Trash2 } from "lucide-react"
 
 
 declare function route(name: string, params?: any): string

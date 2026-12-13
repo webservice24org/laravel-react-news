@@ -1,7 +1,13 @@
+import { usePage } from '@inertiajs/react';
+
 import AppLogoIcon from './app-logo-icon';
-import {usePage } from "@inertiajs/react"
 export default function AppLogo() {
-    const { logos, settings } = usePage().props as any;
+    const { logos, seo, name } = usePage().props as {
+        logos?: { dashboard?: { path?: string | null; alt?: string | null } | null } | null;
+        seo?: { site_name?: string | null } | null;
+        name?: string | null;
+    };
+    const siteName = seo?.site_name?.trim() || name?.trim() || 'Bazarzatkaran';
     const dashboardLogo = logos?.dashboard;
     
     return (
@@ -11,15 +17,15 @@ export default function AppLogo() {
             </div>
             <div className="ml-1 grid flex-1 text-left text-sm">
                 <span className="mb-0.5 truncate leading-tight font-semibold">
-                    {dashboardLogo ? (
+                    {dashboardLogo?.path ? (
                         <img
                             src={dashboardLogo.path}
-                            alt="Dashboard Logo"
+                            alt={dashboardLogo.alt || siteName}
                             className="h-10 w-auto object-contain"
                         />
                     ) : (
                         <span className="font-bold text-xl">
-                            {settings.website_name}
+                            {siteName}
                         </span>
                     )}
                 </span>

@@ -5,8 +5,8 @@ declare function route(name: string, params?: any): string;
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { router } from "@inertiajs/react";
-import toast from "react-hot-toast";
 import { Trash2 } from "lucide-react";
+import toast from "react-hot-toast";
 
 import {
   AlertDialog,

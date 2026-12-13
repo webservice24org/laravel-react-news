@@ -2,10 +2,6 @@
 
 declare function route(name: string, params?: any): string;
 
-import { Head, router } from "@inertiajs/react";
-import AppLayout from "@/layouts/app-layout";
-import { useState, useEffect } from "react";
-import toast from "react-hot-toast";
 
 import {
   DndContext,
@@ -15,14 +11,17 @@ import {
   useSensors,
   DragEndEvent
 } from "@dnd-kit/core";
-
 import {
   SortableContext,
   verticalListSortingStrategy,
   arrayMove
 } from "@dnd-kit/sortable";
+import { Head, router } from "@inertiajs/react";
+import { useState, useEffect } from "react";
+import toast from "react-hot-toast";
 
 import MenuItem from "@/components/Admin/Menu/MenuItem";
+import AppLayout from "@/layouts/app-layout";
 
 interface Menu {
   id: number;

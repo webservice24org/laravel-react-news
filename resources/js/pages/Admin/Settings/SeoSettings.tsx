@@ -1,9 +1,9 @@
-import { FormEvent, useEffect } from "react";
 import { Head, useForm } from "@inertiajs/react";
+import { FormEvent, useEffect } from "react";
 import { toast } from "react-hot-toast";
 
-import AppLayout from "@/layouts/app-layout";
 import { Button } from "@/components/ui/button";
+import AppLayout from "@/layouts/app-layout";
 declare function route(name: string, params?: any): string
 
 const breadcrumbs = [
@@ -33,6 +33,15 @@ interface SeoSettingsProps {
         google_verification_code?: string;
         bing_verification_code?: string;
 
+        robots_content?: string;
+        google_analytics_id?: string;
+        google_tag_manager_id?: string;
+        facebook_app_id?: string;
+        default_author?: string;
+        publisher_name?: string;
+        publisher_logo?: string;
+        default_share_image?: string;
+
         copyright_credit?: string;
 
     } | null;
@@ -59,6 +68,15 @@ export default function SeoSettings({ seo }: SeoSettingsProps) {
             google_verification_code: seo?.google_verification_code ?? "",
             bing_verification_code: seo?.bing_verification_code ?? "",
             copyright_credit: seo?.copyright_credit ?? "",
+            publisher_name: seo?.publisher_name ?? "",
+            default_author: seo?.default_author ?? "",
+            google_analytics_id: seo?.google_analytics_id ?? "",
+            google_tag_manager_id: seo?.google_tag_manager_id ?? "",
+            facebook_app_id: seo?.facebook_app_id ?? "",
+            robots_content: seo?.robots_content ?? "",
+
+            publisher_logo: null as File | null,
+            default_share_image: null as File | null,
         });
 
     useEffect(() => {
@@ -217,6 +235,89 @@ export default function SeoSettings({ seo }: SeoSettingsProps) {
 
                     </div>
 
+                    {/* Publisher */}
+
+                    <div className="rounded-xl border bg-white p-6 shadow-sm">
+
+                        <h2 className="mb-6 text-xl font-semibold">
+                            Publisher Information
+                        </h2>
+
+                        <div className="grid gap-6 md:grid-cols-2">
+
+                            <input
+                                type="text"
+                                placeholder="Publisher Name"
+                                value={data.publisher_name}
+                                onChange={(e)=>setData("publisher_name",e.target.value)}
+                                className="rounded-lg border p-3"
+                            />
+
+                            <input
+                                type="text"
+                                placeholder="Default Author"
+                                value={data.default_author}
+                                onChange={(e)=>setData("default_author",e.target.value)}
+                                className="rounded-lg border p-3"
+                            />
+
+                        </div>
+
+                        <div className="mt-6">
+
+                            <label className="mb-2 block font-medium">
+                                Publisher Logo
+                            </label>
+
+                            {seo?.publisher_logo && (
+                                <img
+                                    src={`/storage/${seo.publisher_logo}`}
+                                    className="mb-4 h-24 rounded border"
+                                />
+                            )}
+
+                            <input
+                                type="file"
+                                accept="image/*"
+                                onChange={(e)=>
+                                    setData(
+                                        "publisher_logo",
+                                        e.target.files?.[0] ?? null
+                                    )
+                                }
+                            />
+
+                        </div>
+
+                        <div className="mt-6">
+
+                            <label className="mb-2 block font-medium">
+                                Default Share Image
+                            </label>
+
+                            {seo?.default_share_image && (
+                                <img
+                                    src={`/storage/${seo.default_share_image}`}
+                                    className="mb-4 h-32 rounded border"
+                                />
+                            )}
+
+                            
+                            <input
+                                type="file"
+                                accept="image/*"
+                                onChange={(e) =>
+                                    setData(
+                                        "default_share_image",
+                                        e.target.files?.[0] ?? null
+                                    )
+                                }
+                            />
+
+                        </div>
+
+                    </div>
+
                     {/* Verification Codes */}
 
                     <div className="rounded-xl border bg-white p-6 shadow-sm">
@@ -254,6 +355,60 @@ export default function SeoSettings({ seo }: SeoSettingsProps) {
                             />
 
                         </div>
+
+                    </div>
+
+                    {/* Google Services */}
+
+                    <div className="rounded-xl border bg-white p-6 shadow-sm">
+
+                        <h2 className="mb-6 text-xl font-semibold">
+                            Google Services
+                        </h2>
+
+                        <div className="space-y-5">
+
+                            <input
+                                type="text"
+                                placeholder="Google Analytics ID (G-XXXXXXXX)"
+                                value={data.google_analytics_id}
+                                onChange={(e)=>
+                                    setData("google_analytics_id",e.target.value)
+                                }
+                                className="w-full rounded-lg border p-3"
+                            />
+
+                            <input
+                                type="text"
+                                placeholder="Google Tag Manager ID (GTM-XXXXXX)"
+                                value={data.google_tag_manager_id}
+                                onChange={(e)=>
+                                    setData("google_tag_manager_id",e.target.value)
+                                }
+                                className="w-full rounded-lg border p-3"
+                            />
+
+                        </div>
+
+                    </div>
+
+                    {/* Facebook */}
+
+                    <div className="rounded-xl border bg-white p-6 shadow-sm">
+
+                        <h2 className="mb-6 text-xl font-semibold">
+                            Facebook
+                        </h2>
+
+                        <input
+                            type="text"
+                            placeholder="Facebook App ID"
+                            value={data.facebook_app_id}
+                            onChange={(e)=>
+                                setData("facebook_app_id",e.target.value)
+                            }
+                            className="w-full rounded-lg border p-3"
+                        />
 
                     </div>
 
@@ -367,6 +522,26 @@ export default function SeoSettings({ seo }: SeoSettingsProps) {
                             />
 
                         </div>
+
+                    </div>
+
+                    {/* Robots */}
+
+                    <div className="rounded-xl border bg-white p-6 shadow-sm">
+
+                        <h2 className="mb-6 text-xl font-semibold">
+                            Robots.txt
+                        </h2>
+
+                        <textarea
+                            rows={12}
+                            placeholder="Leave empty to use the automatically generated robots.txt"
+                            value={data.robots_content}
+                            onChange={(e)=>
+                                setData("robots_content",e.target.value)
+                            }
+                            className="w-full rounded-lg border p-3 font-mono text-sm"
+                        />
 
                     </div>
 

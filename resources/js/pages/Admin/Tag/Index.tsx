@@ -3,14 +3,15 @@ declare function route(
   params?: any
 ): string
 import { Head } from "@inertiajs/react"
+
+import { BulkDeleteTag } from "@/components/Admin/Tag/BulkDeleteTag"
+import CreateTag from "@/components/Admin/Tag/CreateTag"
+import { DeleteTag } from "@/components/Admin/Tag/DeleteTag"
+import { EditTag } from "@/components/Admin/Tag/EditTag"
+import { DataTable } from "@/components/common/DataTable"
 import AppLayout from "@/layouts/app-layout"
 import { BreadcrumbItem } from "@/types"
 
-import { DataTable } from "@/components/common/DataTable"
-import CreateTag from "@/components/Admin/Tag/CreateTag"
-import { BulkDeleteTag } from "@/components/Admin/Tag/BulkDeleteTag"
-import { EditTag } from "@/components/Admin/Tag/EditTag"
-import { DeleteTag } from "@/components/Admin/Tag/DeleteTag"
 
 
 const breadcrumbs: BreadcrumbItem[] = [

@@ -24,7 +24,7 @@ return [
     'convert_entities' => true,
 
     'options' => [
-        
+
         'font_dir' => storage_path('fonts/'),
         'font_cache' => storage_path('fonts/'),
         'default_font' => 'serif',
@@ -160,7 +160,6 @@ return [
          *
          * @var string
          */
-    
 
         /**
          * Image DPI setting

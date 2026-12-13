@@ -1,9 +1,9 @@
 "use client"
 
-import React, { useEffect, useMemo, useRef, useState } from "react"
 import { NodeViewWrapper } from "@tiptap/react"
 import type { NodeViewProps } from "@tiptap/react"
 import { AlignLeft, AlignCenter, AlignRight, Trash2, Replace } from "lucide-react"
+import React, { useEffect, useMemo, useRef, useState } from "react"
 
 type Align = "left" | "center" | "right"
 

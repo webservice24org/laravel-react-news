@@ -1,23 +1,11 @@
 declare function route(name: string, params?: any): string
 
-import AppLayout from "@/layouts/app-layout"
-import { Button } from "@/components/ui/button"
-import { Switch } from "@/components/ui/switch"
-import {
-Table,
-TableBody,
-TableCell,
-TableHead,
-TableHeader,
-TableRow
-} from "@/components/ui/table"
 
-import {
-Dialog,
-DialogContent,
-DialogHeader,
-DialogTitle
-} from "@/components/ui/dialog"
+
+
+import { router } from "@inertiajs/react"
+import { useState } from "react"
+import toast from "react-hot-toast"
 
 import {
 AlertDialog,
@@ -30,11 +18,13 @@ AlertDialogHeader,
 AlertDialogTitle,
 AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
-
-import { useState } from "react"
-import { router } from "@inertiajs/react"
-import toast from "react-hot-toast"
-
+import { Button } from "@/components/ui/button"
+import {
+Dialog,
+DialogContent,
+DialogHeader,
+DialogTitle
+} from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import {
 Select,
@@ -43,6 +33,16 @@ SelectItem,
 SelectTrigger,
 SelectValue
 } from "@/components/ui/select"
+import { Switch } from "@/components/ui/switch"
+import {
+Table,
+TableBody,
+TableCell,
+TableHead,
+TableHeader,
+TableRow
+} from "@/components/ui/table"
+import AppLayout from "@/layouts/app-layout"
 
 interface Category {
   id:number
@@ -77,7 +77,10 @@ interface AdsPagination {
   links:PaginationLink[]
 }
 
+interface PlacementChoice { key: string; label: string; layout: string; available: boolean }
+
 interface Props {
+  placementChoices: PlacementChoice[]
   ads:AdsPagination
   categories:Category[]
   filters:{
@@ -86,7 +89,7 @@ interface Props {
   }
 }
 
-export default function Index({ ads, categories, filters }: Props) {
+export default function Index({ ads, categories, filters, placementChoices }: Props) {
 
   const [viewAd,setViewAd] = useState<Ad | null>(null)
 
@@ -196,6 +199,7 @@ export default function Index({ ads, categories, filters }: Props) {
             <TableHeader>
               <TableRow>
 
+                <TableHead className="border-r">Ad Id</TableHead>
                 <TableHead className="border-r">Ad Name</TableHead>
                 <TableHead className="border-r">Category / SubCategory</TableHead>
                 <TableHead className="border-r">Global</TableHead>
@@ -212,7 +216,12 @@ export default function Index({ ads, categories, filters }: Props) {
                 <TableRow key={ad.id}>
 
                   <TableCell className="font-medium border-r">
+                    {ad.id}
+                  </TableCell>
+
+                  <TableCell className="font-medium border-r">
                     {ad.ad_name}
+                    <span className="block text-xs text-muted-foreground">{placementChoices.find(p => p.key === ad.ad_name)?.label ?? "Custom / existing position"}</span>
                   </TableCell>
 
                   <TableCell className="border-r">

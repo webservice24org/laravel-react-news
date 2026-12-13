@@ -1,22 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Link } from "@inertiajs/react";
 import { ChevronRight } from "lucide-react";
+import { useEffect, useState } from "react";
 
-import { NavItem } from "@/types";
-import { useActiveUrl } from "@/hooks/use-active-url";
 
 import {
     Collapsible,
     CollapsibleContent,
     CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-
 import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { useActiveUrl } from "@/hooks/use-active-url";
+import { NavItem } from "@/types";
 
 interface Props {
     item: NavItem;

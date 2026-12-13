@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('unions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('upazila_id')
-                  ->constrained()
-                  ->cascadeOnUpdate()
-                  ->cascadeOnDelete(); // if upazila deleted, unions deleted
+                ->constrained()
+                ->cascadeOnUpdate()
+                ->cascadeOnDelete(); // if upazila deleted, unions deleted
             $table->string('name');
             $table->string('slug')->unique();
             $table->boolean('status')->default(true);

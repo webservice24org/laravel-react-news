@@ -1,8 +1,9 @@
 declare function route(name: string, params?: any): string
 
 import { router } from "@inertiajs/react"
-import { Switch } from "@/components/ui/switch"
 import toast from "react-hot-toast"
+
+import { Switch } from "@/components/ui/switch"
 
 export default function CategoryStatusToggle({ category }: { category: any }) {
   const toggle = () => {

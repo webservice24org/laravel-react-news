@@ -1,16 +1,17 @@
 declare function route(name: string, params?: any): string;
 
-import AppLayout from "@/layouts/app-layout";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Switch } from "@/components/ui/switch";
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
-import { Button } from "@/components/ui/button";
 import { useForm } from "@inertiajs/react";
-import toast from "react-hot-toast";
-import { FormEvent } from "react";
 import { router } from "@inertiajs/react";
+import { FormEvent } from "react";
+import toast from "react-hot-toast";
+
 import PageContent from "@/components/Admin/Pages/PageContent";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import { Textarea } from "@/components/ui/textarea";
+import AppLayout from "@/layouts/app-layout";
 
 interface Page {
   id: number;

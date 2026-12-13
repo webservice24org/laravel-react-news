@@ -19,7 +19,7 @@ return new class extends Migration
             $table->text('bing_verification_code')
                 ->nullable()
                 ->after('google_verification_code');
-            
+
             $table->text('copyright_credit')
                 ->nullable()
                 ->after('bing_verification_code');
@@ -35,7 +35,7 @@ return new class extends Migration
             $table->dropColumn([
                 'google_verification_code',
                 'bing_verification_code',
-                'copyright_credit'
+                'copyright_credit',
             ]);
         });
     }

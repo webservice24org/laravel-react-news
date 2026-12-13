@@ -2,34 +2,41 @@
 
 namespace App\Http\Controllers\Frontend;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use App\Models\NewsPost;
-use Inertia\Inertia;
+use App\Helpers\DateHelper;
+use App\Services\Archive\ArchivePageService;
 
-class ArchiveController extends Controller
+class ArchiveController extends BaseFrontendController
 {
-    public function showArchiveByDate(string $date)
+    /**
+     * Archive by Date
+     */
+    public function show(string $date)
     {
-        $news = NewsPost::query()
-            ->where('status', 'published')
-            ->whereDate('published_at', $date)
-            ->latest('published_at')
-            ->paginate(12);
+        return $this->archivePage(
 
-        return Inertia::render('Frontend/Archive/Show', [
-            'date' => $date,
-            'news' => $news,
+            ArchivePageService::make(
 
-            'latestNews' => NewsPost::where('status', 'published')
-                ->latest('published_at')
-                ->take(6)
-                ->get(),
+                title: 'আর্কাইভ : '.DateHelper::displayDate($date),
 
-            'mostViewedNews' => NewsPost::where('status', 'published')
-                ->orderByDesc('view_count')
-                ->take(6)
-                ->get(),
-        ]);
+                archive: $this->newsService->archiveByDate($date),
+                belowGridAd: $this->advertisementService->archiveBottom(),
+
+                breadcrumb: [
+                    [
+                        'title' => 'Archive',
+                        'url' => route(
+                            'archive.show',
+                            $date
+                        ),
+                    ],
+                ],
+
+                extra: [
+                    'archiveDate' => $date,
+                ]
+
+            )
+
+        );
     }
 }

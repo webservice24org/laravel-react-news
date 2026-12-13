@@ -3,18 +3,16 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use App\Models\NewsPost;
 use App\Models\Category;
+use App\Models\NewsPost;
 use App\Models\SubCategory;
 use App\Models\User;
-use Inertia\Inertia;
-use Illuminate\Support\Str;
 use App\Services\PdfService;
+use Illuminate\Support\Str;
+use Inertia\Inertia;
 
 class FrontendController extends Controller
 {
-
     public function show(NewsPost $newsPost)
     {
         $newsPost->load([
@@ -32,8 +30,8 @@ class FrontendController extends Controller
 
         if ($categoryId) {
             $relatedNews = NewsPost::whereHas('categories', function ($q) use ($categoryId) {
-                    $q->where('categories.id', $categoryId);
-                })
+                $q->where('categories.id', $categoryId);
+            })
                 ->where('id', '!=', $newsPost->id)
                 ->where('status', 'published')
                 ->latest('published_at')
@@ -62,29 +60,27 @@ class FrontendController extends Controller
                 'url' => url()->current(),
                 'site_url' => config('app.url'),
             ],
-            
+
         ]);
     }
-        
+
     private function getLatestNews($limit = 6, $excludeId = null)
     {
-    return NewsPost::select('id','news_title','slug','published_at','news_thumbnail')
-        ->when($excludeId, function ($query) use ($excludeId) {
-            $query->where('id', '!=', $excludeId);
-        })
-        ->where('status', 'published')
-        ->orderByDesc('published_at')
-        ->take($limit)
-        ->get();
+        return NewsPost::select('id', 'news_title', 'slug', 'published_at', 'news_thumbnail')
+            ->when($excludeId, function ($query) use ($excludeId) {
+                $query->where('id', '!=', $excludeId);
+            })
+            ->where('status', 'published')
+            ->orderByDesc('published_at')
+            ->take($limit)
+            ->get();
 
-    
     }
 
     private function getMostViewedNews($limit = 6, $excludeId = null)
     {
-        return NewsPost::select('id','news_title','slug','published_at','news_thumbnail','view_count')
-            ->when($excludeId, fn($query) =>
-                $query->where('id', '!=', $excludeId)
+        return NewsPost::select('id', 'news_title', 'slug', 'published_at', 'news_thumbnail', 'view_count')
+            ->when($excludeId, fn ($query) => $query->where('id', '!=', $excludeId)
             )
             ->where('status', 'published')
             ->orderByDesc('view_count')
@@ -96,11 +92,11 @@ class FrontendController extends Controller
     {
         $categoryId = $newsPost->categories->first()?->id;
 
-        if (!$categoryId) {
+        if (! $categoryId) {
             return collect();
         }
 
-        return NewsPost::select('id','news_title','slug','published_at','news_thumbnail')
+        return NewsPost::select('id', 'news_title', 'slug', 'published_at', 'news_thumbnail')
             ->whereHas('categories', function ($q) use ($categoryId) {
                 $q->where('categories.id', $categoryId);
             })
@@ -111,17 +107,15 @@ class FrontendController extends Controller
             ->get();
     }
 
-
-
     public function downloadPdf($slug)
     {
         $news = NewsPost::with([
             'categories',
             'author',
         ])
-        ->where('slug', $slug)
-        ->where('status', 'published')
-        ->firstOrFail();
+            ->where('slug', $slug)
+            ->where('status', 'published')
+            ->firstOrFail();
 
         $html = view('news.pdf', compact('news'))->render();
 
@@ -172,8 +166,6 @@ class FrontendController extends Controller
         ]);
     }
 
-
-
     public function subCategory($categorySlug, $subSlug)
     {
         $category = Category::where('slug', $categorySlug)->firstOrFail();
@@ -208,8 +200,6 @@ class FrontendController extends Controller
             'mostViewedNews' => $mostViewedNews,
         ]);
     }
-
-
 
     public function author($id)
     {
@@ -257,6 +247,4 @@ class FrontendController extends Controller
             'authors' => $authors,
         ]);
     }
-
-
 }

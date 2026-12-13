@@ -3,17 +3,19 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Spatie\Permission\Traits\HasRoles;
-use App\Models\UserProfile;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasRoles, HasFactory, Notifiable, TwoFactorAuthenticatable;
+    /** @use HasFactory<UserFactory> */
+    use HasFactory, HasRoles, Notifiable, TwoFactorAuthenticatable;
 
     /**
      * The attributes that are mass assignable.
@@ -27,11 +29,11 @@ class User extends Authenticatable
         'is_active',
     ];
 
-    public function profile()
+    /** @return HasOne<UserProfile, $this> */
+    public function profile(): HasOne
     {
         return $this->hasOne(UserProfile::class);
     }
-
 
     /**
      * The attributes that should be hidden for serialization.
@@ -63,8 +65,6 @@ class User extends Authenticatable
         ];
     }
 
-    
-
     /*protected static function booted()
     {
         static::created(function ($user) {
@@ -72,9 +72,9 @@ class User extends Authenticatable
         });
     }*/
 
-    public function newsPosts()
+    /** @return HasMany<NewsPost, $this> */
+    public function newsPosts(): HasMany
     {
         return $this->hasMany(NewsPost::class, 'user_id');
     }
-
 }

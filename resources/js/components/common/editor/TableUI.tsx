@@ -1,6 +1,5 @@
 "use client"
 
-import React, { useEffect, useMemo, useRef, useState } from "react"
 import type { Editor as TiptapEditor } from "@tiptap/react"
 import { BubbleMenu } from "@tiptap/react/menus" // ✅ correct import for v3
 import {
@@ -14,6 +13,7 @@ import {
   ArrowDownToLine,
 } from "lucide-react"
 import { PluginKey } from "prosemirror-state"
+import React, { useEffect, useMemo, useRef, useState } from "react"
 
 type Rect = { left: number; top: number; width: number; height: number }
 

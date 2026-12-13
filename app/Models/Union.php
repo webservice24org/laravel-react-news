@@ -2,9 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\Upazila;
+use Illuminate\Database\Eloquent\Model;
 
 class Union extends Model
 {
@@ -19,10 +18,9 @@ class Union extends Model
     ];
 
     // Relationship: Union belongs to Upazila
-    
+
     public function upazila()
     {
         return $this->belongsTo(Upazila::class);
     }
-
 }

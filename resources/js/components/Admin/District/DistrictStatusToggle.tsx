@@ -1,5 +1,6 @@
-import { useState } from "react";
 import { router } from "@inertiajs/react";
+import { useState } from "react";
+
 import { Switch } from "@/components/ui/switch";
 
 interface DistrictStatusToggleProps {

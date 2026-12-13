@@ -1,10 +1,11 @@
 "use client"
 
+import { ChevronDown, ChevronRight, Search } from "lucide-react"
 import { useEffect, useMemo, useState } from "react"
-import { Label } from "@/components/ui/label"
+
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
-import { ChevronDown, ChevronRight, Search } from "lucide-react"
+import { Label } from "@/components/ui/label"
 
 type Category = { id: number; name: string }
 type SubCategory = { id: number; name: string; category_id: number }

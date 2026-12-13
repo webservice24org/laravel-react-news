@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\Division;
-use Inertia\Inertia;
+use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Inertia\Inertia;
 
 class DivisionController extends Controller
 {
@@ -22,9 +22,9 @@ class DivisionController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'name'     => 'required|string|max:255',
-            'slug'     => 'nullable|string|max:255|unique:divisions,slug',
-            'status'   => 'required|boolean',
+            'name' => 'required|string|max:255',
+            'slug' => 'nullable|string|max:255|unique:divisions,slug',
+            'status' => 'required|boolean',
             'order_no' => 'nullable|integer',
         ]);
 
@@ -38,9 +38,9 @@ class DivisionController extends Controller
     public function update(Request $request, Division $division)
     {
         $data = $request->validate([
-            'name'     => 'required|string|max:255',
-            'slug'     => 'nullable|string|max:255|unique:divisions,slug,' . $division->id,
-            'status'   => 'required|boolean',
+            'name' => 'required|string|max:255',
+            'slug' => 'nullable|string|max:255|unique:divisions,slug,'.$division->id,
+            'status' => 'required|boolean',
             'order_no' => 'nullable|integer',
         ]);
 
@@ -66,9 +66,8 @@ class DivisionController extends Controller
 
         Division::whereIn('id', $ids)->delete();
 
-        return back()->with('success', count($ids) . ' division(s) deleted');
+        return back()->with('success', count($ids).' division(s) deleted');
     }
-
 
     public function toggleStatus(Division $division)
     {
@@ -78,9 +77,4 @@ class DivisionController extends Controller
 
         return back()->with('success', 'Division status updated');
     }
-
-
-
-
-
 }

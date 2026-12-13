@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\OfficeInfo;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class OfficeInfoController extends Controller
@@ -14,19 +14,19 @@ class OfficeInfoController extends Controller
         $office = OfficeInfo::first();
 
         return Inertia::render('Admin/OfficeInfo/Index', [
-            'office' => $office
+            'office' => $office,
         ]);
     }
 
     public function store(Request $request)
     {
         $data = $request->validate([
-            'office_address' => ['nullable','string'],
-            'mobile' => ['nullable','string','max:50'],
-            'phone' => ['nullable','string','max:50'],
-            'email' => ['nullable','email','max:255'],
-            'editor_title' => ['nullable','string','max:255'],
-            'editor_name' => ['nullable','string','max:255'],
+            'office_address' => ['nullable', 'string'],
+            'mobile' => ['nullable', 'string', 'max:50'],
+            'phone' => ['nullable', 'string', 'max:50'],
+            'email' => ['nullable', 'email', 'max:255'],
+            'editor_title' => ['nullable', 'string', 'max:255'],
+            'editor_name' => ['nullable', 'string', 'max:255'],
         ]);
 
         OfficeInfo::updateOrCreate(
@@ -34,6 +34,6 @@ class OfficeInfoController extends Controller
             $data
         );
 
-        return back()->with('success','Office information saved successfully');
+        return back()->with('success', 'Office information saved successfully');
     }
 }

@@ -1,9 +1,11 @@
 "use client"
 
-import React, { useMemo, useState } from "react"
 import type { Editor as TiptapEditor } from "@tiptap/react"
-import { Button } from "@/components/ui/button"
 import { Table as TableIcon } from "lucide-react"
+import React, { useMemo, useState } from "react"
+
+import { Button } from "@/components/ui/button"
+
 
 type Props = {
   editor: TiptapEditor

@@ -1,5 +1,7 @@
+declare function route(name: string, params?: any): string
 import { Transition } from '@headlessui/react';
 import { Form, Head, Link, usePage } from '@inertiajs/react';
+import toast from 'react-hot-toast';
 
 import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
 import Heading from '@/components/heading';
@@ -7,21 +9,20 @@ import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import AppLayout from '@/layouts/app-layout';
-import SettingsLayout from '@/layouts/settings/layout';
-import { edit } from '@/routes/profile';
-import { send } from '@/routes/verification';
-import { type BreadcrumbItem, type SharedData } from '@/types';
 import {
     Tabs,
     TabsContent,
     TabsList,
     TabsTrigger,
 } from '@/components/ui/tabs';
-
 import { Textarea } from '@/components/ui/textarea';
-import toast from 'react-hot-toast';
 import ProfileDetailsForm from '@/components/Users/ProfileDetailsForm';
+import AppLayout from '@/layouts/app-layout';
+import SettingsLayout from '@/layouts/settings/layout';
+import { edit } from '@/routes/profile';
+import { send } from '@/routes/verification';
+import { type BreadcrumbItem, type SharedData } from '@/types';
+
 
 
 
@@ -154,7 +155,10 @@ export default function Profile({
 
                     {/* ================= TAB 2 ================= */}
                     <TabsContent value="details">
-                        <ProfileDetailsForm />
+                        <ProfileDetailsForm
+                            user={auth.user}
+                            updateRoute={route("profile.details.update")}
+                        />
                     </TabsContent>
 
                 </Tabs>

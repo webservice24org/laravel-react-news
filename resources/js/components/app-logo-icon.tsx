@@ -1,5 +1,5 @@
-import { SVGAttributes } from 'react';
 import { Link, usePage } from '@inertiajs/react';
+import { SVGAttributes } from 'react';
 
 export default function AppLogoIcon(props: SVGAttributes<SVGElement>) {
     const {logos} = usePage().props as any;

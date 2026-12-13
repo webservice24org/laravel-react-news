@@ -2,14 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\District;
+use Illuminate\Database\Eloquent\Model;
 
 class Upazila extends Model
 {
     use HasFactory;
-    
+
     protected $fillable = [
         'district_id',
         'name',
@@ -17,14 +16,16 @@ class Upazila extends Model
         'status',
         'order_no',
     ];
+
     protected $casts = [
         'status' => 'boolean',
     ];
+
     public function district()
     {
         return $this->belongsTo(District::class);
     }
-    
+
     /**
      * Upazila has a Division (through District)
      * VERY useful for future filtering & dropdowns
@@ -33,6 +34,4 @@ class Upazila extends Model
     {
         return $this->district?->division();
     }
-
-
 }

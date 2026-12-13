@@ -1,10 +1,11 @@
 "use client"
 
+import { ChevronsUpDown, X } from "lucide-react"
 import React, { useEffect, useMemo, useState } from "react"
-import { Label } from "@/components/ui/label"
+
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import {
   Command,
   CommandEmpty,
@@ -13,8 +14,8 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command"
-import { Badge } from "@/components/ui/badge"
-import { ChevronsUpDown, X } from "lucide-react"
+import { Label } from "@/components/ui/label"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 
 type Id = number
 type Opt = { id: Id; name: string }

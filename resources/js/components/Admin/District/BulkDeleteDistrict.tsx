@@ -1,5 +1,7 @@
 declare function route(name: string, params?: any): string;
 import { router } from "@inertiajs/react";
+import { toast } from "react-hot-toast";
+
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -9,7 +11,6 @@ import {
   DialogTrigger,
   DialogClose,
 } from "@/components/ui/dialog";
-import { toast } from "react-hot-toast";
 
 interface BulkDeleteDistrictProps {
   ids: number[];

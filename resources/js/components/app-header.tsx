@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { BookOpen, Folder, LayoutGrid, Menu, Search } from 'lucide-react';
+import { LayoutGrid, Menu, Search } from 'lucide-react';
 
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -38,7 +38,11 @@ import { type BreadcrumbItem, type NavItem, type SharedData } from '@/types';
 import AppLogo from './app-logo';
 import AppLogoIcon from './app-logo-icon';
 
-const mainNavItems: NavItem[] = [
+type LinkNavItem = NavItem & { href: NonNullable<NavItem['href']> };
+
+const rightNavItems: LinkNavItem[] = [];
+
+const mainNavItems: LinkNavItem[] = [
     {
         title: 'Dashboard',
         href: dashboard(),

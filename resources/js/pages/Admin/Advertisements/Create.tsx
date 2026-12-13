@@ -1,51 +1,32 @@
 declare function route(name: string, params?: any): string
 
-import AppLayout from "@/layouts/app-layout"
 import { useForm } from "@inertiajs/react"
+import { FormEvent, useState } from "react"
+import toast from "react-hot-toast"
+
+import CheckboxGroup from "@/components/Admin/Advertisement/checkbox-group"
+import { Button } from "@/components/ui/button"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
-import toast from "react-hot-toast"
-import { FormEvent, useState } from "react"
+import AppLayout from "@/layouts/app-layout"
 import { BreadcrumbItem } from "@/types"
-import CheckboxGroup from "@/components/Admin/Advertisement/checkbox-group"
+
+interface PlacementChoice { key: string; label: string; layout: string; available: boolean }
 
 interface AssignProps {
+  placementChoices: PlacementChoice[]
   categories: { id: number; name: string }[]
   subCategories: { id: number; name: string; category_id: number }[]
 }
 
-const adPositions = [
-'Home Right Sidebar One',
-'Single Page Below Article',
-'Single Page Sidebar One',
-'Category Sidebar One',
-'Category Sidebar Two',
-'Category Below Grid',
-'Sub Category Sidebar One',
-'Sub Category Sidebar Two',
-'Sub Category Below Grid',
-'Category Home Section Footer',
-'Category Global Sidebar One',
-'Category Global Sidebar Two',
-'Category Global Below Grid',
-'Sub Category Global Sidebar One',
-'Sub Category Global Sidebar Two',
-'Sub Category Global Below Grid',
-'Global Header Bottom',
-'Global Before Footer',
-'Global Below Grid',
-'Global Sidebar One',
-'Global Sidebar Two'
-]
 
-export default function Assign({ categories, subCategories }: AssignProps) {
+export default function Assign({ categories, subCategories, placementChoices }: AssignProps) {
 
   const [preview,setPreview] = useState<string | null>(null)
 
-  const { data,setData,post,processing } = useForm({
+  const { data,setData,post,processing,errors } = useForm({
     ad_name: "",
     ad_url: "",
     ad_image: null as File | null,
@@ -102,11 +83,17 @@ export default function Assign({ categories, subCategories }: AssignProps) {
                 >
                   <option value="">Select Position</option>
 
-                  {adPositions.map((ad)=>(
-                    <option key={ad} value={ad}>{ad}</option>
+                  {['legacy', 'magazine'].map(layout => (
+                    <optgroup key={layout} label={layout === 'legacy' ? 'Existing / shared positions' : 'Magazine positions'}>
+                      {placementChoices.filter(p => p.layout === layout).map(p => (
+                        <option key={p.key} value={p.key} disabled={!p.available}>{p.label}</option>
+                      ))}
+                    </optgroup>
                   ))}
 
                 </select>
+                {data.ad_name.startsWith('magazine_') && <p className="mt-2 text-sm text-muted-foreground">Magazine: enable Global Ad, remove category assignments and upload an image. Ad Code is not rendered.</p>}
+                {errors.ad_name && <p role="alert" className="mt-2 text-sm text-red-600">{errors.ad_name}</p>}
               </div>
 
 

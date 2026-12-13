@@ -2,11 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\Division;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Models\Upazila;
 
 class District extends Model
 {
@@ -27,10 +25,9 @@ class District extends Model
     {
         return $this->belongsTo(Division::class);
     }
+
     public function upazilas()
     {
         return $this->hasMany(Upazila::class);
     }
-
-
 }

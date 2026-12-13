@@ -3,19 +3,19 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\Logo;
-use Inertia\Inertia;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Inertia\Inertia;
 
 class LogoController extends Controller
 {
     public function index()
     {
-        $logos = Logo::pluck('path','type');
+        $logos = Logo::pluck('path', 'type');
 
         return Inertia::render('Admin/Logos/Index', [
-            'logos' => $logos
+            'logos' => $logos,
         ]);
     }
 
@@ -30,24 +30,24 @@ class LogoController extends Controller
             'favicon' => 'nullable|image|max:512',
         ]);
 
-        $types = ['header','footer','login','dashboard','print','favicon'];
+        $types = ['header', 'footer', 'login', 'dashboard', 'print', 'favicon'];
 
         foreach ($types as $type) {
 
-            if (!$request->hasFile($type)) {
+            if (! $request->hasFile($type)) {
                 continue;
             }
 
             $file = $request->file($type);
 
-            $existing = Logo::where('type',$type)->first();
+            $existing = Logo::where('type', $type)->first();
 
             // delete old file if exists
             if ($existing && Storage::disk('public')->exists($existing->path)) {
                 Storage::disk('public')->delete($existing->path);
             }
 
-            $path = $file->store('logos','public');
+            $path = $file->store('logos', 'public');
 
             Logo::updateOrCreate(
                 ['type' => $type],
@@ -55,6 +55,6 @@ class LogoController extends Controller
             );
         }
 
-        return back()->with('success','Logos updated successfully');
+        return back()->with('success', 'Logos updated successfully');
     }
 }

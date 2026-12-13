@@ -1,8 +1,5 @@
 declare function route(name: string): string
 
-import AppLayout from "@/layouts/app-layout"
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
-
 import {
   LineChart,
   Line,
@@ -11,6 +8,10 @@ import {
   Tooltip,
   ResponsiveContainer
 } from "recharts"
+
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
+import AppLayout from "@/layouts/app-layout"
+
 
 interface Props {
 

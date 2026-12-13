@@ -20,7 +20,14 @@ class SeoSetting extends Model
         'index_site',
         'google_verification_code',
         'bing_verification_code',
-        'copyright_credit'
+        'copyright_credit',
+        'robots_content',
+        'google_analytics_id',
+        'google_tag_manager_id',
+        'facebook_app_id',
+        'default_author',
+        'publisher_name',
+        'publisher_logo',
+        'default_share_image',
     ];
-
 }

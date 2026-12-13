@@ -1,30 +1,36 @@
 declare function route(name: string, params?: any): string
 
-import AppLayout from "@/layouts/app-layout"
 import { useForm } from "@inertiajs/react"
-import { Input } from "@/components/ui/input"
+import { useState } from "react"
+import toast from "react-hot-toast"
+
+import CheckboxGroup from "@/components/Admin/Advertisement/checkbox-group"
 import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
-import toast from "react-hot-toast"
-import { useState } from "react"
-import { Card, CardContent, CardHeader } from "@/components/ui/card"
-import CheckboxGroup from "@/components/Admin/Advertisement/checkbox-group"
+import AppLayout from "@/layouts/app-layout"
 
+
+interface PlacementChoice { key: string; label: string; layout: string; available: boolean }
 
 interface Props {
+  placementChoices: PlacementChoice[]
   ad:any
   categories:any[]
   subCategories:any[]
 }
 
-export default function Edit({ ad, categories, subCategories }:Props) {
+export default function Edit({ ad, categories, subCategories, placementChoices }:Props) {
+
+  const [customPosition, setCustomPosition] = useState(!placementChoices.some(p => p.key === ad.ad_name))
 
   const [preview,setPreview] = useState(
     ad.ad_image ? `/storage/${ad.ad_image}` : null
   )
 
-  const { data,setData,post,processing } = useForm({
+  const { data,setData,post,processing,errors } = useForm({
 
     ad_name: ad.ad_name,
     ad_url: ad.ad_url || "",
@@ -59,11 +65,18 @@ export default function Edit({ ad, categories, subCategories }:Props) {
                 <form onSubmit={submit} className="space-y-6">
 
                     <div>
-                        <label>Ad Name</label>
-                        <Input
-                        value={data.ad_name}
-                        onChange={e=>setData("ad_name",e.target.value)}
-                        />
+                        <label htmlFor="ad-placement">Ad Position</label>
+                        <select id="ad-placement" className="w-full border rounded-md p-2 mt-2" value={customPosition ? '' : data.ad_name} onChange={e => { setCustomPosition(e.target.value === ''); setData('ad_name', e.target.value) }}>
+                          <option value="">Custom / existing position</option>
+                          {['legacy', 'magazine'].map(layout => (
+                            <optgroup key={layout} label={layout === 'legacy' ? 'Existing / shared positions' : 'Magazine positions'}>
+                              {placementChoices.filter(p => p.layout === layout).map(p => <option key={p.key} value={p.key} disabled={!p.available && p.key !== ad.ad_name}>{p.label}</option>)}
+                            </optgroup>
+                          ))}
+                        </select>
+                        {customPosition && <Input aria-label="Custom position name" value={data.ad_name} onChange={e => setData('ad_name', e.target.value)} />}
+                        {String(data.ad_name).startsWith('magazine_') && <p className="mt-2 text-sm text-muted-foreground">Magazine: enable Global Ad, remove category assignments and upload an image. Ad Code is not rendered.</p>}
+                        {errors.ad_name && <p role="alert" className="mt-2 text-sm text-red-600">{errors.ad_name}</p>}
                     </div>
 
                     <div>

@@ -3,15 +3,15 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\Page;
-use Inertia\Inertia;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Inertia\Inertia;
 
 class PageController extends Controller
 {
-     public function index()
+    public function index()
     {
         $pages = Page::latest()->paginate(10);
 
@@ -64,7 +64,7 @@ class PageController extends Controller
     {
         $request->validate([
             'title' => 'required|string|max:255',
-            'slug' => 'required|string|max:255|unique:pages,slug,' . $page->id,
+            'slug' => 'required|string|max:255|unique:pages,slug,'.$page->id,
             'content' => 'nullable|string',
             'thumbnail' => 'sometimes|nullable|image|max:2048',
             'status' => 'boolean',
@@ -106,7 +106,6 @@ class PageController extends Controller
         return back()->with('success', 'Page deleted successfully');
     }
 
-
     public function show($slug)
     {
         $page = Page::where('slug', $slug)
@@ -114,11 +113,7 @@ class PageController extends Controller
             ->firstOrFail();
 
         return Inertia::render('Frontend/Pages/Page', [
-            'page' => $page
+            'page' => $page,
         ]);
     }
-
-    
-
-
 }

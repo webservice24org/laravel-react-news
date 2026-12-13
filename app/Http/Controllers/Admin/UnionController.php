@@ -3,13 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\District;
+use App\Models\Division;
 use App\Models\Union;
 use App\Models\Upazila;
 use Illuminate\Http\Request;
-use Inertia\Inertia;
 use Illuminate\Support\Str;
-use App\Models\District;
-use App\Models\Division;
+use Inertia\Inertia;
 
 class UnionController extends Controller
 {
@@ -47,7 +47,6 @@ class UnionController extends Controller
         ]);
     }
 
-
     /**
      * Store a newly created union.
      */
@@ -55,13 +54,13 @@ class UnionController extends Controller
     {
         $request->validate([
             'upazila_id' => 'required|exists:upazilas,id',
-            'name'       => 'required|string|max:255',
-            'slug'       => 'nullable|string|max:255|unique:unions,slug',
-            'order_no'   => 'nullable|integer',
-            'status'      => ['boolean'],
+            'name' => 'required|string|max:255',
+            'slug' => 'nullable|string|max:255|unique:unions,slug',
+            'order_no' => 'nullable|integer',
+            'status' => ['boolean'],
         ]);
         // Auto-generate slug if not provided
-        if (!$request->filled('slug')) {
+        if (! $request->filled('slug')) {
             $request->merge(['slug' => Str::slug($request->input('name'))]);
         }
 
@@ -77,14 +76,14 @@ class UnionController extends Controller
     {
         $request->validate([
             'upazila_id' => 'required|exists:upazilas,id',
-            'name'       => 'required|string|max:255',
-            'slug'       => 'nullable|string|max:255|unique:unions,slug,' . $union->id,
-            'order_no'   => 'nullable|integer',
-            'status'      => ['boolean'],
+            'name' => 'required|string|max:255',
+            'slug' => 'nullable|string|max:255|unique:unions,slug,'.$union->id,
+            'order_no' => 'nullable|integer',
+            'status' => ['boolean'],
         ]);
 
         // Auto-generate slug if not provided
-        if (!$request->filled('slug')) {
+        if (! $request->filled('slug')) {
             $request->merge(['slug' => Str::slug($request->input('name'))]);
         }
 
@@ -99,6 +98,7 @@ class UnionController extends Controller
     public function destroy(Union $union)
     {
         $union->delete();
+
         return back()->with('success', 'Union deleted successfully.');
     }
 
