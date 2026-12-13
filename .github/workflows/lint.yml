@@ -44,8 +44,8 @@ jobs:
       - name: Check PHP formatting
         run: composer test:lint
 
+      - name: Build assets and generate Wayfinder types
+        run: npm run build
+
       - name: Check TypeScript
         run: npm run types
-
-      - name: Build assets
-        run: npm run build
