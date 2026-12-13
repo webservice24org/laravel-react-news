@@ -51,8 +51,11 @@ class HandleInertiaRequests extends Middleware
 
             'auth' => [
                 'user' => $request->user()
-                    ? $request->user()->load('profile')
+                    ? $request->user()->loadMissing(['profile', 'roles'])
                     : null,
+                'permissions' => fn () => $request->user()
+                    ? $request->user()->getAllPermissions()->pluck('name')->values()
+                    : [],
             ],
 
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') ||
