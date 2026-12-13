@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Domain\Homepage\HomepageLayoutCapability;
+use App\Domain\Homepage\HomepageLayoutKey;
 use App\Domain\Homepage\HomepageLayoutRegistry;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\UpdateHomepageLayoutSettingRequest;
 use App\Models\HomepageLayout;
 use App\Models\HomepageSetting;
 use App\Services\Frontend\HomepageLayoutConfiguration;
@@ -39,4 +41,12 @@ final class HomepageDesignController extends Controller
             'availableDesigns' => $designs,
         ]);
     }
+    public function updateSettings(UpdateHomepageLayoutSettingRequest $request, HomepageLayoutConfiguration $configuration): RedirectResponse
+    {
+        $data = $request->validated();
+        $configuration->updateSetting(HomepageLayoutKey::from($data['layout']), $data['setting'], $data['enabled']);
+
+        return redirect()->route('admin.homepage-designs.index')->with('success', 'Homepage configuration saved.');
+    }
+
 }
