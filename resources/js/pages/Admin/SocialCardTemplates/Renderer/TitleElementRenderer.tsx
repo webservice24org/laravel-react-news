@@ -45,7 +45,7 @@ export default function TitleElementRenderer({
                         ? `${element.radius}px`
                         : undefined,
 
-                textAlign: "left",
+                textAlign: element.textAlign ?? "left",
 
                 whiteSpace:
                     "pre-wrap",
