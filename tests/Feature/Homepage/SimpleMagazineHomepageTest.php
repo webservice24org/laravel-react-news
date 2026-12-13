@@ -2,7 +2,9 @@
 
 namespace Tests\Feature\Homepage;
 
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 class SimpleMagazineHomepageTest extends TestCase
@@ -35,10 +37,10 @@ class SimpleMagazineHomepageTest extends TestCase
                 ->where('availableDesigns.2.status', 'ready'));
     }
 
-    private function adminUser(): \App\Models\User
+    private function adminUser(): User
     {
-        $user = \App\Models\User::factory()->create();
-        $user->assignRole(\Spatie\Permission\Models\Role::findOrCreate('Admin', 'web'));
+        $user = User::factory()->create();
+        $user->assignRole(Role::findOrCreate('Admin', 'web'));
 
         return $user;
     }
