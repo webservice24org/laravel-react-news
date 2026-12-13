@@ -239,6 +239,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('homepage-designs/{layout}/preview', HomepagePreviewController::class)
             ->name('homepage-designs.preview');
 
+        Route::put('homepage-designs/settings', [HomepageDesignController::class, 'updateSettings'])->name('homepage-designs.settings.update');
         Route::post('homepage-designs/activate', [HomepageActivationController::class, 'activate'])->name('homepage-designs.activate');
         Route::post('homepage-designs/restore', [HomepageActivationController::class, 'restore'])->name('homepage-designs.restore');
         Route::get('homepage-designs/history', [HomepageActivationController::class, 'history'])->name('homepage-designs.history');
