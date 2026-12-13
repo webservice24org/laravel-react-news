@@ -8,6 +8,7 @@ use App\Models\UserProfile;
 use App\Services\User\UserProfileService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\ImageManager;
@@ -45,7 +46,7 @@ class UserController extends Controller
             'name' => 'required|string',
             'email' => 'required|email|unique:users',
             'password' => 'required|min:8',
-            'role' => 'required',
+            'role' => ['required', 'string', Rule::exists('roles', 'name')->where('guard_name', 'web')],
             'is_active' => 'boolean',
             'profile_photo' => 'nullable|image|max:5120',
         ]);
@@ -92,7 +93,7 @@ class UserController extends Controller
         $data = $request->validate([
             'name' => 'required|string',
             'email' => 'required|email|unique:users,email,'.$user->id,
-            'role' => 'required',
+            'role' => ['required', 'string', Rule::exists('roles', 'name')->where('guard_name', 'web')],
             'is_active' => 'boolean',
             'profile_photo' => 'nullable|image|max:5120',
         ]);
