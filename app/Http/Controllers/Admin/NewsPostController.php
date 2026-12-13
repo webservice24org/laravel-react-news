@@ -721,7 +721,7 @@ class NewsPostController extends Controller
         $newsPost->loadMissing(['categories:id,name']);
 
         $template = SocialCardTemplate::query()
-            ->where('slug', 'dhaka71-news-card')
+            ->where('slug', 'bazarzatkaran-news-card')
             ->where('status', true)
             ->firstOrFail();
 

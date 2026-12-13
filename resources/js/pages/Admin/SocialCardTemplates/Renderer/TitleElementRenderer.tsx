@@ -40,6 +40,8 @@ export default function TitleElementRenderer({
                         ? `${element.fontSize}px`
                         : undefined,
 
+                fontWeight: element.fontWeight ?? 700,
+
                 borderRadius:
                     element.radius > 0
                         ? `${element.radius}px`
