@@ -65,6 +65,15 @@ class HomepageLayoutResolverTest extends TestCase
         $this->assertSame(HomepageLayoutKey::MagazineEdition, app(HomepageLayoutResolver::class)->resolve()->key);
     }
 
+    public function test_ready_simple_magazine_resolves_to_its_registered_view(): void
+    {
+        $id = DB::table('homepage_layouts')->where('key', 'simple-magazine')->value('id');
+        DB::table('homepage_settings')->where('id', 1)->update(['active_layout_id' => $id]);
+        View::shouldReceive('exists')->once()->with('frontend.homepages.simple-magazine')->andReturn(true);
+
+        $this->assertSame(HomepageLayoutKey::SimpleMagazine, app(HomepageLayoutResolver::class)->resolve()->key);
+    }
+
     public function test_missing_settings_does_not_create_records(): void
     {
         DB::table('homepage_settings')->where('id', 1)->delete();
