@@ -41,7 +41,7 @@ class HeaderDesignController extends Controller
         HeaderDesignResolver $headerDesignResolver
     ): RedirectResponse {
 
-        if (!Schema::hasColumn('header_settings', 'is_enabled')) {
+        if (! Schema::hasColumn('header_settings', 'is_enabled')) {
             return back()->withErrors([
                 'is_enabled' => 'Run the Header visibility migration before saving this setting.',
             ]);
