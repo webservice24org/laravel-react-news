@@ -5,6 +5,23 @@ use Illuminate\Support\Str;
 return [
 
     /*
+    | Laravel 13 restricts classes restored from cache. This allowlist covers
+    | the models and collections intentionally cached by the application.
+    */
+    'serializable_classes' => [
+        App\Models\FrontendSetting::class,
+        App\Models\Logo::class,
+        App\Models\MailConfig::class,
+        App\Models\Menu::class,
+        App\Models\OfficeInfo::class,
+        App\Models\SeoSetting::class,
+        App\Models\SocialConnection::class,
+        App\Models\VideoCategory::class,
+        Illuminate\Database\Eloquent\Collection::class,
+        Illuminate\Support\Collection::class,
+    ],
+
+    /*
     |--------------------------------------------------------------------------
     | Default Cache Store
     |--------------------------------------------------------------------------
