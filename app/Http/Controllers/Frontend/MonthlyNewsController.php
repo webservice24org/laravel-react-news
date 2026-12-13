@@ -6,6 +6,15 @@ use Carbon\Carbon;
 
 class MonthlyNewsController extends BaseFrontendController
 {
+    public function current()
+    {
+        $currentMonthSlug = strtolower(
+            Carbon::now(config('app.timezone'))->format('F-y')
+        );
+
+        return redirect()->route('monthly-news.show', $currentMonthSlug);
+    }
+
     public function show(string $monthYear)
     {
         $month = Carbon::createFromFormat('!F-y', strtolower($monthYear), config('app.timezone'));
