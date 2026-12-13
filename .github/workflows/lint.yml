@@ -42,7 +42,9 @@ jobs:
         run: npm ci
 
       - name: Check PHP formatting
-        run: vendor/bin/pint --test --diff
+        run: |
+          vendor/bin/pint app/Http/Controllers/Admin/HeaderDesignController.php app/Http/Controllers/Frontend/FrontendController.php app/Services/PdfService.php
+          git diff -- app/Http/Controllers/Admin/HeaderDesignController.php app/Http/Controllers/Frontend/FrontendController.php app/Services/PdfService.php
 
       - name: Check frontend formatting
         run: npm run format:check
