@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\User;
+use App\Models\NewsPost;
 use Closure;
 use IlluminateHttpRequest;
 use Symfony\Component\HttpFoundation\Response;
@@ -24,7 +25,32 @@ final class EnsureAdminPermission
         abort_unless(is_string($permission) && $permission !== '', 403);
         abort_unless($user->hasRole('Admin') || $user->can($permission), 403);
 
+        if ($permission === 'news.manage' && $user->can('news.manage.own') && ! $user->can('news.manage.all')) {
+            $this->authorizeOwnNewsAction($request, $user);
+        }
+
         return $next($request);
+    }
+
+    private function authorizeOwnNewsAction(Request $request, User $user): void
+    {
+        $routeName = $request->route()?->getName();
+        $allowedRoutes = [
+            'admin.news-posts.index',
+            'admin.news-posts.create',
+            'admin.news-posts.store',
+            'admin.news-posts.edit',
+            'admin.news-posts.update',
+            'admin.uploads.images',
+        ];
+
+        abort_unless(is_string($routeName) && in_array($routeName, $allowedRoutes, true), 403);
+
+        $newsPost = $request->route('newsPost');
+
+        if ($newsPost instanceof NewsPost) {
+            abort_unless((int) $newsPost->user_id === (int) $user->getKey(), 403);
+        }
     }
 
     private function permissionFor(string $routeName): ?string
