@@ -15,6 +15,8 @@ class HomepageLayoutSettingsTest extends TestCase
         $this->assertTrue($schema->defaults(HomepageLayoutKey::ClassicNews)['show_lead']);
         $this->assertFalse($schema->resolve(HomepageLayoutKey::ClassicNews, ['show_lead' => false])['show_lead']);
         $this->assertTrue($schema->defaults(HomepageLayoutKey::MagazineEdition)['show_edition_selector']);
+        $this->assertTrue($schema->defaults(HomepageLayoutKey::SimpleMagazine)['show_category_navigation']);
+        $this->assertTrue($schema->defaults(HomepageLayoutKey::SimpleMagazine)['show_advertisements']);
     }
 
     public function test_cross_layout_key_is_rejected(): void

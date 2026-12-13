@@ -15,15 +15,19 @@ class HomepageLayoutConfigurationTest extends TestCase
         $service = app(HomepageLayoutConfiguration::class);
         $classic = HomepageLayoutKey::ClassicNews;
         $magazine = HomepageLayoutKey::MagazineEdition;
+        $simpleMagazine = HomepageLayoutKey::SimpleMagazine;
         $before = $service->resolve($classic);
         $other = $service->resolve($magazine);
+        $simpleOther = $service->resolve($simpleMagazine);
         $this->assertNotSame($service->cacheKey($classic), $service->cacheKey($magazine));
+        $this->assertNotSame($service->cacheKey($magazine), $service->cacheKey($simpleMagazine));
         Cache::put($service->cacheKey($classic), 'sentinel', 60);
         DB::beginTransaction();
         try {
             $service->replace($classic, ['show_lead' => ! $before['show_lead']]);
             $this->assertSame(! $before['show_lead'], $service->resolve($classic)['show_lead']);
             $this->assertSame($other, $service->resolve($magazine));
+            $this->assertSame($simpleOther, $service->resolve($simpleMagazine));
             $this->assertSame('sentinel', Cache::get($service->cacheKey($classic)));
         } finally {
             DB::rollBack();

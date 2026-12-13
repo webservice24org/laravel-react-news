@@ -36,9 +36,10 @@ class HomepageDesignRouteTest extends TestCase
             $this->actingAs($user)->get(route('admin.homepage-designs.index'))->assertOk()
                 ->assertInertia(fn (Assert $page) => $page
                     ->component('Admin/HomepageDesigns/Index')
-                    ->has('availableDesigns', 2)
+                    ->has('availableDesigns', 3)
                     ->where('availableDesigns.0.key', 'classic-news')
-                    ->where('availableDesigns.1.key', 'magazine-edition'));
+                    ->where('availableDesigns.1.key', 'magazine-edition')
+                    ->where('availableDesigns.2.key', 'simple-magazine'));
         } finally {
             DB::rollBack();
         }

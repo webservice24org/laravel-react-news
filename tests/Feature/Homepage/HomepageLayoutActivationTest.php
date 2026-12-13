@@ -66,6 +66,25 @@ class HomepageLayoutActivationTest extends TestCase
         app(HomepageLayoutActivationService::class)->activate($this->admin(), HomepageLayoutKey::MagazineEdition, $this->version());
     }
 
+    public function test_simple_magazine_can_be_activated(): void
+    {
+        $actor = $this->admin();
+        $version = $this->version();
+
+        $this->assertTrue(
+            app(HomepageLayoutActivationService::class)->activate($actor, HomepageLayoutKey::SimpleMagazine, $version)
+        );
+        $this->assertSame(
+            DB::table('homepage_layouts')->where('key', 'simple-magazine')->value('id'),
+            HomepageSetting::current()?->active_layout_id
+        );
+        $this->assertDatabaseHas('homepage_layout_activations', [
+            'new_layout_id' => DB::table('homepage_layouts')->where('key', 'simple-magazine')->value('id'),
+            'new_version' => $version + 1,
+            'action' => 'activate',
+        ]);
+    }
+
     public function test_switch_noop_and_restore_are_audited(): void
     {
         $actor = $this->admin();
