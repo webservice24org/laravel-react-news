@@ -19,10 +19,12 @@ class HomepageLayoutSettingsTest extends TestCase
         $this->assertTrue($schema->defaults(HomepageLayoutKey::SimpleMagazine)['show_advertisements']);
     }
 
-    public function test_legacy_ticker_setting_is_ignored_for_simple_magazine(): void
+    public function test_legacy_settings_are_ignored_for_simple_magazine(): void
     {
         $settings = (new HomepageLayoutSettings)->resolve(HomepageLayoutKey::SimpleMagazine, [
             'show_ticker' => false,
+            'show_lead' => true,
+            'show_edition_selector' => false,
         ]);
 
         $this->assertSame([
