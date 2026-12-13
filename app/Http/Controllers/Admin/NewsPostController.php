@@ -725,6 +725,16 @@ class NewsPostController extends Controller
             ->where('status', true)
             ->firstOrFail();
 
+        $publishedAt = '';
+        if ($newsPost->published_at !== null) {
+            $publishedAt = $newsPost->published_at->toIso8601String();
+        }
+
+        $featuredImage = '';
+        if ($newsPost->news_thumbnail !== null && $newsPost->news_thumbnail !== '') {
+            $featuredImage = Storage::url($newsPost->news_thumbnail);
+        }
+
         return Inertia::render('Admin/SocialCardTemplates/Download', [
             'news' => [
                 'id' => $newsPost->getKey(),
@@ -735,11 +745,9 @@ class NewsPostController extends Controller
             'previewData' => [
                 'title' => $newsPost->news_title,
                 'category' => $newsPost->categories->pluck('name')->implode(', '),
-                'published_at' => (string) $newsPost->published_at,
+                'published_at' => $publishedAt,
                 'website' => config('app.url'),
-                'featured_image' => $newsPost->news_thumbnail
-                    ? Storage::url($newsPost->news_thumbnail)
-                    : '',
+                'featured_image' => $featuredImage,
             ],
         ]);
     }
