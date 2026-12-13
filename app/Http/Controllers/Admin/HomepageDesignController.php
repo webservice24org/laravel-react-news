@@ -3,12 +3,15 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Domain\Homepage\HomepageLayoutCapability;
+use App\Domain\Homepage\HomepageLayoutKey;
 use App\Domain\Homepage\HomepageLayoutRegistry;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\UpdateHomepageLayoutSettingRequest;
 use App\Models\HomepageLayout;
 use App\Models\HomepageSetting;
 use App\Services\Frontend\HomepageLayoutConfiguration;
 use App\Services\Frontend\HomepageLayoutResolver;
+use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -38,5 +41,13 @@ final class HomepageDesignController extends Controller
             'resolvedDesign' => $resolver->resolve()->key->value,
             'availableDesigns' => $designs,
         ]);
+    }
+
+    public function updateSettings(UpdateHomepageLayoutSettingRequest $request, HomepageLayoutConfiguration $configuration): RedirectResponse
+    {
+        $data = $request->validated();
+        $configuration->updateSetting(HomepageLayoutKey::from((string) $data['layout']), (string) $data['setting'], (bool) $data['enabled']);
+
+        return redirect()->route('admin.homepage-designs.index')->with('success', 'Homepage configuration saved.');
     }
 }

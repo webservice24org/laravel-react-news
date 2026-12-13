@@ -92,6 +92,7 @@ export default function Index({ selectedDesign, resolvedDesign, availableDesigns
     const [blocked, setBlocked] = useState(false);
     const [pending, setPending] = useState<Confirmation | null>(null);
     const [busy, setBusy] = useState(false);
+    const [pendingSetting, setPendingSetting] = useState<string | null>(null);
     const lock = useRef(false);
     useEffect(() => {
         const controller = new AbortController();
@@ -110,7 +111,7 @@ export default function Index({ selectedDesign, resolvedDesign, availableDesigns
         return () => controller.abort();
     }, [page, revision, selectionVersion]);
     const stale = history !== null && history.version !== selectionVersion;
-    const canSelect = (key: string) => !busy && !blocked && !stale && selectionVersion !== null && Number.isSafeInteger(selectionVersion) && selectionVersion > 0 && key !== selectedDesign && availableDesigns.some((design) => design.key === key && design.status === 'ready');
+    const canSelect = (key: string) => !busy && pendingSetting === null && !blocked && !stale && selectionVersion !== null && Number.isSafeInteger(selectionVersion) && selectionVersion > 0 && key !== selectedDesign && availableDesigns.some((design) => design.key === key && design.status === 'ready');
     const open = (target: string, historyId?: number) => {
         if (selectionVersion === null || !canSelect(target)) return;
         setMessage(''); setError(''); setPending({ target, version: selectionVersion, historyId });
@@ -127,6 +128,20 @@ export default function Index({ selectedDesign, resolvedDesign, availableDesigns
             onFinish: () => { lock.current = false; setBusy(false); },
         });
     };
+
+    const updateSetting = (design: Design, setting: string, enabled: boolean) => {
+        if (busy || pendingSetting !== null || design.settings === null || design.status !== 'ready') return;
+        setPendingSetting(`${design.key}:${setting}`);
+        setMessage('');
+        setError('');
+        router.put(`${endpoint}/settings`, { layout: design.key, setting, enabled: !enabled }, {
+            preserveScroll: true,
+            onSuccess: () => setMessage(`${label(setting)} saved for ${design.name}.`),
+            onError: (errors) => setError(Object.values(errors).join(' ') || 'Homepage configuration could not be saved.'),
+            onFinish: () => setPendingSetting(null),
+        });
+    };
+
     const name = (key: string | null) => availableDesigns.find((design) => design.key === key)?.name ?? key ?? 'None';
     return (
         <AppLayout breadcrumbs={[{ title: 'Homepage Designs', href: '/admin/homepage-designs' }]}>
@@ -147,7 +162,7 @@ export default function Index({ selectedDesign, resolvedDesign, availableDesigns
                     </section>
                 </div>
                 {selectedDesign !== resolvedDesign && <p role="status" className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-sm">The resolver is using a fallback layout. The stored selection has not been changed.</p>}
-                <p className="rounded-lg border bg-muted/40 p-4 text-sm">Preview is read-only. Selection changes are recorded in history. Public homepage switching and editing are not connected yet.</p>
+                <p className="rounded-lg border bg-muted/40 p-4 text-sm">Activate a design to use it on the public homepage. Use each design's switches to control category navigation, lead content, ticker, edition selection and advertisements.</p>
                 <p className="text-sm">Selection version: {selectionVersion ?? 'Unavailable'}</p>
                 {message && <p role="status" className="rounded-lg border p-3 text-sm">{message}</p>}
                 {error && <p role="alert" className="rounded-lg border border-destructive p-3 text-sm">{error}</p>}
@@ -178,8 +193,22 @@ export default function Index({ selectedDesign, resolvedDesign, availableDesigns
                                 <h4 className="text-sm font-semibold">Configuration</h4>
                                 {design.settings === null ? <p className="text-sm text-muted-foreground">Configuration unavailable.</p> : (
                                     <dl className="divide-y">{Object.entries(design.settings).map(([key, enabled]) => (
-                                        <div key={key} className="flex flex-wrap justify-between gap-2 py-2 text-sm">
-                                            <dt>{label(key)}</dt><dd className="font-medium">{enabled ? 'Enabled' : 'Disabled'}</dd>
+                                        <div key={key} className="flex flex-wrap items-center justify-between gap-3 py-2 text-sm">
+                                            <dt>{label(key)}</dt>
+                                            <dd className="flex items-center gap-3">
+                                                <span className="min-w-16 text-right font-medium">{enabled ? 'Enabled' : 'Disabled'}</span>
+                                                <button
+                                                    type="button"
+                                                    role="switch"
+                                                    aria-checked={enabled}
+                                                    aria-label={`${label(key)}: ${enabled ? 'Enabled' : 'Disabled'}`}
+                                                    disabled={busy || pendingSetting !== null || design.status !== 'ready'}
+                                                    onClick={() => updateSetting(design, key, enabled)}
+                                                    className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50 ${enabled ? 'bg-primary' : 'bg-muted-foreground/40'}`}
+                                                >
+                                                    <span aria-hidden="true" className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${enabled ? 'translate-x-6' : 'translate-x-1'}`} />
+                                                </button>
+                                            </dd>
                                         </div>
                                     ))}</dl>
                                 )}
@@ -205,7 +234,7 @@ export default function Index({ selectedDesign, resolvedDesign, availableDesigns
                 <Dialog open={pending !== null} onOpenChange={(value) => { if (!value && !lock.current) setPending(null); }}>
                     <DialogContent onEscapeKeyDown={(event) => { if (lock.current) event.preventDefault(); }} onInteractOutside={(event) => { if (lock.current) event.preventDefault(); }}>
                         <DialogTitle>Confirm {pending?.historyId !== undefined ? 'restoration' : 'activation'}</DialogTitle>
-                        <DialogDescription>Update the stored selection and record an audit event. Public rendering is not connected yet.</DialogDescription>
+                        <DialogDescription>Update the stored homepage selection and record an audit event.</DialogDescription>
                         {pending && <div className="space-y-3 text-sm"><p className="break-words">Current: {name(selectedDesign)}</p><p className="break-words">Proposed: {name(pending.target)}</p><p>Expected version: {pending.version}</p><div className="flex flex-wrap justify-end gap-2"><button type="button" className={control} disabled={busy} onClick={() => setPending(null)}>Cancel</button><button type="button" className={`${control} bg-primary text-primary-foreground`} disabled={!canSelect(pending.target) || pending.version !== selectionVersion} onClick={submit}>{busy ? 'Saving…' : 'Confirm'}</button></div></div>}
                     </DialogContent>
                 </Dialog>

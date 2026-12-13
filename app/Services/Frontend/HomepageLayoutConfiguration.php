@@ -63,4 +63,33 @@ final class HomepageLayoutConfiguration
             });
         });
     }
+
+    public function updateSetting(HomepageLayoutKey $key, string $name, bool $enabled): void
+    {
+        if (! array_key_exists($name, $this->schema->defaults($key))) {
+            throw new InvalidArgumentException('Invalid homepage setting: '.$name);
+        }
+
+        DB::transaction(function () use ($key, $name, $enabled): void {
+            $layout = HomepageLayout::query()->where('key', $key->value)->lockForUpdate()->firstOrFail();
+            $raw = $layout->getRawOriginal('settings');
+            if ($raw !== null && ! is_string($raw)) {
+                throw new InvalidArgumentException('Invalid stored homepage configuration.');
+            }
+
+            $stored = $raw === null || $raw === 'null' ? [] : json_decode($raw, true);
+            if (! is_array($stored)) {
+                throw new InvalidArgumentException('Invalid stored homepage configuration.');
+            }
+
+            $settings = $this->schema->resolve($key, $stored);
+            $settings[$name] = $enabled;
+            $validated = $this->schema->resolve($key, $settings);
+            $layout->forceFill(['settings' => $validated])->saveOrFail();
+
+            DB::afterCommit(function () use ($key): void {
+                Cache::forget($this->cacheKey($key));
+            });
+        });
+    }
 }
