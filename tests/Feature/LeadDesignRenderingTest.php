@@ -119,12 +119,12 @@ class LeadDesignRenderingTest extends TestCase
         );
 
         $this->assertStringContainsString(
-            'lg:grid-cols-12',
+            'lg:grid-cols-4',
             $html
         );
 
         $this->assertStringContainsString(
-            'lg:col-span-6',
+            'lg:col-span-2',
             $html
         );
 
