@@ -342,6 +342,7 @@ class NewsService
                 $month->copy()->startOfMonth(),
                 $month->copy()->endOfMonth(),
             ])
+            ->orderByDesc('is_lead')
             ->latest('published_at')
             ->paginate($perPage);
     }
