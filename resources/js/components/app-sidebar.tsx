@@ -100,14 +100,14 @@ const mainNavItems: SidebarNavItem[] = [
     items: [
       {
         title: "News Posts",
-      permission: 'news.manage',
+      permission: 'news.posts.view',
         icon: LayoutGrid,
         href: route("admin.news-posts.index"),
         routeName: "admin.news-posts.index",
       },
       {
         title: "Add News Post",
-      permission: 'news.manage',
+      permission: 'news.posts.create',
         icon: FilePlus,
         href: route("admin.news-posts.create"),
         routeName: "admin.news-posts.create",
