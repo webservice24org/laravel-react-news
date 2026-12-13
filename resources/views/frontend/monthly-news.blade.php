@@ -22,7 +22,7 @@
                     Browse the stories published during {{ $monthlyArchiveTitle }}.
                 </p>
                 <p class="mt-4 text-sm font-medium text-white/85">
-                    {{ number_format($archive->total()) }} {{ Str::plural('story', $archive->total()) }} in this edition
+                    {{ number_format($archive->total()) }} stories in this edition
                 </p>
             </div>
 
