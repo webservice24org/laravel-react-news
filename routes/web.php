@@ -45,6 +45,7 @@ use App\Http\Controllers\Frontend\FrontPageController;
 use App\Http\Controllers\Frontend\FrontTagController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\MagazineEditionPageController;
+use App\Http\Controllers\Frontend\MonthlyNewsController;
 use App\Http\Controllers\Frontend\NewsCommentController;
 use App\Http\Controllers\Frontend\NewsController;
 use App\Http\Controllers\Frontend\PublicNewsCommentController;
@@ -408,6 +409,10 @@ Route::get('/search/suggestions', [SearchController::class, 'suggestions'])->nam
 Route::get('/archive/{date}', [ArchiveController::class, 'show'])
     ->where('date', '\d{4}-\d{2}-\d{2}')
     ->name('archive.show');
+
+Route::get('/{monthYear}', [MonthlyNewsController::class, 'show'])
+    ->where('monthYear', '(january|february|march|april|may|june|july|august|september|october|november|december)-[0-9]{2}')
+    ->name('monthly-news.show');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index']);
 

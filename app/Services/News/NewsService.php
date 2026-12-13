@@ -330,6 +330,23 @@ class NewsService
     }
 
     /**
+     * Published news for a selected calendar month in the application timezone.
+     */
+    public function monthArchive(Carbon $month, int $perPage = 12)
+    {
+        return NewsPost::query()
+            ->with(['categories', 'author'])
+            ->published()
+            ->where('is_active', true)
+            ->whereBetween('published_at', [
+                $month->copy()->startOfMonth(),
+                $month->copy()->endOfMonth(),
+            ])
+            ->latest('published_at')
+            ->paginate($perPage);
+    }
+
+    /**
      * Archive by date.
      */
     public function archiveByDate(string $date, int $perPage = 12)
