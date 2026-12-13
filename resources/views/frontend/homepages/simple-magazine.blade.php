@@ -49,7 +49,7 @@
         aria-label="সহজ ম্যাগাজিন হোমপেজ" data-simple-magazine-homepage>
         <aside class="flex min-w-0 lg:col-span-2">
             @if(($homepageSettings['show_category_navigation'] ?? false) && !empty($magazineNavigation))
-                @include('partials.magazine.navigation', ['items' => $magazineNavigation])
+                @include('partials.magazine.simple-navigation', ['items' => $magazineNavigation])
             @elseif($homepageSettings['show_category_navigation'] ?? false)
                 <p class="w-full rounded-lg border border-neutral-200 bg-white p-3 text-sm text-neutral-600"
                     data-simple-magazine-navigation-empty>বিভাগের মেনু এখনো যোগ করা হয়নি।</p>
