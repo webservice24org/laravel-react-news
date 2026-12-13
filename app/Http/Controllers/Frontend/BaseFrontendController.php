@@ -24,11 +24,11 @@ class BaseFrontendController extends Controller
         $data = [];
 
         if ($includeSidebarNews && ! array_key_exists('latestNews', $provided)) {
-            $data['latestNews'] = $this->newsService->latestForSidebar(8);
+            $data['latestNews'] = $this->newsService->latest(8);
         }
 
         if ($includeSidebarNews && ! array_key_exists('mostViewedNews', $provided)) {
-            $data['mostViewedNews'] = $this->newsService->mostViewedForSidebar(8);
+            $data['mostViewedNews'] = $this->newsService->mostViewed(8);
         }
 
         if (! array_key_exists('ads', $provided)) {
