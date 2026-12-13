@@ -14,6 +14,7 @@ use App\Services\PdfService;
 
 class FrontendController extends Controller
 {
+
     public function show(NewsPost $newsPost)
     {
         $newsPost->load([
