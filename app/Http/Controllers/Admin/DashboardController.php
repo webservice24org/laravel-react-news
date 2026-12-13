@@ -14,7 +14,7 @@ class DashboardController extends Controller
     public function index(Request $request)
     {
         $user = $request->user();
-        $canViewAnalytics = $user?->can('analytics.view') ?? false;
+        $canViewAnalytics = $user !== null && ($user->hasRole('Admin') || $user->can('analytics.view'));
         $range = $request->query('range', 'Daily');
         $now = Carbon::now();
 
