@@ -19,8 +19,25 @@ import {
 
 declare function route(name?: string, params?: any): any;
 
+interface NavigationPageProps extends Record<string, unknown> {
+  auth?: {
+    permissions?: string[];
+  };
+}
+
 export function NavMain({ items }: { items: any[] }) {
-  const { url } = usePage();
+  const { url, props } = usePage<NavigationPageProps>();
+  const permissions = props.auth?.permissions ?? [];
+  const canSee = (item: any) => !item.permission || permissions.includes(item.permission);
+  const visibleItems = items.reduce((visible: any[], item: any) => {
+    if (!canSee(item)) return visible;
+
+    const children = item.items?.filter((subItem: any) => canSee(subItem));
+    if (item.items && children.length === 0) return visible;
+
+    visible.push(item.items ? { ...item, items: children } : item);
+    return visible;
+  }, []);
 
   // Helper to check active state
   const isItemActive = (item: any) => {
@@ -45,7 +62,7 @@ export function NavMain({ items }: { items: any[] }) {
     <SidebarGroup>
       <SidebarGroupLabel>Navigation</SidebarGroupLabel>
       <SidebarMenu>
-        {items.map((item) => {
+        {visibleItems.map((item) => {
           const hasChildren = item.items && item.items.length > 0;
           const isParentActive = hasChildren && item.items.some((subItem: any) => isItemActive(subItem));
           const isSingleActive = !hasChildren && isItemActive(item);

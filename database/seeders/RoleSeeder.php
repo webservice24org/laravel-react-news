@@ -9,16 +9,13 @@ class RoleSeeder extends Seeder
 {
     public function run(): void
     {
-        $roles = [
-            'Admin',
-            'Editor',
-            'Seo Expert',
-            'Reporter',
-            'Subscriber',
-        ];
+        foreach (config('admin_access.roles', []) as $roleName => $permissions) {
+            $role = Role::firstOrCreate([
+                'name' => $roleName,
+                'guard_name' => 'web',
+            ]);
 
-        foreach ($roles as $role) {
-            Role::firstOrCreate(['name' => $role]);
+            $role->givePermissionTo($permissions);
         }
     }
 }

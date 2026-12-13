@@ -54,6 +54,7 @@ use App\Http\Controllers\Frontend\VideoController;
 use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\EnsureActiveAdminAccount;
+use App\Http\Middleware\EnsureAdminPermission;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
@@ -63,10 +64,12 @@ Route::get('/magazine/editions/{editionKey}', [MagazineEditionPageController::cl
     ->name('magazine.editions.show');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('dashboard', [DashboardController::class, 'index'])
+        ->middleware(EnsureActiveAdminAccount::class)
+        ->name('dashboard');
 });
 
-Route::middleware(['auth', 'verified'])
+Route::middleware(['auth', 'verified', EnsureActiveAdminAccount::class, EnsureAdminPermission::class])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
@@ -89,7 +92,7 @@ Route::middleware(['auth', 'verified'])
 
 Route::middleware(['auth'])->group(function () {
 
-    Route::middleware(['role:Admin', EnsureActiveAdminAccount::class])->prefix('admin/')->name('admin.')->group(function () {
+    Route::middleware([EnsureActiveAdminAccount::class, EnsureAdminPermission::class])->prefix('admin/')->name('admin.')->group(function () {
         require __DIR__.'/magazine-admin.php';
 
         Route::get('users', [UserController::class, 'index'])->name('users.index');
