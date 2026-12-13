@@ -735,7 +735,7 @@ class NewsPostController extends Controller
             'previewData' => [
                 'title' => $newsPost->news_title,
                 'category' => $newsPost->categories->pluck('name')->implode(', '),
-                'published_at' => $newsPost->published_at?->toIso8601String() ?? '',
+                'published_at' => (string) $newsPost->published_at,
                 'website' => config('app.url'),
                 'featured_image' => $newsPost->news_thumbnail
                     ? Storage::url($newsPost->news_thumbnail)
