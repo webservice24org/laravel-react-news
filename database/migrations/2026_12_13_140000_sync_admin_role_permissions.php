@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Spatie\Permission\Models\Permission;
+use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
 
@@ -40,12 +41,19 @@ return new class extends Migration
             }
         }
 
-        Permission::query()
+        $permissionIds = Permission::query()
             ->where('guard_name', 'web')
             ->whereIn('name', $permissionNames)
-            ->whereDoesntHave('roles')
-            ->whereDoesntHave('users')
-            ->delete();
+            ->pluck('id');
+
+        $rolePermissionTable = config('permission.table_names.role_has_permissions', 'role_has_permissions');
+        $modelPermissionTable = config('permission.table_names.model_has_permissions', 'model_has_permissions');
+        $hasRoleAssignments = DB::table($rolePermissionTable)->whereIn('permission_id', $permissionIds)->exists();
+        $hasDirectAssignments = DB::table($modelPermissionTable)->whereIn('permission_id', $permissionIds)->exists();
+
+        if (! $hasRoleAssignments && ! $hasDirectAssignments) {
+            Permission::query()->whereIn('id', $permissionIds)->delete();
+        }
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();
     }
