@@ -5,6 +5,9 @@
     <img
         src="{{ news_thumbnail($news->news_thumbnail) }}"
         alt="{{ $news->news_title }}"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
         class="w-full max-h-125 object-contain rounded-lg bg-gray-100"
     >
 
