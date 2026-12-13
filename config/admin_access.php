@@ -5,6 +5,8 @@ return [
         'dashboard.view',
         'users.manage',
         'news.manage',
+        'news.manage.all',
+        'news.manage.own',
         'taxonomy.manage',
         'videos.manage',
         'comments.moderate',
@@ -24,6 +26,7 @@ return [
             'dashboard.view',
             'users.manage',
             'news.manage',
+            'news.manage.all',
             'taxonomy.manage',
             'videos.manage',
             'comments.moderate',
@@ -40,6 +43,7 @@ return [
         'Editor' => [
             'dashboard.view',
             'news.manage',
+            'news.manage.all',
             'taxonomy.manage',
             'videos.manage',
             'comments.moderate',
@@ -54,6 +58,7 @@ return [
         'Reporter' => [
             'dashboard.view',
             'news.manage',
+            'news.manage.own',
         ],
         'Subscriber' => [
             'dashboard.view',
