@@ -2,10 +2,10 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\User;
 use App\Models\NewsPost;
+use App\Models\User;
 use Closure;
-use IlluminateHttpRequest;
+use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 final class EnsureAdminPermission
