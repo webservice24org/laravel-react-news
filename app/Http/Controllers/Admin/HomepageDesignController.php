@@ -11,6 +11,7 @@ use App\Models\HomepageLayout;
 use App\Models\HomepageSetting;
 use App\Services\Frontend\HomepageLayoutConfiguration;
 use App\Services\Frontend\HomepageLayoutResolver;
+use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -41,6 +42,7 @@ final class HomepageDesignController extends Controller
             'availableDesigns' => $designs,
         ]);
     }
+
     public function updateSettings(UpdateHomepageLayoutSettingRequest $request, HomepageLayoutConfiguration $configuration): RedirectResponse
     {
         $data = $request->validated();
