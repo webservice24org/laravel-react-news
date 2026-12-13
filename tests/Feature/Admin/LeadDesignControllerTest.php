@@ -134,7 +134,6 @@ class LeadDesignControllerTest extends TestCase
 
         $this->assertFalse($user->hasRole('Admin'));
 
-
         $this->actingAs($user)
             ->put(route('admin.lead-designs.update'), [
                 'active_design' => LeadDesignSetting::DESIGN_TWO,
