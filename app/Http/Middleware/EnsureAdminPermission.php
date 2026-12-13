@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\User;
 use Closure;
 use IlluminateHttpRequest;
 use Symfony\Component\HttpFoundation\Response;
@@ -13,14 +14,14 @@ final class EnsureAdminPermission
         $user = $request->user();
         $routeName = $request->route()?->getName();
 
-        abort_unless($user, 401);
+        abort_unless($user instanceof User, 401);
         abort_unless(is_string($routeName), 403);
 
         $permission = $this->permissionFor($routeName);
 
         // A missing mapping fails closed so a newly-added admin route cannot
         // accidentally become available to every authenticated role.
-        abort_unless($permission, 403);
+        abort_unless(is_string($permission) && $permission !== '', 403);
         abort_unless($user->hasRole('Admin') || $user->can($permission), 403);
 
         return $next($request);
@@ -43,6 +44,8 @@ final class EnsureAdminPermission
 
         uksort($matches, static fn (string $left, string $right): int => strlen($right) <=> strlen($left));
 
-        return reset($matches) ?: null;
+        $permission = reset($matches);
+
+        return is_string($permission) ? $permission : null;
     }
 }
