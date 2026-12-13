@@ -24,6 +24,12 @@ final class HomepageLayoutSettings
     {
         $defaults = $this->defaults($key);
         foreach ($settings as $name => $value) {
+            // Older local Simple Magazine rows may carry the classic ticker setting.
+            // This layout has no ticker, so ignore that legacy key without exposing it as a control.
+            if ($key === HomepageLayoutKey::SimpleMagazine && $name === 'show_ticker') {
+                continue;
+            }
+
             if (! array_key_exists($name, $defaults) || ! is_bool($value)) {
                 throw new InvalidArgumentException('Invalid homepage setting: '.$name);
             }
