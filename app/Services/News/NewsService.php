@@ -247,6 +247,7 @@ class NewsService
     public function latest(int $limit = 5, ?int $excludeId = null)
     {
         return NewsPost::query()
+            ->select(['id', 'user_id', 'slug', 'news_title', 'news_thumbnail', 'published_at', 'view_count'])
             ->with('categories')
             ->when($excludeId, function ($query) use ($excludeId) {
                 $query->where('id', '!=', $excludeId);
@@ -261,6 +262,7 @@ class NewsService
     public function mostViewed(int $limit = 5, ?int $excludeId = null)
     {
         return NewsPost::query()
+            ->select(['id', 'user_id', 'slug', 'news_title', 'news_thumbnail', 'published_at', 'view_count'])
             ->with('categories')
             ->when($excludeId, function ($query) use ($excludeId) {
                 $query->where('id', '!=', $excludeId);
