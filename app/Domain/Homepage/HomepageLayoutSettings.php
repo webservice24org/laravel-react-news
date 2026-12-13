@@ -24,9 +24,9 @@ final class HomepageLayoutSettings
     {
         $defaults = $this->defaults($key);
         foreach ($settings as $name => $value) {
-            // Older local Simple Magazine rows may carry the classic ticker setting.
-            // This layout has no ticker, so ignore that legacy key without exposing it as a control.
-            if ($key === HomepageLayoutKey::SimpleMagazine && $name === 'show_ticker') {
+            // Older local Simple Magazine rows may contain settings copied from other layouts.
+            // Ignore only known layout-specific keys that Simple Magazine does not use.
+            if ($key === HomepageLayoutKey::SimpleMagazine && in_array($name, ['show_ticker', 'show_lead', 'show_edition_selector'], true)) {
                 continue;
             }
 
