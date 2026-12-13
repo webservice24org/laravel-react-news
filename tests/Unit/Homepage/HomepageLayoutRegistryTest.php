@@ -15,7 +15,7 @@ final class HomepageLayoutRegistryTest extends TestCase
     public function test_registry_has_exact_initial_keys(): void
     {
         $registry = new HomepageLayoutRegistry;
-        self::assertSame(['classic-news', 'magazine-edition'], $registry->keys());
+        self::assertSame(['classic-news', 'magazine-edition', 'simple-magazine'], $registry->keys());
         self::assertSame(Key::cases(), array_map(static fn ($layout) => $layout->key, $registry->all()));
     }
 
@@ -36,6 +36,14 @@ final class HomepageLayoutRegistryTest extends TestCase
         self::assertSame(Status::Draft, $layout->initialStatus);
         self::assertTrue($layout->supports(Capability::EditionSelector));
         self::assertFalse($layout->supports(Capability::LeadDesign));
+    }
+
+    public function test_simple_magazine_is_ready_with_its_own_view(): void
+    {
+        $layout = (new HomepageLayoutRegistry)->get(Key::SimpleMagazine);
+        self::assertSame('frontend.homepages.simple-magazine', $layout->view);
+        self::assertSame(Status::Ready, $layout->initialStatus);
+        self::assertTrue($layout->supports(Capability::Advertisements));
     }
 
     public function test_unknown_and_path_like_keys_are_rejected(): void
