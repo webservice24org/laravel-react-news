@@ -55,6 +55,7 @@ class NewsPostController extends Controller
     public function create()
     {
         return Inertia::render('Admin/News/Create', [
+            'canPublish' => auth()->user()?->can('news.posts.publish') ?? false,
             'categories' => Category::where('status', true)->get(['id', 'name']),
             'subcategories' => SubCategory::where('status', true)->get(['id', 'name', 'category_id']),
             'tags' => Tag::orderBy('name')->get(['id', 'name']),
@@ -306,6 +307,8 @@ class NewsPostController extends Controller
         ]);
 
         return Inertia::render('Admin/News/Edit', [
+            'canPublish' => auth()->user()?->can('news.posts.publish') ?? false,
+            'canDelete' => auth()->user()?->can('news.posts.delete') ?? false,
             'newsPost' => [
                 ...$newsPost->toArray(),
 
