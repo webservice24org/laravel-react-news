@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+const initializeVideoModal = () => {
     const modal = document.getElementById("video-player-modal");
 
     if (!modal) return;
@@ -109,4 +109,10 @@ document.addEventListener("DOMContentLoaded", () => {
             closeModal();
         }
     });
-});
+};
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeVideoModal, { once: true });
+} else {
+    initializeVideoModal();
+}
