@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\District;
 use App\Models\Division;
 use App\Models\Logo;
+use App\Models\SocialCardTemplate;
 use App\Models\NewsPost;
 use App\Models\SubCategory;
 use App\Models\Tag;
@@ -713,6 +714,35 @@ class NewsPostController extends Controller
         }
 
         return back()->with('success', 'Selected news posts deleted successfully.');
+    }
+
+
+    public function downloadSocialCard(NewsPost $newsPost)
+    {
+        $newsPost->loadMissing(['categories:id,name']);
+
+        $template = SocialCardTemplate::query()
+            ->where('slug', 'dhaka71-news-card')
+            ->where('status', true)
+            ->firstOrFail();
+
+        return Inertia::render('Admin/SocialCardTemplates/Download', [
+            'news' => [
+                'id' => $newsPost->getKey(),
+                'news_title' => $newsPost->news_title,
+                'slug' => $newsPost->slug,
+            ],
+            'template' => $template,
+            'previewData' => [
+                'title' => $newsPost->news_title,
+                'category' => $newsPost->categories->pluck('name')->implode(', '),
+                'published_at' => $newsPost->published_at?->toIso8601String() ?? '',
+                'website' => config('app.url'),
+                'featured_image' => $newsPost->news_thumbnail
+                    ? Storage::url($newsPost->news_thumbnail)
+                    : '',
+            ],
+        ]);
     }
 
     public function createSocialCard(

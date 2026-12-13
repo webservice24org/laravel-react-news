@@ -80,6 +80,18 @@ function normalizeElement(
         radius:
             Number(element.radius) || 8,
 
+        borderRadius:
+            typeof element.borderRadius === "string"
+                ? element.borderRadius
+                : undefined,
+
+        textAlign:
+            element.textAlign === "center" || element.textAlign === "right"
+                ? element.textAlign
+                : element.textAlign === "left"
+                  ? "left"
+                  : undefined,
+
         /*
          * Image element settings.
          *

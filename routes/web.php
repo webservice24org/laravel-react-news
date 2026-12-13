@@ -187,6 +187,11 @@ Route::middleware(['auth'])->group(function () {
             [NewsPostController::class, 'createSocialCard']
         )->name('news-posts.social-card.create');
 
+        Route::get(
+            'news-posts/{newsPost}/social-card/download',
+            [NewsPostController::class, 'downloadSocialCard']
+        )->name('news-posts.social-card.download');
+
         /** Video Post Manager */
         Route::prefix('video-categories')
             ->name('video-categories.')

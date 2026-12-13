@@ -4,7 +4,7 @@ declare function route(
     params?: any
 ): string;
 import { Head, Link, router, usePage } from "@inertiajs/react"
-import { MoreHorizontal, Pencil, Power, FilterX, ImageIcon } from "lucide-react"
+import { MoreHorizontal, Pencil, Power, FilterX, ImageIcon, Download } from "lucide-react"
 import React, { useMemo, useState } from "react"
 import { toast } from "react-hot-toast"
 
@@ -492,6 +492,23 @@ export default function Index({ newsPosts, categories = [], authors = [] }: Inde
                                     <ImageIcon className="h-4 w-4" />
                                     Create Social Card
                                 </DropdownMenuItem>)}
+
+                              {can("seo.manage") && (
+                                <DropdownMenuItem
+                                    onClick={() =>
+                                        router.visit(
+                                            route(
+                                                "admin.news-posts.social-card.download",
+                                                n.id
+                                            )
+                                        )
+                                    }
+                                    className="flex cursor-pointer items-center gap-2"
+                                >
+                                    <Download className="h-4 w-4" />
+                                    Download Social Card
+                                </DropdownMenuItem>
+                              )}
 
                               <DropdownMenuSeparator />
 

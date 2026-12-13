@@ -35,9 +35,10 @@ export default function ImageElementRenderer({
                 display: "block",
 
                 borderRadius:
-                    element.radius > 0
+                    element.borderRadius ||
+                    (element.radius > 0
                         ? `${element.radius}px`
-                        : undefined,
+                        : undefined),
             }}
         />
     );

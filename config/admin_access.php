@@ -105,6 +105,7 @@ return [
         'admin.news-posts.bulk-destroy' => 'news.posts.delete',
         'admin.news-posts.toggle-active' => 'news.posts.publish',
         'admin.news-posts.social-card.create' => 'seo.manage',
+        'admin.news-posts.social-card.download' => 'seo.manage',
         'admin.uploads.images' => 'news.posts.create',
         'admin.uploads.images.destroy' => 'news.posts.edit',
 
