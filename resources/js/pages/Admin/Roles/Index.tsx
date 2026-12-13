@@ -1,3 +1,4 @@
+declare function route(name: string, params?: any): string;
 import { Head, router } from "@inertiajs/react"
 import { useEffect, useMemo, useState } from "react"
 import { toast } from "react-hot-toast"
