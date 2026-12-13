@@ -2,7 +2,7 @@
     'news',
 
     'showCategory' => false,
-    'showExcerpt' => true,
+    'showExcerpt' => true,\n    'eager' => false,
     'showDate' => true,
     'contentClass' => 'p-4',
 
@@ -19,7 +19,7 @@
 
 
 @php
-    $category = $news->categories->first();
+    $category = $showCategory ? $news->categories->first() : null;
 @endphp
 
 <article class="group {{ $cardClass }}">
