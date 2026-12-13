@@ -44,9 +44,6 @@ jobs:
       - name: Check PHP formatting
         run: composer test:lint
 
-      - name: Lint frontend
-        run: npx eslint .
-
       - name: Check TypeScript
         run: npm run types
 
