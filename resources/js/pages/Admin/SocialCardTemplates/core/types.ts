@@ -14,6 +14,7 @@ export interface TemplateElement {
     radius: number;
     borderRadius?: string;
     textAlign?: 'left' | 'center' | 'right';
+    fontWeight?: number;
 
     imageSource?: "news" | "custom";
     imageUrl?: string | null;   

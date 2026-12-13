@@ -80,6 +80,9 @@ function normalizeElement(
         radius:
             Number(element.radius) || 8,
 
+        fontWeight:
+            Number(element.fontWeight) || undefined,
+
         borderRadius:
             typeof element.borderRadius === "string"
                 ? element.borderRadius

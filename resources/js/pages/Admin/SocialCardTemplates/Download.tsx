@@ -71,7 +71,7 @@ export default function DownloadSocialCard({ news, template, previewData }: Prop
             }
 
             await exportElementToPng(canvas, {
-                filename: "dhaka71-" + (news.slug || news.id) + "-social-card",
+                filename: "bazarzatkaran-" + (news.slug || news.id) + "-social-card",
                 pixelRatio: 1,
             });
             setMessage("Your social card has been downloaded.");
