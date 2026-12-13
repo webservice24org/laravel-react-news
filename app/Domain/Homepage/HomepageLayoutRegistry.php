@@ -38,6 +38,17 @@ final class HomepageLayoutRegistry
                     HomepageLayoutCapability::Advertisements,
                 ],
             ),
+            HomepageLayoutKey::SimpleMagazine => new HomepageLayoutDefinition(
+                key: $key,
+                name: 'Simple Magazine',
+                description: 'Circular category navigation with magazine advertisements.',
+                view: 'frontend.homepages.simple-magazine',
+                initialStatus: HomepageLayoutStatus::Ready,
+                capabilities: [
+                    HomepageLayoutCapability::Builder,
+                    HomepageLayoutCapability::Advertisements,
+                ],
+            ),
         };
     }
 
