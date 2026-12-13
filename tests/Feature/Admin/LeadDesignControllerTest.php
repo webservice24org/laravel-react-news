@@ -6,7 +6,7 @@ use App\Models\LeadDesignSetting;
 use App\Models\User;
 use App\Services\Frontend\LeadDesignResolver;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Gate;
+use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 class LeadDesignControllerTest extends TestCase
@@ -17,18 +17,10 @@ class LeadDesignControllerTest extends TestCase
     {
         $admin = User::factory()->create();
 
-        // Configure the same admin role/permission used by
-        // your existing HeaderDesignControllerTest.
-        //
-        // Example for Spatie:
-        // $admin->assignRole('admin');
+        Role::findOrCreate('Admin', 'web');
+        $admin->assignRole('Admin');
 
         $this->actingAs($admin);
-
-        $this->assertTrue(
-            Gate::forUser($admin)->allows('manage-lead-design'),
-            'Configure an authorized admin user for this test.'
-        );
     }
 
     public function test_guest_cannot_open_lead_design_manager(): void
@@ -140,14 +132,8 @@ class LeadDesignControllerTest extends TestCase
     {
         $user = User::factory()->create();
 
-        // Explicitly configure this user as non-admin using
-        // your project's role/permission system.
+        $this->assertFalse($user->hasRole('Admin'));
 
-        if (Gate::forUser($user)->allows('manage-lead-design')) {
-            $this->fail(
-                'The test user must not have lead-design management permission.'
-            );
-        }
 
         $this->actingAs($user)
             ->put(route('admin.lead-designs.update'), [
