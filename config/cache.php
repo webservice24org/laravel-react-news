@@ -1,5 +1,15 @@
 <?php
 
+use App\Models\FrontendSetting;
+use App\Models\Logo;
+use App\Models\MailConfig;
+use App\Models\Menu;
+use App\Models\OfficeInfo;
+use App\Models\SeoSetting;
+use App\Models\SocialConnection;
+use App\Models\VideoCategory;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
+use Illuminate\Support\Collection as SupportCollection;
 use Illuminate\Support\Str;
 
 return [
@@ -9,16 +19,16 @@ return [
     | the models and collections intentionally cached by the application.
     */
     'serializable_classes' => [
-        App\Models\FrontendSetting::class,
-        App\Models\Logo::class,
-        App\Models\MailConfig::class,
-        App\Models\Menu::class,
-        App\Models\OfficeInfo::class,
-        App\Models\SeoSetting::class,
-        App\Models\SocialConnection::class,
-        App\Models\VideoCategory::class,
-        Illuminate\Database\Eloquent\Collection::class,
-        Illuminate\Support\Collection::class,
+        FrontendSetting::class,
+        Logo::class,
+        MailConfig::class,
+        Menu::class,
+        OfficeInfo::class,
+        SeoSetting::class,
+        SocialConnection::class,
+        VideoCategory::class,
+        EloquentCollection::class,
+        SupportCollection::class,
     ],
 
     /*
