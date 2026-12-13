@@ -12,6 +12,7 @@ final class HomepageLayoutSettings
         return match ($key) {
             HomepageLayoutKey::ClassicNews => ['show_ticker' => true, 'show_lead' => true, 'show_advertisements' => true],
             HomepageLayoutKey::MagazineEdition => ['show_ticker' => false, 'show_category_navigation' => true, 'show_edition_selector' => true, 'show_advertisements' => true],
+            HomepageLayoutKey::SimpleMagazine => ['show_category_navigation' => true, 'show_advertisements' => true],
         };
     }
 
