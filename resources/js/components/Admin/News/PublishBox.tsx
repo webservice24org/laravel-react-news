@@ -2,9 +2,10 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 
-export default function PublishBox({ data, setData }: any) {
+export default function PublishBox({ data, setData, canPublish = true }: any) {
   return (
     <div className="space-y-4">
+      {canPublish && <>
       <div className="flex items-center gap-4">
         <Label>Status:</Label>
         <select className="dark:bg-gray-900"
@@ -28,6 +29,7 @@ export default function PublishBox({ data, setData }: any) {
         </div>
       )}
 
+      </>}
       <div className="flex items-center gap-4">
         <Label>Is Lead?</Label>
         <Switch
@@ -44,13 +46,13 @@ export default function PublishBox({ data, setData }: any) {
         />
       </div>
 
-      <div className="flex items-center gap-4">
+      {canPublish && (      <div className="flex items-center gap-4">
         <Label>Is Active?</Label>
         <Switch
           checked={data.is_active || false}
           onCheckedChange={(value) => setData("is_active", value)}
         />
-      </div>
+      </div>)}
     </div>
   )
 }
