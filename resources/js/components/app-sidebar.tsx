@@ -40,11 +40,13 @@ export interface SidebarNavItem {
   icon?: any;
   href?: string;
   routeName?: string;
+  permission?: string;
   items?: {
     title: string;
     icon?: any;
     href?: string;
     routeName?: string;
+    permission?: string;
   }[];
   target?: string;
   rel?: string;
