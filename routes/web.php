@@ -410,6 +410,9 @@ Route::get('/archive/{date}', [ArchiveController::class, 'show'])
     ->where('date', '\d{4}-\d{2}-\d{2}')
     ->name('archive.show');
 
+Route::get('/monthly-news', [MonthlyNewsController::class, 'current'])
+    ->name('monthly-news.current');
+
 Route::get('/{monthYear}', [MonthlyNewsController::class, 'show'])
     ->where('monthYear', '(january|february|march|april|may|june|july|august|september|october|november|december)-[0-9]{2}')
     ->name('monthly-news.show');
