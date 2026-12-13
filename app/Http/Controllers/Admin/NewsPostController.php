@@ -716,7 +716,6 @@ class NewsPostController extends Controller
         return back()->with('success', 'Selected news posts deleted successfully.');
     }
 
-
     public function downloadSocialCard(NewsPost $newsPost)
     {
         $newsPost->loadMissing(['categories:id,name']);
