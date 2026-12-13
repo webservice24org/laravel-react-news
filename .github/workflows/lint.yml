@@ -32,6 +32,9 @@ jobs:
           node-version: '22'
           cache: npm
 
+      - name: Prepare SQLite database
+        run: mkdir -p database && touch database/database.sqlite
+
       - name: Install PHP dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
 
