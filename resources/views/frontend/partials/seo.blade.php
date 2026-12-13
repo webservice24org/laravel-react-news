@@ -149,6 +149,16 @@
     }
 
 
+    if (isset($monthlyArchiveTitle)) {
+        $pageTitle = "{$monthlyArchiveTitle} News | {$siteName}";
+        $pageDescription = "Browse published news stories from {$monthlyArchiveTitle}.";
+        $pageKeywords = $seo?->meta_keywords;
+        $pageUrl = route('monthly-news.show', $monthlyArchiveSlug);
+        $pageImage = isset($archive) && $archive->first()?->news_thumbnail
+            ? asset('storage/' . $archive->first()->news_thumbnail)
+            : $pageImage;
+    }
+
     $homepageMetadata = null;
     $archiveMetadata = null;
 
