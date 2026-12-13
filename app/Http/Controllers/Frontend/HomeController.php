@@ -26,6 +26,30 @@ class HomeController extends BaseFrontendController
 
         $magazineEnabled = config('magazine.public_homepage_enabled') === true;
         $magazineRequested = $layout->key === HomepageLayoutKey::MagazineEdition && $magazineEnabled;
+
+        if ($layout->key === HomepageLayoutKey::SimpleMagazine) {
+            try {
+                $simpleMagazineSettings = app(HomepageLayoutConfiguration::class)->resolve($layout->key);
+            } catch (InvalidArgumentException) {
+                Log::warning('Invalid stored Simple Magazine homepage configuration; Classic fallback used.');
+                $simpleMagazineSettings = null;
+            }
+
+            if ($simpleMagazineSettings !== null) {
+                $shared = $this->frontend([
+                    'homepageSettings' => $simpleMagazineSettings,
+                    'magazineNavigation' => $simpleMagazineSettings['show_category_navigation']
+                        ? app(MagazineNavigation::class)->resolve(url()->current())
+                        : [],
+                    'magazineTopBanners' => app(MagazineTopAdvertisements::class)->resolve($simpleMagazineSettings['show_advertisements']),
+                    'simpleMagazineRightBanners' => app(MagazineRightAdvertisements::class)->resolve($simpleMagazineSettings['show_advertisements']),
+                ]);
+
+                if ($this->layoutStillSelected($layout->key, $simpleMagazineSettings)) {
+                    return response()->view($layout->view, $shared, 200, ['Cache-Control' => 'private, no-store, max-age=0']);
+                }
+            }
+        }
         if ($magazineRequested) {
             $configuredType = config('magazine.public_homepage_type');
             $type = is_string($configuredType) ? MagazineEditionType::tryFrom($configuredType) : null;
@@ -47,7 +71,7 @@ class HomeController extends BaseFrontendController
                         'latestTickerNews' => $magazineSettings['show_ticker'] ? $this->newsService->getLatestTickerNews(10) : collect(),
                     ]);
                     $magazine = app(MagazineHomepageDataResolver::class)->resolve($type, DateTimeImmutable::createFromInterface(now()));
-                    if ($magazine !== null && $this->magazineStillSelected($magazineSettings)) {
+                    if ($magazine !== null && $this->layoutStillSelected($layout->key, $magazineSettings)) {
                         return response()->view($layout->view, array_merge($shared, [
                             'magazine' => $magazine['data'],
                             'magazineSource' => $magazine['source'],
@@ -84,14 +108,14 @@ class HomeController extends BaseFrontendController
     }
 
     /** @param  array<string, bool>  $settings */
-    private function magazineStillSelected(array $settings): bool
+    private function layoutStillSelected(HomepageLayoutKey $key, array $settings): bool
     {
-        if (app(HomepageLayoutResolver::class)->resolve()->key !== HomepageLayoutKey::MagazineEdition) {
+        if (app(HomepageLayoutResolver::class)->resolve()->key !== $key) {
             return false;
         }
 
         try {
-            return app(HomepageLayoutConfiguration::class)->resolve(HomepageLayoutKey::MagazineEdition) === $settings;
+            return app(HomepageLayoutConfiguration::class)->resolve($key) === $settings;
         } catch (InvalidArgumentException) {
             return false;
         }
