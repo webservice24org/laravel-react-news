@@ -8,12 +8,10 @@ use App\Domain\Magazine\MagazineEditionType;
 use App\Services\Frontend\ClassicHomepageDataProvider;
 use App\Services\Frontend\HomepageLayoutConfiguration;
 use App\Services\Frontend\HomepageLayoutResolver;
-use App\Services\Magazine\MagazineCenterAdvertisement;
 use App\Services\Magazine\MagazineEditionNavigation;
+use App\Services\Magazine\MagazineHomepageAdvertisements;
 use App\Services\Magazine\MagazineHomepageDataResolver;
 use App\Services\Magazine\MagazineNavigation;
-use App\Services\Magazine\MagazineRightAdvertisements;
-use App\Services\Magazine\MagazineTopAdvertisements;
 use DateTimeImmutable;
 use Illuminate\Support\Facades\Log;
 use InvalidArgumentException;
@@ -36,14 +34,15 @@ class HomeController extends BaseFrontendController
             }
 
             if ($simpleMagazineSettings !== null) {
+                $magazineAdvertisements = app(MagazineHomepageAdvertisements::class)->resolve($simpleMagazineSettings['show_advertisements']);
                 $shared = $this->frontend([
                     'homepageSettings' => $simpleMagazineSettings,
                     'magazineNavigation' => $simpleMagazineSettings['show_category_navigation']
                         ? app(MagazineNavigation::class)->resolve(url()->current())
                         : [],
-                    'magazineTopBanners' => app(MagazineTopAdvertisements::class)->resolve($simpleMagazineSettings['show_advertisements']),
-                    'simpleMagazineRightBanners' => app(MagazineRightAdvertisements::class)->resolve($simpleMagazineSettings['show_advertisements']),
-                ]);
+                    'magazineTopBanners' => $magazineAdvertisements['top'],
+                    'simpleMagazineRightBanners' => $magazineAdvertisements['right'],
+                ], false);
 
                 if ($this->layoutStillSelected($layout->key, $simpleMagazineSettings)) {
                     return response()->view($layout->view, $shared, 200, ['Cache-Control' => 'private, no-store, max-age=0']);
@@ -61,15 +60,16 @@ class HomeController extends BaseFrontendController
                     $magazineSettings = null;
                 }
                 if ($magazineSettings !== null) {
+                    $magazineAdvertisements = app(MagazineHomepageAdvertisements::class)->resolve($magazineSettings['show_advertisements']);
                     $shared = $this->frontend([
                         'homepageSettings' => $magazineSettings,
                         'magazineEditionLinks' => app(MagazineEditionNavigation::class)->catalog(DateTimeImmutable::createFromInterface(now())),
                         'magazineNavigation' => app(MagazineNavigation::class)->resolve(url()->current()),
-                        'magazineTopBanners' => app(MagazineTopAdvertisements::class)->resolve($magazineSettings['show_advertisements']),
-                        'magazineCenterBanner' => app(MagazineCenterAdvertisement::class)->resolve($magazineSettings['show_advertisements']),
-                        'magazineRightBanners' => app(MagazineRightAdvertisements::class)->resolve($magazineSettings['show_advertisements']),
+                        'magazineTopBanners' => $magazineAdvertisements['top'],
+                        'magazineCenterBanner' => $magazineAdvertisements['center'],
+                        'magazineRightBanners' => $magazineAdvertisements['right'],
                         'latestTickerNews' => $magazineSettings['show_ticker'] ? $this->newsService->getLatestTickerNews(10) : collect(),
-                    ]);
+                    ], false);
                     $magazine = app(MagazineHomepageDataResolver::class)->resolve($type, DateTimeImmutable::createFromInterface(now()));
                     if ($magazine !== null && $this->layoutStillSelected($layout->key, $magazineSettings)) {
                         return response()->view($layout->view, array_merge($shared, [
@@ -98,7 +98,7 @@ class HomeController extends BaseFrontendController
         $data = $this->frontend(array_merge(
             app(ClassicHomepageDataProvider::class)->data($settings),
             ['homepageSettings' => $settings]
-        ));
+        ), false);
 
         if ($magazineEnabled) {
             return response()->view($layout->view, $data, 200, ['Cache-Control' => 'private, no-store, max-age=0']);
