@@ -1,0 +1,11 @@
+
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 5
+
+    paths:
+        - app/Models/NewsComment.php
+        - app/Models/NewsCommentModerationAudit.php
+        - app/Services/NewsComments

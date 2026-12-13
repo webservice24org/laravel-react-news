@@ -2,6 +2,12 @@ declare function route(
   name: string,
   params?: any
 ): string
+import { useForm } from "@inertiajs/react"
+import { Eye, EyeOff } from "lucide-react"
+import { useState } from "react"
+import toast from "react-hot-toast" // ✅ import toast
+
+import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -10,12 +16,6 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
-import { useForm } from "@inertiajs/react"
-import { useState } from "react"
-import toast from "react-hot-toast" // ✅ import toast
-import { Eye, EyeOff } from "lucide-react"
-
 import {
   Select,
   SelectContent,
@@ -23,6 +23,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+
 import { Checkbox } from "../ui/checkbox"
 
 

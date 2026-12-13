@@ -1,5 +1,5 @@
-import Image from "@tiptap/extension-image"
 import { mergeAttributes, type Attributes } from "@tiptap/core"
+import Image from "@tiptap/extension-image"
 
 type FigureAlign = "left" | "center" | "right"
 

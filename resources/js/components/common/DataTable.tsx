@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   useReactTable,
   ColumnDef,
@@ -10,8 +9,11 @@ import {
   SortingState,
   ColumnFiltersState,
 } from "@tanstack/react-table";
-import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table";
+import { useState, type ReactElement } from "react";
+
 import { Input } from "@/components/ui/input";
+import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table";
+
 import { DataTablePagination } from "./DataTablePagination";
 
 interface DataTableProps<T> {
@@ -20,8 +22,8 @@ interface DataTableProps<T> {
   label: string;
   searchKeys?: (keyof T)[];
   selectable?: boolean;
-  bulkActionsSlot?: (selectedIds: number[], resetSelection: () => void) => JSX.Element;
-  actionsSlot?: (row: T) => JSX.Element;
+  bulkActionsSlot?: (selectedIds: number[], resetSelection: () => void) => ReactElement;
+  actionsSlot?: (row: T) => ReactElement;
 }
 
 export function DataTable<T extends { id: number }>({
@@ -39,7 +41,7 @@ export function DataTable<T extends { id: number }>({
   const [rowSelection, setRowSelection] = useState({});
 
   // Add select column if selectable
-  let finalColumns: ColumnDef<T>[] = selectable
+  const finalColumns: ColumnDef<T>[] = selectable
     ? [
         {
           id: "select",

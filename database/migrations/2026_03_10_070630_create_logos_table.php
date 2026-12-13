@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('logos', function (Blueprint $table) {
             $table->id();
-            $table->string('type')->unique(); 
-            $table->string('path'); 
+            $table->string('type')->unique();
+            $table->string('path');
             $table->string('alt')->nullable();
             $table->timestamps();
         });

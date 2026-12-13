@@ -2,9 +2,10 @@ declare function route(
   name: string,
   params?: any
 ): string
-import { Switch } from "@/components/ui/switch"
 import { router } from "@inertiajs/react"
 import toast from "react-hot-toast"
+
+import { Switch } from "@/components/ui/switch"
 
 interface Props {
   user: any

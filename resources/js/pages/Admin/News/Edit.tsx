@@ -2,22 +2,22 @@
 
 import { Head, Link, router } from "@inertiajs/react"
 import { useForm } from "@inertiajs/react"
-import toast from "react-hot-toast"
-import AppLayout from "@/layouts/app-layout"
-import { Button } from "@/components/ui/button"
-
-import NewsTitles from "@/components/Admin/News/NewsTitles"
-import NewsDescription from "@/components/Admin/News/NewsDescription"
-import MetaSeoAccordion from "@/components/Admin/News/MetaSeoAccordion"
-
-import PublishBox from "@/components/Admin/News/PublishBox"
-import ThumbnailUpload from "@/components/Admin/News/ThumbnailUpload"
-import TagSelector from "@/components/Admin/News/TagSelector"
-import CategoryTreeWp from "@/components/Admin/News/CategoryTree"
-import UserSelect from "@/components/Admin/News/UserSelector"
-import LocationSelector from "@/components/Admin/News/LocationSelector"
-import DeleteNewsButton from "@/components/Admin/News/DeleteNewsButton"
 import { ArrowLeft, FilePenLine } from "lucide-react";
+import toast from "react-hot-toast"
+
+
+import CategoryTreeWp from "@/components/Admin/News/CategoryTree"
+import DeleteNewsButton from "@/components/Admin/News/DeleteNewsButton"
+import LocationSelector from "@/components/Admin/News/LocationSelector"
+import MetaSeoAccordion from "@/components/Admin/News/MetaSeoAccordion"
+import NewsDescription from "@/components/Admin/News/NewsDescription"
+import NewsTitles from "@/components/Admin/News/NewsTitles"
+import PublishBox from "@/components/Admin/News/PublishBox"
+import TagSelector from "@/components/Admin/News/TagSelector"
+import ThumbnailUpload from "@/components/Admin/News/ThumbnailUpload"
+import UserSelect from "@/components/Admin/News/UserSelector"
+import { Button } from "@/components/ui/button"
+import AppLayout from "@/layouts/app-layout"
 
 declare function route(name: string, params?: any): string
 
@@ -62,6 +62,7 @@ export default function EditNews({
 
     is_lead: Boolean(newsPost.is_lead),
     is_sub_lead: Boolean(newsPost.is_sub_lead),
+    is_active: Boolean(newsPost.is_active),
     status: newsPost.status ?? "draft",
     scheduled_at: newsPost.scheduled_at ?? "",
     published_at: newsPost.published_at ?? "",

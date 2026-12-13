@@ -48,7 +48,7 @@ class TagController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'slug' => 'nullable|string|max:255|unique:tags,slug,' . $tag->id,
+            'slug' => 'nullable|string|max:255|unique:tags,slug,'.$tag->id,
         ]);
 
         if (empty($validated['slug'])) {
@@ -86,7 +86,4 @@ class TagController extends Controller
             ->route('admin.tags.index')
             ->with('success', 'Selected tags deleted successfully.');
     }
-
-    
-
 }

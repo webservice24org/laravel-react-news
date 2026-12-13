@@ -33,8 +33,8 @@
         </style>
     
         @php
-            $favicon = isset($logos['FAVICON'])
-                ? asset('storage/' . $logos['FAVICON']->path)
+            $favicon = isset($logos['favicon'])
+                ? asset('storage/' . $logos['favicon']->path)
                 : asset('favicon.ico');
         @endphp
 
@@ -49,8 +49,18 @@
         @vite(['resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
         @inertiaHead
 
+        {{-- Facebook SDK --}}
+        <script async defer crossorigin="anonymous"
+            src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v22.0">
+        </script>
+
+        {{-- YouTube Subscribe --}}
+        <script async defer src="https://apis.google.com/js/platform.js"></script>
+
     </head>
     <body class="font-sans antialiased">
+        <div id="fb-root"></div>
+
         @inertia
     </body>
 </html>

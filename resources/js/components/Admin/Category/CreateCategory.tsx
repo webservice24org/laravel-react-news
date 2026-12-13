@@ -1,9 +1,10 @@
+import { useForm } from "@inertiajs/react";
 import { useState } from "react";
+import toast from "react-hot-toast";
+
+import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { useForm } from "@inertiajs/react";
-import toast from "react-hot-toast";
 
 declare function route(name: string, params?: any): string;
 

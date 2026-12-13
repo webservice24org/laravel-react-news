@@ -3,10 +3,9 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
-use App\Models\NewsPost;
 use App\Models\Category;
+use App\Models\NewsPost;
 use Illuminate\Http\Request;
-use Inertia\Inertia;
 
 class SectionController extends Controller
 {
@@ -17,7 +16,7 @@ class SectionController extends Controller
     {
         $request->validate([
             'category_slug' => 'required|string',
-            'limit' => 'nullable|integer|min:1'
+            'limit' => 'nullable|integer|min:1',
         ]);
 
         $limit = $request->input('limit', 5);
@@ -25,7 +24,7 @@ class SectionController extends Controller
 
         $news = NewsPost::query()
             ->where('status', 'published')
-            ->whereHas('categories', fn($q) => $q->where('slug', $slug))
+            ->whereHas('categories', fn ($q) => $q->where('slug', $slug))
             ->latest('published_at')
             ->take($limit)
             ->get();

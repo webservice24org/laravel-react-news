@@ -2,8 +2,10 @@ declare function route(
   name: string,
   params?: any
 ): string
+import { router } from "@inertiajs/react";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import toast from "react-hot-toast";
+
 import {
   AlertDialog,
   AlertDialogAction,
@@ -14,8 +16,7 @@ import {
   AlertDialogTitle,
   AlertDialogDescription,
 } from "@/components/ui/alert-dialog";
-import { router } from "@inertiajs/react";
-import toast from "react-hot-toast";
+import { Button } from "@/components/ui/button";
 
 interface DeleteSubCategoryProps {
   subCategory: {

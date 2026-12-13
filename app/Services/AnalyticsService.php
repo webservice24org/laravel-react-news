@@ -2,11 +2,11 @@
 
 namespace App\Services;
 
-use Spatie\Analytics\Facades\Analytics;
-use Spatie\Analytics\Period;
 use App\Models\AnalyticsConfig;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Cache;
+use Spatie\Analytics\Facades\Analytics;
+use Spatie\Analytics\Period;
 
 class AnalyticsService
 {
@@ -14,7 +14,7 @@ class AnalyticsService
     {
         $config = AnalyticsConfig::first();
 
-        if (!$config) {
+        if (! $config) {
             return;
         }
 
@@ -22,13 +22,13 @@ class AnalyticsService
 
         $directory = storage_path('app/analytics');
 
-        if (!file_exists($directory)) {
+        if (! file_exists($directory)) {
             mkdir($directory, 0755, true);
         }
 
         $path = $directory.'/service-account-credentials.json';
 
-        if (!file_exists($path)) {
+        if (! file_exists($path)) {
             file_put_contents($path, $config->service_account_json);
         }
     }
@@ -106,7 +106,7 @@ class AnalyticsService
                 'dailyStats' => $dailyStats,
                 'topPages' => $topPages,
                 'topCountries' => $topCountries,
-                'deviceBreakdown' => $deviceBreakdown
+                'deviceBreakdown' => $deviceBreakdown,
             ];
 
         });
@@ -133,33 +133,33 @@ class AnalyticsService
                 dimensions: ['hour']
             );
 
-            $hourlyTraffic = collect($hourly)->map(fn($r)=>[
+            $hourlyTraffic = collect($hourly)->map(fn ($r) => [
                 'hour' => $r['hour'] ?? '0',
-                'sessions' => (int)($r['sessions'] ?? 0)
+                'sessions' => (int) ($r['sessions'] ?? 0),
             ]);
 
-            $topPagesToday = Analytics::fetchMostVisitedPages($today,10)
-                ->map(fn($r)=>[
-                    'title'=>$r['pageTitle'] ?? 'N/A',
-                    'url'=>$r['pagePath'] ?? '',
-                    'views'=>$r['pageViews'] ?? 0
+            $topPagesToday = Analytics::fetchMostVisitedPages($today, 10)
+                ->map(fn ($r) => [
+                    'title' => $r['pageTitle'] ?? 'N/A',
+                    'url' => $r['pagePath'] ?? '',
+                    'views' => $r['pageViews'] ?? 0,
                 ]);
 
             $sources = Analytics::get(
                 period: $period,
-                metrics:['sessions'],
-                dimensions:['sessionDefaultChannelGroup']
+                metrics: ['sessions'],
+                dimensions: ['sessionDefaultChannelGroup']
             );
 
-            $trafficSources = collect($sources)->map(fn($r)=>[
-                'source'=>$r['sessionDefaultChannelGroup'] ?? 'Unknown',
-                'sessions'=>$r['sessions'] ?? 0
+            $trafficSources = collect($sources)->map(fn ($r) => [
+                'source' => $r['sessionDefaultChannelGroup'] ?? 'Unknown',
+                'sessions' => $r['sessions'] ?? 0,
             ]);
 
             $referrers = Analytics::get(
-                period:$period,
-                metrics:['sessions'],
-                dimensions:['pageReferrer']
+                period: $period,
+                metrics: ['sessions'],
+                dimensions: ['pageReferrer']
             );
 
             $topReferrers = collect($referrers)
@@ -168,43 +168,43 @@ class AnalyticsService
                 ->values();
 
             $countries = Analytics::get(
-                period:$period,
-                metrics:['totalUsers'],
-                dimensions:['country']
+                period: $period,
+                metrics: ['totalUsers'],
+                dimensions: ['country']
             );
 
-            $countryData = collect($countries)->map(fn($r)=>[
-                'country'=>$r['country'],
-                'users'=>$r['totalUsers']
+            $countryData = collect($countries)->map(fn ($r) => [
+                'country' => $r['country'],
+                'users' => $r['totalUsers'],
             ]);
 
             $devices = Analytics::get(
-                period:$period,
-                metrics:['totalUsers'],
-                dimensions:['deviceCategory']
+                period: $period,
+                metrics: ['totalUsers'],
+                dimensions: ['deviceCategory']
             );
 
-            $devices = collect($devices)->map(fn($r)=>[
-                'device'=>$r['deviceCategory'],
-                'users'=>$r['totalUsers']
+            $devices = collect($devices)->map(fn ($r) => [
+                'device' => $r['deviceCategory'],
+                'users' => $r['totalUsers'],
             ]);
 
             return [
 
-                'visitors'=>$visitors,
-                'pageViews'=>$pageViews,
+                'visitors' => $visitors,
+                'pageViews' => $pageViews,
 
-                'hourlyTraffic'=>$hourlyTraffic,
+                'hourlyTraffic' => $hourlyTraffic,
 
-                'topPagesToday'=>$topPagesToday,
+                'topPagesToday' => $topPagesToday,
 
-                'trafficSources'=>$trafficSources,
+                'trafficSources' => $trafficSources,
 
-                'topReferrers'=>$topReferrers,
+                'topReferrers' => $topReferrers,
 
-                'countries'=>$countryData,
+                'countries' => $countryData,
 
-                'devices'=>$devices
+                'devices' => $devices,
 
             ];
         });

@@ -31,6 +31,9 @@ class FrontendSettingController extends Controller
 
             'previous_news_text' => ['required', 'string', 'max:255'],
             'next_news_text' => ['required', 'string', 'max:255'],
+            'fb_widget_title' => ['required', 'string', 'max:255'],
+            'yt_widget_title' => ['required', 'string', 'max:255'],
+            'date_language' => ['required', 'in:bn,en'],
         ]);
 
         FrontendSetting::updateOrCreate(

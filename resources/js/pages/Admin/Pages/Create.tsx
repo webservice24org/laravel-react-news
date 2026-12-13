@@ -1,15 +1,16 @@
 declare function route(name: string, params?: any): string
-import AppLayout from "@/layouts/app-layout";
 import { useForm } from "@inertiajs/react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Switch } from "@/components/ui/switch";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import toast from "react-hot-toast";
 import { FormEvent } from "react";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import toast from "react-hot-toast";
+
 import PageContent from "@/components/Admin/Pages/PageContent";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import { Textarea } from "@/components/ui/textarea";
+import AppLayout from "@/layouts/app-layout";
 
 export default function Create() {
   const { data, setData, post, processing, errors } = useForm({

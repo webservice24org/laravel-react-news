@@ -3,26 +3,24 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\NewsPost;
 use App\Models\Category;
+use App\Models\District;
+use App\Models\Division;
+use App\Models\Logo;
+use App\Models\NewsPost;
 use App\Models\SubCategory;
 use App\Models\Tag;
-use App\Models\User;
-use App\Models\Division;
-use App\Models\District;
-use App\Models\Upazila;
 use App\Models\Union;
-
+use App\Models\Upazila;
+use App\Models\User;
+use Carbon\Carbon;
+use DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-
-use Intervention\Image\ImageManager;
-use Intervention\Image\Drivers\Gd\Driver;
 use Inertia\Inertia;
-use DB;
-use Carbon\Carbon;
-
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\ImageManager;
 
 class NewsPostController extends Controller
 {
@@ -32,10 +30,10 @@ class NewsPostController extends Controller
     public function index()
     {
         $newsPosts = NewsPost::with([
-                'categories:id,name',
-                'tags:id,name',
-                'author:id,name',
-            ])
+            'categories:id,name',
+            'tags:id,name',
+            'author:id,name',
+        ])
             ->latest()
             ->paginate(15);
 
@@ -50,14 +48,14 @@ class NewsPostController extends Controller
     public function create()
     {
         return Inertia::render('Admin/News/Create', [
-            'categories'    => Category::where('status', true)->get(['id', 'name']),
+            'categories' => Category::where('status', true)->get(['id', 'name']),
             'subcategories' => SubCategory::where('status', true)->get(['id', 'name', 'category_id']),
-            'tags'          => Tag::orderBy('name')->get(['id', 'name']),
-            'divisions'     => Division::where('status', true)->get(['id', 'name']),
-            'districts'     => District::where('status', true)->get(['id', 'name', 'division_id']),
-            'upazilas'      => Upazila::where('status', true)->get(['id', 'name', 'district_id']),
-            'unions'        => Union::where('status', true)->get(['id', 'name', 'upazila_id']),
-            'users'         => User::orderBy('name')->get(['id','name','email']),
+            'tags' => Tag::orderBy('name')->get(['id', 'name']),
+            'divisions' => Division::where('status', true)->get(['id', 'name']),
+            'districts' => District::where('status', true)->get(['id', 'name', 'division_id']),
+            'upazilas' => Upazila::where('status', true)->get(['id', 'name', 'district_id']),
+            'unions' => Union::where('status', true)->get(['id', 'name', 'upazila_id']),
+            'users' => User::orderBy('name')->get(['id', 'name', 'email']),
 
         ]);
     }
@@ -65,45 +63,46 @@ class NewsPostController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'top_title'          => 'nullable|string|max:255',
-            'news_title'         => 'required|string|max:255',
-            'hanger_title'       => 'nullable|string|max:255',
-            'slug'               => 'nullable|string|max:255|unique:news_posts,slug',
-            'news_description'   => 'required|string',
+            'top_title' => 'nullable|string|max:255',
+            'news_title' => 'required|string|max:255',
+            'hanger_title' => 'nullable|string|max:255',
+            'slug' => 'nullable|string|max:255|unique:news_posts,slug',
+            'news_description' => 'required|string',
 
-            'news_thumbnail'     => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
-            'thumbnail_caption'  => 'nullable|string|max:255',
+            'news_thumbnail' => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'thumbnail_caption' => 'nullable|string|max:255',
 
-            'meta_title'         => 'nullable|string|max:60',
-            'meta_description'   => 'nullable|string|max:170',
+            'meta_title' => 'nullable|string|max:60',
+            'meta_description' => 'nullable|string|max:170',
 
-            'is_lead'            => 'nullable|boolean',
-            'is_sub_lead'        => 'nullable|boolean',
+            'is_lead' => 'nullable|boolean',
+            'is_sub_lead' => 'nullable|boolean',
 
-            'status'             => 'required|in:published,draft,scheduled',
-            'published_at'       => 'nullable|date',
-            'scheduled_at'       => 'nullable|date|after:now',
+            'status' => 'required|in:published,draft,scheduled',
+            'is_active' => 'nullable|boolean',
+            'published_at' => 'nullable|date',
+            'scheduled_at' => 'nullable|date|after:now',
 
             // Taxonomy
-            'categories'         => 'required|array',
-            'categories.*'       => 'integer|exists:categories,id',
+            'categories' => 'required|array',
+            'categories.*' => 'integer|exists:categories,id',
 
-            'subcategories'      => 'nullable|array',
-            'subcategories.*'    => 'integer|exists:sub_categories,id',
+            'subcategories' => 'nullable|array',
+            'subcategories.*' => 'integer|exists:sub_categories,id',
 
-            'tags'               => 'nullable|array',
-            'tags.*'             => 'integer|exists:tags,id',
+            'tags' => 'nullable|array',
+            'tags.*' => 'integer|exists:tags,id',
 
-            'new_tags'           => 'nullable|array',
-            'new_tags.*'         => 'string|max:50',
+            'new_tags' => 'nullable|array',
+            'new_tags.*' => 'string|max:50',
 
             // Location
-            'unions'             => 'nullable|array',
-            'unions.*'           => 'integer|exists:unions,id',
-            'primary_union_id'   => 'nullable|integer|exists:unions,id',
+            'unions' => 'nullable|array',
+            'unions.*' => 'integer|exists:unions,id',
+            'primary_union_id' => 'nullable|integer|exists:unions,id',
 
             // Author
-            'user_id'            => 'nullable|integer|exists:users,id',
+            'user_id' => 'nullable|integer|exists:users,id',
         ]);
 
         /**
@@ -119,6 +118,8 @@ class NewsPostController extends Controller
         $validated['user_id'] = $validated['user_id'] ?? auth()->id();
         $validated['view_count'] = 0;
 
+        $validated['is_active'] = $request->boolean('is_active', true);
+
         /**
          * Publication Workflow
          */
@@ -133,7 +134,7 @@ class NewsPostController extends Controller
 
             case 'published':
 
-                $validated['published_at'] = !empty($validated['published_at'])
+                $validated['published_at'] = ! empty($validated['published_at'])
                     ? Carbon::parse($validated['published_at'])
                     : now();
 
@@ -163,15 +164,15 @@ class NewsPostController extends Controller
          */
         if ($request->hasFile('news_thumbnail')) {
 
-            $manager = new ImageManager(new Driver());
+            $manager = new ImageManager(new Driver);
 
             $image = $manager->read($request->file('news_thumbnail'));
 
             $webp = $image->toWebp(80);
 
-            $filename = Str::uuid() . '.webp';
+            $filename = Str::uuid().'.webp';
 
-            $path = 'news-thumbnails/' . $filename;
+            $path = 'news-thumbnails/'.$filename;
 
             Storage::disk('public')->put($path, (string) $webp);
 
@@ -293,18 +294,18 @@ class NewsPostController extends Controller
                     ? $newsPost->scheduled_at->format('Y-m-d\TH:i')
                     : '',
 
-                'categories'    => $newsPost->categories->pluck('id')->values(),
+                'categories' => $newsPost->categories->pluck('id')->values(),
                 'subcategories' => $newsPost->subCategories->pluck('id')->values(),
-                'tags'          => $newsPost->tags->pluck('id')->values(),
+                'tags' => $newsPost->tags->pluck('id')->values(),
 
                 // ✅ WP LocationSelector expects arrays
                 'divisions' => $newsPost->divisions->pluck('id')->values(),
                 'districts' => $newsPost->districts->pluck('id')->values(),
-                'upazilas'  => $newsPost->upazilas->pluck('id')->values(),
-                'unions'    => $newsPost->unions->pluck('id')->values(),
+                'upazilas' => $newsPost->upazilas->pluck('id')->values(),
+                'unions' => $newsPost->unions->pluck('id')->values(),
 
                 // (optional) if you store primary in DB later, return it here:
-                'primary_union_id' => $newsPost->primary_union_id ?? "",
+                'primary_union_id' => $newsPost->primary_union_id ?? '',
 
                 'news_thumbnail_url' => $newsPost->news_thumbnail
                     ? Storage::url($newsPost->news_thumbnail)
@@ -312,18 +313,17 @@ class NewsPostController extends Controller
             ],
 
             // lists
-            'categories'    => Category::where('status', true)->get(['id', 'name']),
+            'categories' => Category::where('status', true)->get(['id', 'name']),
             'subcategories' => SubCategory::where('status', true)->get(['id', 'name', 'category_id']),
-            'tags'          => Tag::orderBy('name')->get(['id', 'name']),
-            'users'         => User::select('id', 'name')->orderBy('name')->get(),
+            'tags' => Tag::orderBy('name')->get(['id', 'name']),
+            'users' => User::select('id', 'name')->orderBy('name')->get(),
 
             'divisions' => Division::where('status', true)->get(['id', 'name']),
             'districts' => District::where('status', true)->get(['id', 'name', 'division_id']),
-            'upazilas'  => Upazila::where('status', true)->get(['id', 'name', 'district_id']),
-            'unions'    => Union::where('status', true)->get(['id', 'name', 'upazila_id']),
+            'upazilas' => Upazila::where('status', true)->get(['id', 'name', 'district_id']),
+            'unions' => Union::where('status', true)->get(['id', 'name', 'upazila_id']),
         ]);
     }
-
 
     /**
      * Update the specified news post.
@@ -332,41 +332,47 @@ class NewsPostController extends Controller
     public function update(Request $request, NewsPost $newsPost)
     {
         $validated = $request->validate([
-            'top_title'          => 'nullable|string|max:255',
-            'news_title'         => 'required|string|max:255',
-            'hanger_title'       => 'nullable|string|max:255',
-            'slug'               => 'nullable|string|max:255|unique:news_posts,slug,' . $newsPost->id,
-            'news_description'   => 'required|string',
+            'top_title' => 'nullable|string|max:255',
+            'news_title' => 'required|string|max:255',
+            'hanger_title' => 'nullable|string|max:255',
+            'slug' => 'nullable|string|max:255|unique:news_posts,slug,'.$newsPost->id,
+            'news_description' => 'required|string',
 
             // thumbnail optional
-            'news_thumbnail'     => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
-            'thumbnail_caption'  => 'nullable|string|max:255',
+            'news_thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'thumbnail_caption' => 'nullable|string|max:255',
 
-            'meta_title'         => 'nullable|string|max:255',
-            'meta_description'   => 'nullable|string|max:255',
+            'meta_title' => 'nullable|string|max:255',
+            'meta_description' => 'nullable|string|max:255',
 
-            'is_lead'            => 'nullable|boolean',
-            'is_sub_lead'        => 'nullable|boolean',
-            'status'             => 'required|in:published,draft,scheduled',
-            'scheduled_at'       => 'nullable|date',
-            'published_at'       => 'nullable|date',
+            'is_lead' => 'nullable|boolean',
+            'is_sub_lead' => 'nullable|boolean',
+            'status' => 'required|in:published,draft,scheduled',
 
-            'categories'         => 'nullable|array',
-            'categories.*'       => 'integer|exists:categories,id',
+            // Added is_active validation rule
+            'is_active' => 'nullable|boolean',
 
-            'subcategories'      => 'nullable|array',
-            'subcategories.*'    => 'integer|exists:sub_categories,id',
+            'scheduled_at' => 'nullable|date',
+            'published_at' => 'nullable|date',
 
-            'tags'               => 'nullable|array',
-            'tags.*'             => 'integer|exists:tags,id',
+            'categories' => 'nullable|array',
+            'categories.*' => 'integer|exists:categories,id',
+
+            'subcategories' => 'nullable|array',
+            'subcategories.*' => 'integer|exists:sub_categories,id',
+
+            'tags' => 'nullable|array',
+            'tags.*' => 'integer|exists:tags,id',
 
             // LocationSelector payload
-            'unions'             => 'nullable|array',
-            'unions.*'           => 'integer|exists:unions,id',
-            'primary_union_id'   => 'nullable|integer|exists:unions,id',
+            'unions' => 'nullable|array',
+            'unions.*' => 'integer|exists:unions,id',
+            'primary_union_id' => 'nullable|integer|exists:unions,id',
 
-            'user_id'            => 'nullable|integer|exists:users,id',
+            'user_id' => 'nullable|integer|exists:users,id',
         ]);
+
+        $validated['is_active'] = $request->boolean('is_active');
 
         // ✅ auto slug
         if (empty($validated['slug'])) {
@@ -374,7 +380,7 @@ class NewsPostController extends Controller
         }
 
         // Keep existing author
-        if (!$request->filled('user_id')) {
+        if (! $request->filled('user_id')) {
             unset($validated['user_id']);
         }
 
@@ -387,7 +393,7 @@ class NewsPostController extends Controller
         if ($validated['status'] === 'published') {
 
             // Backdated publish date OR current datetime
-            $validated['published_at'] = !empty($validated['published_at'])
+            $validated['published_at'] = ! empty($validated['published_at'])
                 ? Carbon::parse($validated['published_at'])
                 : ($newsPost->published_at ?? now());
 
@@ -395,7 +401,7 @@ class NewsPostController extends Controller
 
         } elseif ($validated['status'] === 'scheduled') {
 
-            $validated['scheduled_at'] = !empty($validated['scheduled_at'])
+            $validated['scheduled_at'] = ! empty($validated['scheduled_at'])
                 ? Carbon::parse($validated['scheduled_at'])
                 : null;
 
@@ -414,8 +420,8 @@ class NewsPostController extends Controller
          * ✅ AUTO-CLEAN REMOVED EDITOR IMAGES
          * Compare old vs new HTML before updating DB.
          */
-        $oldHtml = (string) ($newsPost->news_description ?? "");
-        $newHtml = (string) ($validated['news_description'] ?? "");
+        $oldHtml = (string) ($newsPost->news_description ?? '');
+        $newHtml = (string) ($validated['news_description'] ?? '');
 
         $oldPaths = $this->extractNewsImagePathsFromHtml($oldHtml); // ['news-images/a.jpg', ...]
         $newPaths = $this->extractNewsImagePathsFromHtml($newHtml);
@@ -428,12 +434,12 @@ class NewsPostController extends Controller
                 Storage::disk('public')->delete($newsPost->news_thumbnail);
             }
 
-            $manager = new ImageManager(new Driver());
+            $manager = new ImageManager(new Driver);
             $image = $manager->read($request->file('news_thumbnail'));
             $webp = $image->toWebp(80);
 
-            $filename = (string) Str::uuid() . '.webp';
-            $path = 'news-thumbnails/' . $filename;
+            $filename = (string) Str::uuid().'.webp';
+            $path = 'news-thumbnails/'.$filename;
 
             Storage::disk('public')->put($path, (string) $webp);
             $validated['news_thumbnail'] = $path;
@@ -480,8 +486,19 @@ class NewsPostController extends Controller
         return back()->with('success', 'News post updated successfully.');
     }
 
+    /**
+     * Toggle the active status of a news post.
+     */
+    public function toggleActive(NewsPost $newsPost)
+    {
+        $newsPost->update([
+            'is_active' => ! $newsPost->is_active,
+        ]);
 
+        $status = $newsPost->is_active ? 'activated' : 'deactivated';
 
+        return back()->with('success', "News post {$status} successfully.");
+    }
 
     /**
      * Resolve pivot IDs in WP style:
@@ -500,7 +517,7 @@ class NewsPostController extends Controller
 
         $divisionIds = [];
         $districtIds = [];
-        $upazilaIds  = [];
+        $upazilaIds = [];
 
         $unions = Union::with('upazila.district.division')
             ->whereIn('id', $unionIds)
@@ -511,9 +528,15 @@ class NewsPostController extends Controller
             $d = $u?->district;
             $v = $d?->division;
 
-            if ($u) $upazilaIds[] = $u->id;
-            if ($d) $districtIds[] = $d->id;
-            if ($v) $divisionIds[] = $v->id;
+            if ($u) {
+                $upazilaIds[] = $u->id;
+            }
+            if ($d) {
+                $districtIds[] = $d->id;
+            }
+            if ($v) {
+                $divisionIds[] = $v->id;
+            }
         }
 
         return [
@@ -524,25 +547,26 @@ class NewsPostController extends Controller
         ];
     }
 
-    
-
-
     private function extractNewsImagePathsFromHtml(?string $html): array
     {
-        if (!$html) return [];
+        if (! $html) {
+            return [];
+        }
 
         libxml_use_internal_errors(true);
 
-        $doc = new \DOMDocument();
+        $doc = new \DOMDocument;
         // Force UTF-8 safe load
-        $doc->loadHTML('<?xml encoding="utf-8" ?>' . $html, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+        $doc->loadHTML('<?xml encoding="utf-8" ?>'.$html, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
 
         $paths = [];
 
         /** @var \DOMElement $img */
         foreach ($doc->getElementsByTagName('img') as $img) {
             $src = $img->getAttribute('src');
-            if (!$src) continue;
+            if (! $src) {
+                continue;
+            }
 
             $path = $this->normalizeStoragePath($src);
 
@@ -584,7 +608,9 @@ class NewsPostController extends Controller
         }
 
         // now it should be like: news-images/...
-        if (!$path) return null;
+        if (! $path) {
+            return null;
+        }
 
         return $path;
     }
@@ -622,9 +648,8 @@ class NewsPostController extends Controller
 
         return redirect()
             ->route('admin.news-posts.index')
-            ->with('success', 'News post deleted successfully.');  
+            ->with('success', 'News post deleted successfully.');
     }
-
 
     public function bulkDestroy(Request $request)
     {
@@ -650,6 +675,73 @@ class NewsPostController extends Controller
         return back()->with('success', 'Selected news posts deleted successfully.');
     }
 
+    public function createSocialCard(
+        Request $request,
+        NewsPost $newsPost
+    ) {
+        $newsPost->load([
+            'categories:id,name',
+            'socialCardTemplate',
+        ]);
 
+        $logo = Logo::query()
+            ->select([
+                'type',
+                'path',
+                'alt',
+            ])
+            ->where('type', 'header')
+            ->first();
 
+        $presetKey =
+            $request->input(
+                'preset',
+                'red-news-card'
+            );
+
+        return Inertia::render(
+            'Admin/SocialCardTemplates/Editor',
+            [
+                'mode' => 'news',
+
+                'news' => $newsPost,
+
+                'template' => $newsPost->socialCardTemplate,
+
+                'presetKey' => $presetKey,
+
+                'previewData' => [
+                    'title' => $newsPost->news_title,
+
+                    'category' => $newsPost->categories
+                        ->pluck('name')
+                        ->implode(', '),
+
+                    'published_at' => $newsPost->published_at,
+
+                    'website' => config('app.url'),
+
+                    'logo' => $logo
+                        ? [
+                            'type' => $logo->type,
+
+                            'path' => $logo->path,
+
+                            'url' => Storage::url(
+                                $logo->path
+                            ),
+
+                            'alt' => $logo->alt,
+                        ]
+                        : null,
+
+                    'featured_image' => $newsPost->news_thumbnail
+                            ? Storage::url(
+                                $newsPost->news_thumbnail
+                            )
+                            : '',
+                ],
+            ]
+        );
+    }
 }

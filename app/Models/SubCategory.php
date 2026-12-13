@@ -3,20 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Str;
-use App\Models\Category;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-
 
 class SubCategory extends Model
 {
-    protected $fillable = ['category_id', 'name', 'slug', 'status', 'order_no',];
+    protected $fillable = ['category_id', 'name', 'slug', 'status', 'order_no'];
 
     protected $casts = [
         'status' => 'boolean',
     ];
-
-    
 
     public function category()
     {
@@ -27,5 +21,4 @@ class SubCategory extends Model
     {
         return $this->belongsToMany(Advertisement::class, 'advertisement_sub_category');
     }
-    
 }

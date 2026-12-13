@@ -1,11 +1,12 @@
 import { Head } from "@inertiajs/react"
-import AppLayout from "@/layouts/app-layout";
-import { DataTable } from "@/components/common/DataTable"
-import CreateDivisionModal from "@/components/Admin/Division/CreateDivisionModal"
-import EditDivisionModal from "@/components/Admin/Division/EditDivisionModal"
-import DeleteDivision from "@/components/Admin/Division/DeleteDivision"
+
 import { BulkDeleteDivision } from "@/components/Admin/Division/BulkDeleteDivision"
+import CreateDivisionModal from "@/components/Admin/Division/CreateDivisionModal"
+import DeleteDivision from "@/components/Admin/Division/DeleteDivision"
 import DivisionStatusToggle from "@/components/Admin/Division/DivisionStatusToggle"
+import EditDivisionModal from "@/components/Admin/Division/EditDivisionModal"
+import { DataTable } from "@/components/common/DataTable"
+import AppLayout from "@/layouts/app-layout";
 import { type BreadcrumbItem } from "@/types"
 
 const breadcrumbs: BreadcrumbItem[] = [

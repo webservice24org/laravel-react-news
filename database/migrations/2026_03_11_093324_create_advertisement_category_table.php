@@ -11,13 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-         Schema::create('advertisement_category', function (Blueprint $table) {
+        Schema::create('advertisement_category', function (Blueprint $table) {
             $table->id();
             $table->foreignId('advertisement_id')->constrained()->onDelete('cascade');
             $table->foreignId('category_id')->constrained()->onDelete('cascade');
             $table->timestamps();
 
-            $table->unique(['advertisement_id','category_id']); // prevent duplicates
+            $table->unique(['advertisement_id', 'category_id']); // prevent duplicates
         });
     }
 

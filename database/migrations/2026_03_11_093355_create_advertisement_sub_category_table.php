@@ -11,14 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-         Schema::create('advertisement_sub_category', function (Blueprint $table) {
+        Schema::create('advertisement_sub_category', function (Blueprint $table) {
             $table->id();
             $table->foreignId('advertisement_id')->constrained()->onDelete('cascade');
             $table->foreignId('sub_category_id')->constrained()->onDelete('cascade');
             $table->timestamps();
 
             // Shorter unique index name
-            $table->unique(['advertisement_id','sub_category_id'], 'ad_subcat_unique');
+            $table->unique(['advertisement_id', 'sub_category_id'], 'ad_subcat_unique');
         });
     }
 

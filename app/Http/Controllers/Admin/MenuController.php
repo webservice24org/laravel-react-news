@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Menu;
 use App\Models\Category;
+use App\Models\Menu;
 use App\Models\SubCategory;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -30,10 +30,10 @@ class MenuController extends Controller
             'menus' => $menus,
             'categories' => Category::where('status', true)
                 ->orderBy('order_no')
-                ->get(['id','name','slug']),
+                ->get(['id', 'name', 'slug']),
             'subcategories' => SubCategory::where('status', true)
                 ->orderBy('order_no')
-                ->get(['id','name','slug','category_id']),
+                ->get(['id', 'name', 'slug', 'category_id']),
         ]);
     }
 
@@ -45,7 +45,7 @@ class MenuController extends Controller
             'title' => $menu->title,
             'url' => $menu->url,
             'parent_id' => $menu->parent_id,
-            'childrenRecursive' => $menu->childrenRecursive->map(fn($child) => $this->serializeMenu($child))->toArray()
+            'childrenRecursive' => $menu->childrenRecursive->map(fn ($child) => $this->serializeMenu($child))->toArray(),
         ];
     }
 
@@ -72,11 +72,12 @@ class MenuController extends Controller
             $url = route('category.show', $category->slug);
         } elseif ($request->type === 'subcategory' && $request->sub_category_id) {
             $sub = SubCategory::find($request->sub_category_id);
-            $category = Category::find($sub->category_id); // parent category for URL
+            $category = Category::find($sub->category_id);
             $title = $sub->name;
+
             $url = route('subcategory.show', [
-                'categorySlug' => $category->slug,
-                'subSlug' => $sub->slug
+                'category' => $category->slug,
+                'subCategory' => $sub->slug,
             ]);
         } else {
             // Custom Link
@@ -108,7 +109,7 @@ class MenuController extends Controller
 
             Menu::where('id', $item['id'])->update([
                 'parent_id' => $item['parent_id'],
-                'order' => $index
+                'order' => $index,
             ]);
 
         }
@@ -133,6 +134,4 @@ class MenuController extends Controller
 
         $menu->delete();
     }
-
-
 }

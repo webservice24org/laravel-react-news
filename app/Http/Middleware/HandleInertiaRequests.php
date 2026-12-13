@@ -2,17 +2,17 @@
 
 namespace App\Http\Middleware;
 
-use Illuminate\Http\Request;
-use Inertia\Middleware;
+use App\Models\Advertisement;
+use App\Models\FrontendSetting;
+use App\Models\Logo;
 use App\Models\Menu;
 use App\Models\NewsPost;
-use App\Models\Logo;
 use App\Models\OfficeInfo;
 use App\Models\Page;
-use App\Models\FrontendSetting;
-use App\Models\Advertisement;
-use App\Models\SocialConnection;
 use App\Models\SeoSetting;
+use App\Models\SocialConnection;
+use Illuminate\Http\Request;
+use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -42,8 +42,6 @@ class HandleInertiaRequests extends Middleware
      *
      * @return array<string, mixed>
      */
-
-
     public function share(Request $request): array
     {
         return [
@@ -57,8 +55,7 @@ class HandleInertiaRequests extends Middleware
                     : null,
             ],
 
-            'sidebarOpen' =>
-                ! $request->hasCookie('sidebar_state') ||
+            'sidebarOpen' => ! $request->hasCookie('sidebar_state') ||
                 $request->cookie('sidebar_state') === 'true',
 
             // ✅ Menus
@@ -68,22 +65,21 @@ class HandleInertiaRequests extends Middleware
                 ->get(),
 
             // ✅ Latest News
-            'latestNews' => fn () =>
-                NewsPost::latest()
-                    ->take(5)
-                    ->get()
-                    ->map(fn ($post) => [
-                        'id' => $post->id,
-                        'news_title' => $post->news_title,
-                        'slug' => $post->slug,
-                        'news_thumbnail' => $post->news_thumbnail,
-                        'created_at' => $post->created_at,
-                    ]),
+            'latestNews' => fn () => NewsPost::latest()
+                ->take(5)
+                ->get()
+                ->map(fn ($post) => [
+                    'id' => $post->id,
+                    'news_title' => $post->news_title,
+                    'slug' => $post->slug,
+                    'news_thumbnail' => $post->news_thumbnail,
+                    'created_at' => $post->created_at,
+                ]),
 
             // ✅ Logos (GLOBAL)
             'logos' => fn () => Logo::all()->keyBy('type')->map(fn ($logo) => [
-            'path' => asset('storage/' . $logo->path),
-            'alt' => $logo->alt,
+                'path' => asset('storage/'.$logo->path),
+                'alt' => $logo->alt,
             ]),
 
             // ✅ Office Info (GLOBAL)
@@ -154,10 +150,10 @@ class HandleInertiaRequests extends Middleware
                     'meta_keywords' => $seo->meta_keywords,
                     'og_title' => $seo->og_title,
                     'og_description' => $seo->og_description,
-                    'og_image' => $seo->og_image ? asset('storage/' . $seo->og_image) : null,
+                    'og_image' => $seo->og_image ? asset('storage/'.$seo->og_image) : null,
                     'twitter_title' => $seo->twitter_title,
                     'twitter_description' => $seo->twitter_description,
-                    'twitter_image' => $seo->twitter_image ? asset('storage/' . $seo->twitter_image) : null,
+                    'twitter_image' => $seo->twitter_image ? asset('storage/'.$seo->twitter_image) : null,
                     'index_site' => $seo->index_site,
                     'google_verification_code' => $seo->google_verification_code,
                     'bing_verification_code' => $seo->bing_verification_code,
@@ -172,7 +168,7 @@ class HandleInertiaRequests extends Middleware
                 ->map(fn ($ad) => [
                     'id' => $ad->id,
                     'ad_name' => $ad->ad_name,
-                    'ad_image' => $ad->ad_image ? asset('storage/' . $ad->ad_image) : null,
+                    'ad_image' => $ad->ad_image ? asset('storage/'.$ad->ad_image) : null,
                     'ad_url' => $ad->ad_url,
                     'ad_code' => $ad->ad_code,
                     'is_global' => $ad->is_global,
@@ -185,7 +181,11 @@ class HandleInertiaRequests extends Middleware
                         'name' => $subCategory->name,
                     ]),
                 ]),
+
+            'flash' => [
+                'success' => fn () => $request->session()->get('success'),
+                'error' => fn () => $request->session()->get('error'),
+            ],
         ];
     }
-
 }

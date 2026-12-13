@@ -3,10 +3,11 @@ declare function route(
   params?: any
 ): string
 
-import { useState } from "react";
-import { Switch } from "@/components/ui/switch";
 import { router } from "@inertiajs/react";
+import { useState } from "react";
 import toast from "react-hot-toast";
+
+import { Switch } from "@/components/ui/switch";
 
 interface Props {
   subCategory: any;

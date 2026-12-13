@@ -1,12 +1,14 @@
 "use client"
 
 import { Head, router } from "@inertiajs/react"
+import { useState } from "react"
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts"
+
+import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Button } from "@/components/ui/button"
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts"
 import AppLayout from "@/layouts/app-layout"
-import { useState } from "react"
+
 
 interface Author {
   id: number

@@ -1,7 +1,8 @@
 import { useForm } from "@inertiajs/react"
 import { useState } from "react"
+import toast from "react-hot-toast"
+
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import {
   Dialog,
   DialogContent,
@@ -9,6 +10,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
 import {
   Select,
   SelectContent,
@@ -16,7 +18,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import toast from "react-hot-toast"
 
 declare function route(name: string): string
 

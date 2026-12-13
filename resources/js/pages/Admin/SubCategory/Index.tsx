@@ -3,13 +3,14 @@ declare function route(
   params?: any
 ): string
 import { Head } from "@inertiajs/react";
-import AppLayout from "@/layouts/app-layout";
-import { DataTable } from "@/components/common/DataTable";
-import CreateSubCategory from "@/components/Admin/SubCategory/CreateSubCategory";
-import { EditSubCategory } from "@/components/Admin/SubCategory/EditSubCategory";
-import { DeleteSubCategory } from "@/components/Admin/SubCategory/DeleteSubCategory";
+
 import { BulkDeleteSubCategory } from "@/components/Admin/SubCategory/BulkDeleteSubCategory";
+import CreateSubCategory from "@/components/Admin/SubCategory/CreateSubCategory";
+import { DeleteSubCategory } from "@/components/Admin/SubCategory/DeleteSubCategory";
+import { EditSubCategory } from "@/components/Admin/SubCategory/EditSubCategory";
 import SubCategoryStatusToggle from "@/components/Admin/SubCategory/SubCategoryStatusToggle";
+import { DataTable } from "@/components/common/DataTable";
+import AppLayout from "@/layouts/app-layout";
 import { type BreadcrumbItem } from "@/types";
 
 const breadcrumbs: BreadcrumbItem[] = [

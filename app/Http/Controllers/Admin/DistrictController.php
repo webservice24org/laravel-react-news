@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use Inertia\Inertia;
 use App\Models\District;
 use App\Models\Division;
+use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Inertia\Inertia;
 
 class DistrictController extends Controller
 {
@@ -41,7 +41,7 @@ class DistrictController extends Controller
             'status' => 'nullable|boolean',
         ]);
 
-        $validated['slug'] = $validated['slug'] ?? Str::slug($validated['name']);  
+        $validated['slug'] = $validated['slug'] ?? Str::slug($validated['name']);
         $validated['status'] = $validated['status'] ?? true;
 
         District::create($validated);
@@ -61,7 +61,7 @@ class DistrictController extends Controller
             'order_no' => 'nullable|integer',
             'status' => 'nullable|boolean',
         ]);
-        $validated['slug'] = $validated['slug'] ?? Str::slug($validated['name']);  
+        $validated['slug'] = $validated['slug'] ?? Str::slug($validated['name']);
         $validated['status'] = $validated['status'] ?? true;
 
         $district->update($validated);
@@ -96,7 +96,7 @@ class DistrictController extends Controller
     public function bulkDestroy(Request $request)
     {
         $ids = $request->input('ids', []);
-        if (!empty($ids)) {
+        if (! empty($ids)) {
             District::whereIn('id', $ids)->delete();
         }
 

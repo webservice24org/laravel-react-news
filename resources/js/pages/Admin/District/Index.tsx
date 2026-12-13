@@ -1,16 +1,16 @@
 import { Head } from "@inertiajs/react";
+import { useState } from "react";
+
+import { BulkDeleteDistrict } from "@/components/Admin/District/BulkDeleteDistrict";
+import CreateDistrict from "@/components/Admin/District/CreateDistrict";
+import { DeleteDistrict } from "@/components/Admin/District/DeleteDistrict";
+import DistrictStatusToggle from "@/components/Admin/District/DistrictStatusToggle";
+import { EditDistrict } from "@/components/Admin/District/EditDistrict";
+import { DataTable } from "@/components/common/DataTable";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import AppLayout from "@/layouts/app-layout";
 import { BreadcrumbItem } from "@/types";
 
-import CreateDistrict from "@/components/Admin/District/CreateDistrict";
-import { EditDistrict } from "@/components/Admin/District/EditDistrict";
-import { DeleteDistrict } from "@/components/Admin/District/DeleteDistrict";
-import { BulkDeleteDistrict } from "@/components/Admin/District/BulkDeleteDistrict";
-import DistrictStatusToggle from "@/components/Admin/District/DistrictStatusToggle";
-
-import { DataTable } from "@/components/common/DataTable";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useState } from "react";
 
 const breadcrumbs: BreadcrumbItem[] = [
   { title: "Districts", href: "/admin/districts" },

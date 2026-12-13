@@ -1,6 +1,24 @@
 "use client"
 
-import React, { useEffect, useRef, useState } from "react"
+
+
+// ✅ Lists
+import BulletList from "@tiptap/extension-bullet-list"
+
+// ✅ Colors + Highlight
+import Color from "@tiptap/extension-color"
+import Highlight from "@tiptap/extension-highlight"
+import Link from "@tiptap/extension-link"
+import ListItem from "@tiptap/extension-list-item"
+import OrderedList from "@tiptap/extension-ordered-list"
+import Subscript from "@tiptap/extension-subscript"
+import Superscript from "@tiptap/extension-superscript"
+
+// ✅ Tables (use TableKit to match Tiptap DOM + resizing)
+import { TableKit } from "@tiptap/extension-table"
+import TextAlign from "@tiptap/extension-text-align"
+import { TextStyle } from "@tiptap/extension-text-style"
+import Underline from "@tiptap/extension-underline"
 import {
   useEditor,
   EditorContent,
@@ -8,47 +26,17 @@ import {
   type Editor as TiptapEditor,
 } from "@tiptap/react"
 import { BubbleMenu } from "@tiptap/react/menus"
-
 import StarterKit from "@tiptap/starter-kit"
-import Link from "@tiptap/extension-link"
-import Underline from "@tiptap/extension-underline"
-import Subscript from "@tiptap/extension-subscript"
-import Superscript from "@tiptap/extension-superscript"
-import TextAlign from "@tiptap/extension-text-align"
-
-// ✅ Lists
-import BulletList from "@tiptap/extension-bullet-list"
-import OrderedList from "@tiptap/extension-ordered-list"
-import ListItem from "@tiptap/extension-list-item"
-
-// ✅ Colors + Highlight
-import { TextStyle } from "@tiptap/extension-text-style"
-import Color from "@tiptap/extension-color"
-import Highlight from "@tiptap/extension-highlight"
-
-// ✅ Tables (use TableKit to match Tiptap DOM + resizing)
-import { TableKit } from "@tiptap/extension-table"
 
 // ✅ ProseMirror PluginKeys (IMPORTANT: stable + not created inside component)
-import { PluginKey } from "prosemirror-state"
 
 // ✅ Custom nodes
-import { FigureImage } from "@/components/common/extensions/FigureImage"
-import FigureImageView from "@/components/common/editor/FigureImageView"
-import { ClearFloat } from "@/components/common/extensions/ClearFloat"
 
 // ✅ Video
-import { FigureVideo } from "@/components/common/extensions/FigureVideo"
-import FigureVideoView from "@/components/common/editor/FigureVideoView"
-import { VideoInsertDialog } from "@/components/common/editor/VideoInsertDialog"
 
 // ✅ Table UI
-import { TableBubbleMenu, TableEdgePlusControls } from "@/components/common/editor/TableUI"
 
 // ✅ News Block
-import NewsBlockView from "@/components/common/editor/NewsBlockView"
-import { NewsBlock } from "@/components/common/extensions/NewsBlock"
-import { NewsBlockInsertDialog } from "@/components/common/editor/NewsBlockInsertDialog"
 
 import {
   Bold,
@@ -84,18 +72,20 @@ import {
   Wand2,
   Save,
 } from "lucide-react"
+import { PluginKey } from "prosemirror-state"
+import React, { useEffect, useRef, useState } from "react"
 
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import FigureImageView from "@/components/common/editor/FigureImageView"
+import FigureVideoView from "@/components/common/editor/FigureVideoView"
+import { NewsBlockInsertDialog } from "@/components/common/editor/NewsBlockInsertDialog"
+import NewsBlockView from "@/components/common/editor/NewsBlockView"
+import { TableBubbleMenu, TableEdgePlusControls } from "@/components/common/editor/TableUI"
+import { VideoInsertDialog } from "@/components/common/editor/VideoInsertDialog"
+import { ClearFloat } from "@/components/common/extensions/ClearFloat"
+import { FigureImage } from "@/components/common/extensions/FigureImage"
+import { FigureVideo } from "@/components/common/extensions/FigureVideo"
+import { NewsBlock } from "@/components/common/extensions/NewsBlock"
 import { Button } from "@/components/ui/button"
-
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-
 import {
   Dialog,
   DialogContent,
@@ -105,6 +95,14 @@ import {
   DialogTrigger,
   DialogClose,
 } from "@/components/ui/dialog"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 
 declare function route(name: string, params?: any): string
 

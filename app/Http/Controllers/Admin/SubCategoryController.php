@@ -1,9 +1,10 @@
 <?php
 
 namespace App\Http\Controllers\Admin;
+
 use App\Http\Controllers\Controller;
-use App\Models\SubCategory;
 use App\Models\Category;
+use App\Models\SubCategory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
@@ -16,7 +17,7 @@ class SubCategoryController extends Controller
             'subCategories' => SubCategory::with('category')
                 ->orderBy('order_no')
                 ->get(),
-            'categories' => Category::all()
+            'categories' => Category::all(),
         ]);
     }
 
@@ -24,9 +25,9 @@ class SubCategoryController extends Controller
     {
         $data = $request->validate([
             'category_id' => ['required', 'exists:categories,id'],
-            'name'        => ['required', 'string', 'max:255'],
-            'status'      => ['boolean'],
-            'order_no'    => ['nullable', 'integer'],
+            'name' => ['required', 'string', 'max:255'],
+            'status' => ['boolean'],
+            'order_no' => ['nullable', 'integer'],
         ]);
 
         $data['slug'] = Str::slug($data['name']);
@@ -36,7 +37,6 @@ class SubCategoryController extends Controller
         return back()->with('success', 'Sub-category created');
     }
 
-
     public function update(Request $request, $id)
     {
         $subCategory = SubCategory::findOrFail($id);
@@ -44,7 +44,7 @@ class SubCategoryController extends Controller
         $validated = $request->validate([
             'category_id' => ['required', 'exists:categories,id'],
             'name' => ['required', 'string', 'max:255'],
-            'slug' => ['required', 'string', 'max:255', 'unique:sub_categories,slug,' . $subCategory->id],
+            'slug' => ['required', 'string', 'max:255', 'unique:sub_categories,slug,'.$subCategory->id],
             'status' => ['required', 'boolean'],
             'order_no' => ['nullable', 'integer'],
         ]);
@@ -53,7 +53,6 @@ class SubCategoryController extends Controller
 
         return redirect()->back()->with('success', 'Sub Category updated');
     }
-
 
     public function destroy(SubCategory $subCategory)
     {
@@ -65,12 +64,11 @@ class SubCategoryController extends Controller
     // SubCategoryController
     public function toggleStatus(SubCategory $subCategory)
     {
-        $subCategory->status = !$subCategory->status;
+        $subCategory->status = ! $subCategory->status;
         $subCategory->save();
 
         return redirect()->back()->with('success', 'Status updated');
     }
-
 
     public function bulkDestroy(Request $request)
     {
@@ -81,7 +79,6 @@ class SubCategoryController extends Controller
 
         SubCategory::whereIn('id', $ids)->delete();
 
-        return back()->with('success', count($ids) . ' sub categories deleted');
+        return back()->with('success', count($ids).' sub categories deleted');
     }
-
 }

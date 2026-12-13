@@ -1,11 +1,12 @@
 declare function route(name: string, params?: any): string
-import AppLayout from "@/layouts/app-layout"
 import { useForm } from "@inertiajs/react"
+import { FormEvent } from "react"
+import toast from "react-hot-toast"
+
+import { Button } from "@/components/ui/button"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
-import toast from "react-hot-toast"
-import { FormEvent } from "react"
+import AppLayout from "@/layouts/app-layout"
 import { BreadcrumbItem } from "@/types"
 
 interface MailConfigProps {

@@ -1,9 +1,7 @@
 "use client"
 
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { NodeViewWrapper } from "@tiptap/react"
 import type { NodeViewProps } from "@tiptap/react"
-import toast from "react-hot-toast"
 import {
   AlignLeft,
   AlignCenter,
@@ -14,6 +12,8 @@ import {
   RectangleHorizontal,
   AlertTriangle,
 } from "lucide-react"
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
+import toast from "react-hot-toast"
 
 declare function route(name: string, params?: any): string
 

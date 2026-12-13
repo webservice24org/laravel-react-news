@@ -1,4 +1,5 @@
 import { Head } from "@inertiajs/react";
+
 import { Badge } from "@/components/ui/badge";
 import AppLayout from "@/layouts/app-layout";
 

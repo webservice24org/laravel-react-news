@@ -1,5 +1,5 @@
-import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 
 export default function PublishBox({ data, setData }: any) {
@@ -41,6 +41,14 @@ export default function PublishBox({ data, setData }: any) {
         <Switch
           checked={data.is_sub_lead || false}
           onCheckedChange={(value) => setData("is_sub_lead", value)}
+        />
+      </div>
+
+      <div className="flex items-center gap-4">
+        <Label>Is Active?</Label>
+        <Switch
+          checked={data.is_active || false}
+          onCheckedChange={(value) => setData("is_active", value)}
         />
       </div>
     </div>

@@ -2,11 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\User;
+use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
-use Spatie\Permission\Models\Role;
 
 class SuperAdminUserSeeder extends Seeder
 {
@@ -16,7 +14,7 @@ class SuperAdminUserSeeder extends Seeder
             ['email' => 'mdmhddin@gmail.com'],
             [
                 'name' => 'Mohiuddin',
-                'password' => Hash::make('password'), 
+                'password' => Hash::make('password'),
             ]
         );
 

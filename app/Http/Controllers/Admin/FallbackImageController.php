@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\FallbackImage;
+use Illuminate\Http\Request;
 
 class FallbackImageController extends Controller
 {
@@ -13,7 +13,7 @@ class FallbackImageController extends Controller
         $fallback = FallbackImage::where('type', FallbackImage::NEWS_THUMBNAIL)->first();
 
         return inertia('Admin/FallbackImage/Index', [
-            'fallback' => $fallback
+            'fallback' => $fallback,
         ]);
     }
 
@@ -39,7 +39,4 @@ class FallbackImageController extends Controller
 
         return back()->with('success', 'Fallback image updated successfully');
     }
-
-
-    
 }

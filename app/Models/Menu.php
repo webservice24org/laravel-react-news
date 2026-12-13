@@ -2,24 +2,29 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Models\Category;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Menu extends Model
 {
     protected $fillable = [
-        'title', 'url', 'type', 'category_id', 'sub_category_id', 'parent_id', 'order'
+        'title', 'url', 'type', 'category_id', 'sub_category_id', 'parent_id', 'order',
     ];
 
     // Direct children
-    public function children()
+    /**
+     * @return HasMany<Menu, $this>
+     */
+    public function children(): HasMany
     {
         return $this->hasMany(Menu::class, 'parent_id')->orderBy('order');
     }
 
     // Recursive children (nested for any depth)
-    public function childrenRecursive()
+    /**
+     * @return HasMany<Menu, $this>
+     */
+    public function childrenRecursive(): HasMany
     {
         return $this->children()->with('childrenRecursive');
     }

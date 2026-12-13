@@ -3,33 +3,36 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-
 use App\Models\User;
-use Spatie\Permission\Models\Role;
-use Inertia\Inertia;
-use Illuminate\Support\Facades\Storage;
 use App\Models\UserProfile;
+use App\Services\User\UserProfileService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Inertia\Inertia;
+use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\ImageManager;
-use Intervention\Image\Drivers\Gd\Driver; 
-
+use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
 {
- /*   public function index()
-    {
-        return Inertia::render('Users/Index', [
-            'users' => User::with('roles')->get(),
-            'roles' => Role::all(),
-        ]);
-    }*/
+    public function __construct(
+        protected UserProfileService $profileService
+    ) {}
+
+    /*   public function index()
+       {
+           return Inertia::render('Users/Index', [
+               'users' => User::with('roles')->get(),
+               'roles' => Role::all(),
+           ]);
+       }*/
 
     public function index()
     {
         return Inertia::render('Users/Index', [
             'users' => User::with([
                 'roles',
-                'profile'
+                'profile',
             ])->get(),
 
             'roles' => Role::all(),
@@ -39,18 +42,18 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'name'          => 'required|string',
-            'email'         => 'required|email|unique:users',
-            'password'      => 'required|min:8',
-            'role'          => 'required',
-            'is_active'     => 'boolean',
+            'name' => 'required|string',
+            'email' => 'required|email|unique:users',
+            'password' => 'required|min:8',
+            'role' => 'required',
+            'is_active' => 'boolean',
             'profile_photo' => 'nullable|image|max:5120',
         ]);
 
         $user = User::create([
-            'name'      => $data['name'],
-            'email'     => $data['email'],
-            'password'  => bcrypt($data['password']),
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'password' => bcrypt($data['password']),
             'is_active' => $data['is_active'] ?? true,
         ]);
 
@@ -60,13 +63,13 @@ class UserController extends Controller
 
         if ($request->hasFile('profile_photo')) {
 
-            $manager = new ImageManager(new Driver());
+            $manager = new ImageManager(new Driver);
 
             $image = $manager
                 ->read($request->file('profile_photo'))
                 ->toWebp(80);
 
-            $path = 'profile_photos/' . uniqid() . '.webp';
+            $path = 'profile_photos/'.uniqid().'.webp';
 
             Storage::disk('public')->put(
                 $path,
@@ -77,7 +80,7 @@ class UserController extends Controller
         }
 
         UserProfile::create([
-            'user_id'       => $user->id,
+            'user_id' => $user->id,
             'profile_photo' => $profilePhoto,
         ]);
 
@@ -87,16 +90,16 @@ class UserController extends Controller
     public function update(Request $request, User $user)
     {
         $data = $request->validate([
-            'name'          => 'required|string',
-            'email'         => 'required|email|unique:users,email,' . $user->id,
-            'role'          => 'required',
-            'is_active'     => 'boolean',
+            'name' => 'required|string',
+            'email' => 'required|email|unique:users,email,'.$user->id,
+            'role' => 'required',
+            'is_active' => 'boolean',
             'profile_photo' => 'nullable|image|max:5120',
         ]);
 
         $user->update([
-            'name'      => $data['name'],
-            'email'     => $data['email'],
+            'name' => $data['name'],
+            'email' => $data['email'],
             'is_active' => $data['is_active'] ?? true,
         ]);
 
@@ -114,13 +117,13 @@ class UserController extends Controller
                 );
             }
 
-            $manager = new ImageManager(new Driver());
+            $manager = new ImageManager(new Driver);
 
             $image = $manager
                 ->read($request->file('profile_photo'))
                 ->toWebp(80);
 
-            $path = 'profile_photos/' . uniqid() . '.webp';
+            $path = 'profile_photos/'.uniqid().'.webp';
 
             Storage::disk('public')->put(
                 $path,
@@ -148,9 +151,6 @@ class UserController extends Controller
     {
         $user = $request->user()->load('profile');
 
-        // 🔍 TEMP DEBUG
-        dd($user->profile);
-
         return Inertia::render('user/details', [
             'auth' => [
                 'user' => $user,
@@ -158,7 +158,7 @@ class UserController extends Controller
         ]);
     }
 
-
+    /*
     public function updateDetails(Request $request)
     {
         $user = $request->user();
@@ -201,6 +201,24 @@ class UserController extends Controller
         return redirect()->back()->with('success', 'Profile details updated');
     }
 
+    /*
+
+    /**
+ * Logged-in user updates own profile
+ */
+    public function updateDetails(Request $request)
+    {
+        $this->profileService->update(
+            $request->user(),
+            $request
+        );
+
+        return back()->with(
+            'success',
+            'Profile details updated successfully.'
+        );
+    }
+
     public function userProfileView($id)
     {
         // Eager load the user's profile
@@ -211,13 +229,10 @@ class UserController extends Controller
         ]);
     }
 
-
     public function destroy(User $user)
     {
         $user->delete();
 
         return back()->with('success', 'User deleted successfully!');
     }
-
-
 }

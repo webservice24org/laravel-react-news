@@ -1,0 +1,52 @@
+/* Magazine-only enhancement; original Tailwind utilities remain a fallback. */
+[data-magazine-layout] { min-width: 0; overflow-wrap: anywhere; }
+[data-magazine-layout] [data-magazine-columns] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+[data-magazine-layout] [data-magazine-columns] > *,
+[data-magazine-layout] [data-magazine-article-grid] > *,
+[data-magazine-layout] [data-magazine-slot] { min-width: 0; }
+[data-magazine-layout] [data-magazine-content] { container-type: inline-size; }
+[data-magazine-layout] img { max-width: 100%; }
+[data-magazine-layout] [data-magazine-top-banners] { grid-template-columns: minmax(0, 1fr); }
+[data-magazine-layout] [data-magazine-top-banners]:has(> [data-magazine-slot="top-one"]):has(> [data-magazine-slot="top-two"]) { grid-template-columns: minmax(0, 1fr); }
+[data-magazine-layout] [data-magazine-slot="right-ads"] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
+[data-magazine-layout] [data-magazine-slot="right-ads"] > * { margin: 0; min-width: 0; }
+[data-magazine-layout] [data-magazine-navigation] ul ul { padding-inline-start: 4px; min-width: 0; }
+[data-magazine-layout] [data-magazine-navigation] a,
+[data-magazine-layout] [data-magazine-navigation] summary,
+[data-magazine-layout] [data-magazine-edition-selector] a,
+[data-magazine-layout] [data-magazine-edition-selector] summary { min-height: 44px; overflow-wrap: anywhere; }
+[data-magazine-layout] [data-magazine-edition-selector] a { display: block; padding-block: 8px; }
+[data-magazine-layout] [data-magazine-edition-selector] ul,
+[data-magazine-layout] [data-magazine-article-grid] { grid-template-columns: minmax(0, 1fr); }
+[data-magazine-layout] [data-magazine-edition-header] > .grid { grid-template-columns: minmax(0, 1fr); }
+[data-magazine-layout] [data-magazine-highlighted] { grid-column: auto; }
+[data-magazine-layout] [data-magazine-featured] { grid-column: 1 / -1; }
+@media (min-width: 640px) {
+    [data-magazine-layout] [data-magazine-top-banners]:has(> [data-magazine-slot="top-one"]):has(> [data-magazine-slot="top-two"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-magazine-layout] [data-magazine-slot="right-ads"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+    [data-magazine-layout] [data-magazine-slot="right-ads"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+    [data-magazine-layout] [data-magazine-columns] { gap: 1.5rem; }
+    [data-magazine-layout] [data-magazine-columns][data-magazine-has-navigation="yes"] { grid-template-columns: minmax(0, 1fr) minmax(0, 4fr); }
+    [data-magazine-layout] [data-magazine-columns][data-magazine-has-navigation="yes"] > [data-magazine-slot="right-ads"] { grid-column: 1 / -1; }
+    [data-magazine-layout] [data-magazine-columns][data-magazine-has-navigation="no"][data-magazine-has-right="yes"] { grid-template-columns: minmax(0, 3fr) minmax(0, 1.2fr); }
+    [data-magazine-layout] [data-magazine-columns][data-magazine-has-navigation="no"] > [data-magazine-slot="right-ads"] { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 1280px) {
+    [data-magazine-layout] [data-magazine-columns][data-magazine-has-navigation="yes"][data-magazine-has-right="yes"] { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1.2fr); }
+    [data-magazine-layout] [data-magazine-columns][data-magazine-has-navigation="yes"] > [data-magazine-slot="right-ads"] { grid-column: auto; grid-template-columns: minmax(0, 1fr); }
+}
+@container (min-width: 26rem) {
+    [data-magazine-layout] [data-magazine-edition-selector] ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (min-width: 36rem) {
+    [data-magazine-layout] [data-magazine-edition-header] > .grid:has(> [data-magazine-cover]) { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+    [data-magazine-layout] [data-magazine-article-grid] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-magazine-layout] [data-magazine-highlighted] { grid-column: span 2; }
+}
+@container (min-width: 56rem) {
+    [data-magazine-layout] [data-magazine-article-grid] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

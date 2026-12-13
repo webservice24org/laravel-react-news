@@ -47,7 +47,7 @@ class UploadController
         }
 
         // SECURITY: only allow deleting inside news-images/
-        if (!str_starts_with($path, 'news-images/')) {
+        if (! str_starts_with($path, 'news-images/')) {
             return response()->json([
                 'message' => 'Invalid path.',
             ], 422);

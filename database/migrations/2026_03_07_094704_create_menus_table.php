@@ -18,9 +18,9 @@ return new class extends Migration
 
             $table->enum('type', ['category', 'subcategory', 'custom'])->default('category');
 
-            $table->foreignId('category_id')->nullable()->constrained()->cascadeOnDelete(); 
-            $table->foreignId('sub_category_id')->nullable()->constrained('sub_categories')->cascadeOnDelete(); 
-            $table->foreignId('parent_id')->nullable()->constrained('menus')->cascadeOnDelete(); 
+            $table->foreignId('category_id')->nullable()->constrained()->cascadeOnDelete();
+            $table->foreignId('sub_category_id')->nullable()->constrained('sub_categories')->cascadeOnDelete();
+            $table->foreignId('parent_id')->nullable()->constrained('menus')->cascadeOnDelete();
 
             $table->integer('order')->default(0);
             $table->timestamps();

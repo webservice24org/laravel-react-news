@@ -1,25 +1,5 @@
+declare function route(name: string, params?: any): string
 import { Head } from "@inertiajs/react"
-import { useState } from "react"
-
-import AppLayout from "@/layouts/app-layout"
-import { type BreadcrumbItem } from "@/types"
-
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
-import { Badge } from "@/components/ui/badge"
-
-import { CreateUser } from "@/components/Users/CreateUser"
-import { EditUser } from "@/components/Users/EditUser"
-import { DeleteUser } from "@/components/Users/DeleteUser"
-
 import {
   flexRender,
   getCoreRowModel,
@@ -31,8 +11,26 @@ import {
   type ColumnFiltersState,
   type SortingState,
 } from "@tanstack/react-table"
-import { UserStatusToggle } from "@/components/Users/UserStatusToggle"
+import { useState } from "react"
+
 import { DataTablePagination } from "@/components/common/DataTablePagination"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
+import { CreateUser } from "@/components/Users/CreateUser"
+import { DeleteUser } from "@/components/Users/DeleteUser"
+import { EditUser } from "@/components/Users/EditUser"
+import { UserStatusToggle } from "@/components/Users/UserStatusToggle"
+import AppLayout from "@/layouts/app-layout"
+import { type BreadcrumbItem } from "@/types"
 
 const breadcrumbs: BreadcrumbItem[] = [
   { title: "Users Management", href: "/admin/users" },
@@ -151,23 +149,45 @@ export default function Users({ users, roles, profile }: any) {
     },
 
     {
-      id: "actions",
-      header: "Actions",
-      cell: ({ row }) => (
-        <div className="flex gap-2">
-          <Button
-            size="sm"
-            variant="outline"
-            asChild
-          >
-            <a href={`/admin/users/${row.original.id}/view`}>View</a>
-          </Button>
+    id: "actions",
+    header: "Actions",
+    cell: ({ row }) => (
+      <div className="flex flex-wrap gap-2">
 
-          <EditUser user={row.original} roles={roles} />
-          <DeleteUser user={row.original} />
-        </div>
-      ),
-    },
+        <Button
+          size="sm"
+          variant="outline"
+          asChild
+        >
+          <a href={`/admin/users/${row.original.id}/view`}>
+            View
+          </a>
+        </Button>
+
+        <EditUser
+          user={row.original}
+          roles={roles}
+        />
+
+        <Button
+          size="sm"
+          variant="secondary"
+          asChild
+        >
+          <a
+            href={`/admin/users/${row.original.id}/profile`}
+          >
+            Details
+          </a>
+        </Button>
+
+        <DeleteUser
+          user={row.original}
+        />
+
+      </div>
+    ),
+  },
 
   ]
 

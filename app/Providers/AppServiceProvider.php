@@ -2,22 +2,23 @@
 
 namespace App\Providers;
 
+use App\Models\MailConfig;
 use Carbon\CarbonImmutable;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
-use Illuminate\Support\Facades\Cache;
-use App\Models\MailConfig;
-use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Facades\Schema;
-use App\Models\Logo;
-use Illuminate\Support\Facades\View;
 
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Register services.
      */
     public function register(): void
     {
@@ -25,65 +26,99 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any application services.
+     * Bootstrap services.
      */
     public function boot(): void
     {
         $this->configureDefaults();
 
-        // Load mail configuration from DB if table exists
-        if (Schema::hasTable('mail_configs')) {
-
-            // Use cache to avoid querying DB on every request
-            $settings = Cache::remember('mail_config', 60, fn() => MailConfig::first());
-
-            if ($settings) {
-                // Set default mailer
-                Config::set('mail.default', $settings->mailer ?? 'smtp');
-
-                // Configure SMTP mailer dynamically
-                Config::set('mail.mailers.smtp', [
-                    'transport' => $settings->mailer ?? 'smtp',
-                    'host' => $settings->host ?? '127.0.0.1',
-                    'port' => $settings->port ?? 2525,
-                    'username' => $settings->username ?? null,
-                    'password' => $settings->password ?? null,
-                    'encryption' => $settings->encryption ?? 'tls',
-                    'timeout' => null,
-                    'auth_mode' => null,
-                ]);
-
-                // Configure global "from" address and name
-                Config::set('mail.from', [
-                    'address' => $settings->from_address ?? 'hello@example.com',
-                    'name' => $settings->from_name ?? config('app.name'),
-                ]);
-            }
-        }
-
-        $logos = Logo::all()->keyBy('type');
-
-        View::share('logos', $logos);
-
+        $this->configureMail();
+        RateLimiter::for('news-comments', function (Request $request) {
+            return [
+                Limit::perMinute(3)->by(
+                    'minute:'.$request->ip()
+                ),
+                Limit::perHour(15)->by(
+                    'hour:'.$request->ip()
+                ),
+            ];
+        });
     }
 
     /**
-     * Configure default settings for dates, DB, and password rules
+     * Configure mail from database.
+     */
+    protected function configureMail(): void
+    {
+        if (! Schema::hasTable('mail_configs')) {
+            return;
+        }
+
+        $settings = Cache::remember(
+            'mail_config',
+            now()->addHour(),
+            fn () => MailConfig::first()
+        );
+
+        if (! $settings) {
+            return;
+        }
+
+        Config::set('mail.default', $settings->mailer ?? 'smtp');
+
+        Config::set('mail.mailers.smtp', [
+
+            'transport' => $settings->mailer ?? 'smtp',
+
+            'host' => $settings->host ?? '127.0.0.1',
+
+            'port' => $settings->port ?? 2525,
+
+            'username' => $settings->username,
+
+            'password' => $settings->password,
+
+            'encryption' => $settings->encryption,
+
+            'timeout' => null,
+
+            'auth_mode' => null,
+
+        ]);
+
+        Config::set('mail.from', [
+
+            'address' => $settings->from_address ?? 'hello@example.com',
+
+            'name' => $settings->from_name ?? config('app.name'),
+
+        ]);
+    }
+
+    /**
+     * Configure application defaults.
      */
     protected function configureDefaults(): void
     {
         Date::use(CarbonImmutable::class);
 
-        DB::prohibitDestructiveCommands(app()->isProduction());
+        DB::prohibitDestructiveCommands(
+            app()->isProduction()
+        );
 
-        Password::defaults(fn (): ?Password => app()->isProduction()
-            ? Password::min(12)
-                ->mixedCase()
-                ->letters()
-                ->numbers()
-                ->symbols()
-                ->uncompromised()
-            : null
+        Password::defaults(
+
+            fn (): ?Password => app()->isProduction()
+
+                ? Password::min(12)
+                    ->mixedCase()
+                    ->letters()
+                    ->numbers()
+                    ->symbols()
+                    ->uncompromised()
+
+                : null
+
         );
     }
 }

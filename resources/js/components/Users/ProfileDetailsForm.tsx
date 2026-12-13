@@ -1,48 +1,52 @@
 declare function route(name: string, params?: any): string
 
 import { useForm, usePage } from "@inertiajs/react"
+import { useEffect, useState } from "react"
+import toast from "react-hot-toast"
+
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import toast from "react-hot-toast"
 
-import { useEffect, useState } from "react"
 
 
 
 // -------------------------
 // TypeScript Interfaces
 // -------------------------
+
 interface UserProfile {
-  profile_photo?: string | null
-  address?: string
-  about?: string
-  dob?: string
-  nid_number?: string
-  mobile_number?: string
+    profile_photo?: string | null
+    address?: string
+    about?: string
+    dob?: string
+    nid_number?: string
+    mobile_number?: string
 }
 
 interface User {
-  id: number
-  name: string
-  email: string
-  profile?: UserProfile | null
+    id: number
+    name: string
+    email: string
+    profile?: UserProfile | null
 }
 
-interface SharedData {
-  [key: string]: any // 🔹 required by Inertia
-  auth: {
+interface Props {
     user: User
-  }
+    updateRoute: string
 }
+
+
 
 // -------------------------
 // Component
 // -------------------------
-export default function ProfileDetailsForm() {
+export default function ProfileDetailsForm({
+    user,
+    updateRoute,
+}: Props) {
 
-  const { auth } = usePage<SharedData>().props
-  const user = auth.user
+
   const profile = user.profile || null
 
   const [preview, setPreview] = useState<string | null>(
@@ -56,6 +60,7 @@ export default function ProfileDetailsForm() {
 
 
   const { data, setData, post, processing, errors } = useForm({
+    _method: "",
     profile_photo: null as File | null,
     address: profile?.address || "",
     about: profile?.about || "",
@@ -83,7 +88,11 @@ export default function ProfileDetailsForm() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault()
 
-    post(route("profile.details.update"), {
+    if (updateRoute.includes("/admin/")) {
+        setData("_method", "put");
+    }
+
+    post(updateRoute, {
       forceFormData: true,
       preserveScroll: true,
       preserveState: true,

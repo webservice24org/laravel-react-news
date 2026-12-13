@@ -1,7 +1,11 @@
 <?php
 
+use App\Providers\AppServiceProvider;
+use App\Providers\FortifyServiceProvider;
+use App\Providers\FrontendServiceProvider;
+
 return [
-    App\Providers\AppServiceProvider::class,
-    App\Providers\FortifyServiceProvider::class,
-    App\Providers\MailConfigServiceProvider::class,
+    AppServiceProvider::class,
+    FortifyServiceProvider::class,
+    FrontendServiceProvider::class,
 ];

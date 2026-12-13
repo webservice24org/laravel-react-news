@@ -5,7 +5,6 @@ declare function route(
 import { router } from "@inertiajs/react"
 import toast from "react-hot-toast"
 
-import { Button } from "@/components/ui/button"
 import {
   AlertDialog,
   AlertDialogTrigger,
@@ -17,6 +16,7 @@ import {
   AlertDialogCancel,
   AlertDialogAction,
 } from "@/components/ui/alert-dialog"
+import { Button } from "@/components/ui/button"
 
 interface Props {
   division: any

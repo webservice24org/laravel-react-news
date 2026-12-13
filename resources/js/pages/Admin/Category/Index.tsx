@@ -1,11 +1,12 @@
 import { Head } from "@inertiajs/react";
-import AppLayout from "@/layouts/app-layout";
-import { DataTable } from "@/components/common/DataTable";
-import CreateCategory from "@/components/Admin/Category/CreateCategory";
-import { EditCategory } from "@/components/Admin/Category/EditCategory";
-import { DeleteCategory } from "@/components/Admin/Category/DeleteCategory";
-import CategoryStatusToggle from "@/components/Admin/Category/CategoryStatusToggle";
+
 import { BulkDeleteCategory } from "@/components/Admin/Category/BulkDeleteCategory";
+import CategoryStatusToggle from "@/components/Admin/Category/CategoryStatusToggle";
+import CreateCategory from "@/components/Admin/Category/CreateCategory";
+import { DeleteCategory } from "@/components/Admin/Category/DeleteCategory";
+import { EditCategory } from "@/components/Admin/Category/EditCategory";
+import { DataTable } from "@/components/common/DataTable";
+import AppLayout from "@/layouts/app-layout";
 import { type BreadcrumbItem } from "@/types";
 
 const breadcrumbs: BreadcrumbItem[] = [

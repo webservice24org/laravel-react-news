@@ -1,7 +1,8 @@
 import { router } from "@inertiajs/react"
+import toast from "react-hot-toast"
+
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@/components/ui/dialog"
-import toast from "react-hot-toast"
 
 export function DeleteUnion({ union, onDeleted }: { union: any; onDeleted?: () => void }) {
   const handleDelete = () => {

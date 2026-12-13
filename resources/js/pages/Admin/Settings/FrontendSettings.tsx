@@ -1,8 +1,9 @@
 "use client"
 
 import { Head, useForm } from "@inertiajs/react"
-import AppLayout from "@/layouts/app-layout"
 import toast from "react-hot-toast"
+
+import AppLayout from "@/layouts/app-layout"
 import { BreadcrumbItem } from "@/types"
 
 declare function route(name: string, params?: any): string
@@ -15,6 +16,9 @@ interface Props {
     related_news_title?: string
     previous_news_text?: string
     next_news_text?: string
+    fb_widget_title?: string
+    yt_widget_title?: string
+    date_language?: "bn" | "en"
   }
 }
 
@@ -26,12 +30,17 @@ export default function FrontendSettings({
     latest_news_title: setting?.latest_news_title ?? "Latest News",
     most_viewed_title: setting?.most_viewed_title ?? "Most Viewed",
     related_news_title: setting?.related_news_title ?? "Related News",
+    fb_widget_title: setting?.fb_widget_title ?? "Facebook Page",
+    yt_widget_title: setting?.yt_widget_title ?? "View our Youtube Chanel",
 
     previous_news_text:
       setting?.previous_news_text ?? "Previous",
 
     next_news_text:
       setting?.next_news_text ?? "Next",
+    date_language:
+        setting?.date_language ?? "bn",
+    
   })
 
   const submit = (e: React.FormEvent) => {
@@ -131,7 +140,56 @@ export default function FrontendSettings({
               onChange={(v) =>
                 setData("next_news_text", v)
               }
+            /> 
+            
+            <InputField
+              label="Facebook Widget Title"
+              value={data.fb_widget_title}
+              error={errors.fb_widget_title}
+              onChange={(v) =>
+                setData("fb_widget_title", v)
+              }
             />
+
+            <InputField
+              label="Youtube Widget Title"
+              value={data.yt_widget_title}
+              error={errors.yt_widget_title}
+              onChange={(v) =>
+                setData("yt_widget_title", v)
+              }
+            />
+
+            <div>
+              <label className="mb-2 block text-sm font-medium text-gray-700">
+                  Date Language
+              </label>
+
+              <select
+                  value={data.date_language}
+                  onChange={(e) =>
+                      setData(
+                          "date_language",
+                          e.target.value as "bn" | "en"
+                      )
+                  }
+                  className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring focus:ring-blue-200"
+              >
+                  <option value="bn">
+                      বাংলা
+                  </option>
+
+                  <option value="en">
+                      English
+                  </option>
+              </select>
+
+              {errors.date_language && (
+                  <p className="mt-1 text-sm text-red-600">
+                      {errors.date_language}
+                  </p>
+              )}
+          </div>
 
             <div className="pt-2">
               <button

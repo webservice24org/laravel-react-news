@@ -1,13 +1,11 @@
 import { Head } from "@inertiajs/react"
-import AppLayout from "@/layouts/app-layout"
-import { BreadcrumbItem } from "@/types"
+import { useState, useMemo } from "react"
 
-import CreateUpazila from "@/components/Admin/Upazila/CreateUpazila"
-import { EditUpazila } from "@/components/Admin/Upazila/EditUpazila"
-import { DeleteUpazila } from "@/components/Admin/Upazila/DeleteUpazila"
 import { BulkDeleteUpazila } from "@/components/Admin/Upazila/BulkDeleteUpazila"
+import CreateUpazila from "@/components/Admin/Upazila/CreateUpazila"
+import { DeleteUpazila } from "@/components/Admin/Upazila/DeleteUpazila"
+import { EditUpazila } from "@/components/Admin/Upazila/EditUpazila"
 import UpazilaStatusToggle from "@/components/Admin/Upazila/UpazilaStatusToggle"
-
 import { DataTable } from "@/components/common/DataTable"
 import {
   Select,
@@ -16,7 +14,9 @@ import {
   SelectItem,
   SelectValue,
 } from "@/components/ui/select"
-import { useState, useMemo } from "react"
+import AppLayout from "@/layouts/app-layout"
+import { BreadcrumbItem } from "@/types"
+
 
 const breadcrumbs: BreadcrumbItem[] = [
   { title: "Upazilas", href: "/admin/upazilas" },

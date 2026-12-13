@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react"
+
 import { Label } from "@/components/ui/label"
 const Editor = lazy(() => import("@/components/common/Editor"))
 

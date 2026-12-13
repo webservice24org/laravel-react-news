@@ -1,14 +1,14 @@
 <?php
 
 namespace App\Http\Controllers\Admin;
+
 use App\Http\Controllers\Controller;
-use App\Models\Upazila;
 use App\Models\District;
 use App\Models\Division;
-use Inertia\Inertia;
+use App\Models\Upazila;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-
+use Inertia\Inertia;
 
 class UpazilaController extends Controller
 {
@@ -19,9 +19,9 @@ class UpazilaController extends Controller
     {
         // Load upazilas with full hierarchy
         $upazilas = Upazila::with([
-                'district:id,name,division_id',
-                'district.division:id,name',
-            ])
+            'district:id,name,division_id',
+            'district.division:id,name',
+        ])
             ->orderBy('order_no')
             ->get();
 
@@ -36,7 +36,7 @@ class UpazilaController extends Controller
             ->get(['id', 'name']);
 
         return Inertia::render('Admin/Upazila/Index', [
-            'upazilas'  => $upazilas,
+            'upazilas' => $upazilas,
             'districts' => $districts,
             'divisions' => $divisions,
         ]);
@@ -45,11 +45,11 @@ class UpazilaController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name'        => ['required', 'string', 'max:255'],
-            'slug'        => ['nullable', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:255'],
+            'slug' => ['nullable', 'string', 'max:255'],
             'district_id' => ['required', 'exists:districts,id'],
-            'order_no'    => ['nullable', 'integer'],
-            'status'      => ['boolean'],
+            'order_no' => ['nullable', 'integer'],
+            'status' => ['boolean'],
         ]);
 
         // Auto-generate slug if not provided
@@ -62,11 +62,11 @@ class UpazilaController extends Controller
     public function update(Request $request, Upazila $upazila)
     {
         $validated = $request->validate([
-            'name'        => ['required', 'string', 'max:255'],
-            'slug'        => ['nullable', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:255'],
+            'slug' => ['nullable', 'string', 'max:255'],
             'district_id' => ['required', 'exists:districts,id'],
-            'order_no'    => ['nullable', 'integer'],
-            'status'      => ['boolean'],
+            'order_no' => ['nullable', 'integer'],
+            'status' => ['boolean'],
         ]);
 
         // Auto-generate slug if not provided
@@ -107,7 +107,4 @@ class UpazilaController extends Controller
 
         return back()->with('success', 'Upazilas deleted successfully');
     }
-
-
-
 }

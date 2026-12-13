@@ -3,14 +3,14 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\Category;
-use Inertia\Inertia;
+use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Inertia\Inertia;
 
 class CategoryController extends Controller
 {
-     public function index()
+    public function index()
     {
         // Get all categories
         $categories = Category::orderBy('order_no')->get();
@@ -63,7 +63,6 @@ class CategoryController extends Controller
         return back()->with('success', 'Category status updated');
     }
 
-
     public function destroy(Category $category)
     {
         $category->delete();
@@ -82,7 +81,4 @@ class CategoryController extends Controller
 
         return back()->with('success', 'Categories deleted successfully');
     }
-
-
-
 }
