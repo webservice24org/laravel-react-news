@@ -65,7 +65,7 @@ Route::get('/magazine/editions/{editionKey}', [MagazineEditionPageController::cl
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', [DashboardController::class, 'index'])
-        ->middleware([EnsureActiveAdminAccount::class, EnsureAdminPermission::class])
+        ->middleware(EnsureActiveAdminAccount::class)
         ->name('dashboard');
 });
 
