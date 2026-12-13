@@ -2,7 +2,8 @@
     'news',
 
     'showCategory' => false,
-    'showExcerpt' => true,\n    'eager' => false,
+    'showExcerpt' => true,
+    'eager' => false,
     'showDate' => true,
     'contentClass' => 'p-4',
 
@@ -31,7 +32,9 @@
             <img
                 src="{{ news_thumbnail($news->news_thumbnail) }}"
                 alt="{{ $news->news_title }}"
-                loading="lazy"
+                loading="{{ $eager ? 'eager' : 'lazy' }}"
+                decoding="async"
+                @if($eager) fetchpriority="high" @endif
                 class="aspect-16/10 w-full object-cover"
             >
 
