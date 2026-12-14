@@ -70,8 +70,13 @@ export default function DownloadSocialCard({ news, template, previewData }: Prop
                 });
             }
 
+            const sitePrefix =
+                window.location.hostname
+                    .replace(/^www\./i, "")
+                    .split(".")[0] || "news";
+
             await exportElementToPng(canvas, {
-                filename: "bazarzatkaran-" + (news.slug || news.id) + "-social-card",
+                filename: sitePrefix + "-" + (news.slug || news.id) + "-social-card",
                 pixelRatio: 1,
             });
             setMessage("Your social card has been downloaded.");
