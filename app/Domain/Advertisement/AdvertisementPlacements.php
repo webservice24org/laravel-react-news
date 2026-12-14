@@ -32,7 +32,7 @@ final class AdvertisementPlacements
 
     public static function accepts(string $name, ?string $previous = null): bool
     {
-        if (!self::isReserved($name)) {
+        if (! self::isReserved($name)) {
             return true;
         }
         foreach (self::choices() as $choice) {

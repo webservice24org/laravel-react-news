@@ -19,8 +19,7 @@ class NewsService
         protected AdvertisementService $advertisementService,
         protected VideoPostService $videoPostService
 
-    ) {
-    }
+    ) {}
 
     /*
     |--------------------------------------------------------------------------
@@ -34,7 +33,7 @@ class NewsService
             ->forPublic(HomepageLayoutKey::ClassicNews)
             ->with([
                 'category',
-                'advertisement' => fn($query) => $query->where('status', true),
+                'advertisement' => fn ($query) => $query->where('status', true),
             ])
             ->get();
 
@@ -225,7 +224,7 @@ class NewsService
     {
         return NewsPost::query()
             ->select(['id', 'slug', 'news_title', 'news_thumbnail', 'published_at', 'view_count'])
-            ->when($excludeId, fn($query) => $query->where('id', '!=', $excludeId))
+            ->when($excludeId, fn ($query) => $query->where('id', '!=', $excludeId))
             ->published()
             ->where('is_active', true)
             ->latest('published_at')
@@ -237,7 +236,7 @@ class NewsService
     {
         return NewsPost::query()
             ->select(['id', 'slug', 'news_title', 'news_thumbnail', 'published_at', 'view_count'])
-            ->when($excludeId, fn($query) => $query->where('id', '!=', $excludeId))
+            ->when($excludeId, fn ($query) => $query->where('id', '!=', $excludeId))
             ->published()
             ->where('is_active', true)
             ->orderByDesc('view_count')
