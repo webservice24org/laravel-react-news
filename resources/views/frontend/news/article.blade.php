@@ -10,7 +10,10 @@
 
     @if(($frontendSettings->single_news_show_author_card ?? false) && $news->author)
         <div class="mt-8">
-            <x-frontend.components.author-card :author="$news->author" :show-articles="false" />
+            @include('frontend.components.author-card', [
+                'author' => $news->author,
+                'showArticles' => false,
+            ])
         </div>
     @endif
 </article>
