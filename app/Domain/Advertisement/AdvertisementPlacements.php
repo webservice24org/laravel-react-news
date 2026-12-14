@@ -8,7 +8,7 @@ final class AdvertisementPlacements
     public static function choices(): array
     {
         $choices = [];
-        foreach (['Home Right Sidebar One', 'Single Page Below Article', 'Category Below Grid', 'Category Home Section Footer', 'Global Header Bottom', 'Global Before Footer', 'Global Below Grid', 'Global Sidebar One', 'Global Sidebar Two'] as $name) {
+        foreach (['Home Right Sidebar One', 'Single Page Below Article', 'Below Lead News Grid', 'Category Below Grid', 'Category Home Section Footer', 'Global Header Bottom', 'Global Before Footer', 'Global Below Grid', 'Global Sidebar One', 'Global Sidebar Two'] as $name) {
             $choices[] = ['key' => $name, 'label' => $name, 'layout' => 'legacy', 'available' => true];
         }
         foreach ([
@@ -32,7 +32,7 @@ final class AdvertisementPlacements
 
     public static function accepts(string $name, ?string $previous = null): bool
     {
-        if (! self::isReserved($name)) {
+        if (!self::isReserved($name)) {
             return true;
         }
         foreach (self::choices() as $choice) {

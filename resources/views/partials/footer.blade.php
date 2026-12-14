@@ -1,11 +1,11 @@
 @if(($homepageSettings['show_advertisements'] ?? true))
-<div class="mx-auto max-w-7xl mt-2 px-4">
-    @include('frontend.components.advertisement', [
-        'ad' => $ads['footer'] ?? null
-    ])
-</div>
+    <div class="mx-auto max-w-7xl mt-2 px-4">
+        @include('frontend.components.advertisement', [
+            'ad' => $ads['footer'] ?? null
+        ])
+    </div>
 @endif
-<footer class="mt-16 bg-[#383838] text-gray-300">
+<footer class="mt-16 bg-[#b80000] text-gray-300">
 
     {{-- Top Footer --}}
     <div class="mx-auto max-w-7xl px-4 py-14">

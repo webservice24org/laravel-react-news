@@ -321,3 +321,15 @@
 .homepage-video-slider .swiper-pagination-bullet-active{
     background:#dc2626;
 }
+
+.article-details h2 {
+    font-size: 22px;
+    font-weight: bold;
+    padding: 8px 0;
+}
+
+.article-details h3 {
+    font-size: 19px;
+    font-weight: bold;
+    padding: 8px 0;
+}

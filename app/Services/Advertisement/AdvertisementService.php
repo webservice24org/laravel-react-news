@@ -101,6 +101,7 @@ class AdvertisementService
             'header' => 'header',
             'global_header_bottom' => 'Global Header Bottom',
             'single_news_below_article' => 'Single Page Below Article',
+            'below_lead_news_grid' => 'Below Lead News Grid',
             'sidebar_top' => 'Home Right Sidebar One',
             'global_sidebar_one' => 'Global Sidebar One',
             'global_sidebar_two' => 'Global Sidebar Two',
