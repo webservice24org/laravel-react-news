@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\DistrictController;
 use App\Http\Controllers\Admin\DivisionController;
 use App\Http\Controllers\Admin\FallbackImageController;
 use App\Http\Controllers\Admin\FrontendSettingController;
+use App\Http\Controllers\Admin\SingleNewsSettingsController;
 use App\Http\Controllers\Admin\HeaderDesignController;
 use App\Http\Controllers\Admin\HomepageActivationController;
 use App\Http\Controllers\Admin\HomepageDesignController;
@@ -248,6 +249,9 @@ Route::middleware(['auth'])->group(function () {
         Route::get('frontend-settings', [FrontendSettingController::class, 'edit'])->name('frontend-settings.edit');
 
         Route::post('frontend-settings', [FrontendSettingController::class, 'update'])->name('frontend-settings.update');
+
+        Route::get('single-news-settings', [SingleNewsSettingsController::class, 'edit'])->name('single-news-settings.edit');
+        Route::post('single-news-settings', [SingleNewsSettingsController::class, 'update'])->name('single-news-settings.update');
 
         Route::get('homepage-designs/{layout}/preview', HomepagePreviewController::class)
             ->name('homepage-designs.preview');

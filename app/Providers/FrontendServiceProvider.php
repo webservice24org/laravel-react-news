@@ -156,6 +156,13 @@ class FrontendServiceProvider extends ServiceProvider
                             'next_news_text',
                             'yt_widget_title',
                             'fb_widget_title',
+                            'single_news_layout',
+                            'single_news_show_meta_below_header',
+                            'single_news_show_breadcrumb',
+                            'single_news_show_previous_next',
+                            'single_news_show_related_news',
+                            'single_news_show_author_card',
+                            'single_news_show_guest_comments',
                         )->first()
                     ),
 
