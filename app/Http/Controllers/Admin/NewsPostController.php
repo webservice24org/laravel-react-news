@@ -824,6 +824,19 @@ class NewsPostController extends Controller
 
     private function downloadTemplateForCurrentDomain(NewsPost $newsPost): SocialCardTemplate
     {
+        $configuredSlug = trim((string) config('social-cards.download_template_slug'));
+
+        if ($configuredSlug !== '') {
+            $configuredTemplate = SocialCardTemplate::query()
+                ->where('slug', $configuredSlug)
+                ->where('status', true)
+                ->first();
+
+            if ($configuredTemplate instanceof SocialCardTemplate) {
+                return $configuredTemplate;
+            }
+        }
+
         $host = Str::replaceStart('www.', '', Str::lower(request()->getHost()));
         $domain = Str::before($host, '.');
 
@@ -835,6 +848,21 @@ class NewsPostController extends Controller
 
             if ($domainTemplate instanceof SocialCardTemplate) {
                 return $domainTemplate;
+            }
+        }
+
+        if (in_array($host, ['localhost', '127.0.0.1', '::1'], true)) {
+            $localSlug = trim((string) config('social-cards.local_template_slug'));
+
+            if ($localSlug !== '') {
+                $localTemplate = SocialCardTemplate::query()
+                    ->where('slug', $localSlug)
+                    ->where('status', true)
+                    ->first();
+
+                if ($localTemplate instanceof SocialCardTemplate) {
+                    return $localTemplate;
+                }
             }
         }
 
