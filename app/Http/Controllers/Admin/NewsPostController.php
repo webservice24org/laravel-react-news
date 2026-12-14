@@ -718,12 +718,12 @@ class NewsPostController extends Controller
 
     public function downloadSocialCard(NewsPost $newsPost)
     {
-        $newsPost->loadMissing(['categories:id,name']);
+        $newsPost->loadMissing([
+            'categories:id,name',
+            'socialCardTemplate',
+        ]);
 
-        $template = SocialCardTemplate::query()
-            ->where('slug', 'bazarzatkaran-news-card')
-            ->where('status', true)
-            ->firstOrFail();
+        $template = $this->downloadTemplateForCurrentDomain($newsPost);
 
         $publishedAt = '';
         if ($newsPost->published_at) {
@@ -820,5 +820,51 @@ class NewsPostController extends Controller
                 ],
             ]
         );
+    }
+
+    private function downloadTemplateForCurrentDomain(NewsPost $newsPost): SocialCardTemplate
+    {
+        $host = Str::replaceStart('www.', '', Str::lower(request()->getHost()));
+        $domain = Str::before($host, '.');
+
+        if ($domain !== '') {
+            $domainTemplate = SocialCardTemplate::query()
+                ->where('slug', $domain.'-news-card')
+                ->where('status', true)
+                ->first();
+
+            if ($domainTemplate instanceof SocialCardTemplate) {
+                return $domainTemplate;
+            }
+        }
+
+        $assignedTemplate = $newsPost->socialCardTemplate;
+        if ($assignedTemplate instanceof SocialCardTemplate && $assignedTemplate->status) {
+            return $assignedTemplate;
+        }
+
+        $defaultTemplate = SocialCardTemplate::query()
+            ->where('status', true)
+            ->where('is_default', true)
+            ->first();
+
+        if ($defaultTemplate instanceof SocialCardTemplate) {
+            return $defaultTemplate;
+        }
+
+        $activeTemplates = SocialCardTemplate::query()
+            ->where('status', true)
+            ->orderByDesc('id')
+            ->limit(2)
+            ->get();
+
+        $singleActiveTemplate = $activeTemplates->first();
+        abort_unless(
+            $activeTemplates->count() === 1 && $singleActiveTemplate instanceof SocialCardTemplate,
+            404,
+            'No active social card template is configured for this website.'
+        );
+
+        return $singleActiveTemplate;
     }
 }
