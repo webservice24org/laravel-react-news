@@ -42,6 +42,7 @@
 
             <aside class="col-span-12 lg:col-span-3">
                 <div class="sticky top-24 space-y-6">
+                    @include('frontend.components.monthly-edition-calendar')
                     @include('frontend.components.date-archive')
                     @include('frontend.sidebar.latest-news')
                     @include('frontend.sidebar.most-viewed')
