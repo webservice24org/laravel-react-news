@@ -134,6 +134,7 @@ return [
         'admin.menus.' => 'frontend.manage',
         'admin.logos.' => 'frontend.manage',
         'admin.frontend-settings.' => 'frontend.manage',
+        'admin.single-news-settings.' => 'frontend.manage',
         'admin.fallback-image.' => 'frontend.manage',
 
         'admin.magazine-editions.' => 'magazine.manage',

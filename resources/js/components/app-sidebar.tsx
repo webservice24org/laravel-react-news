@@ -250,6 +250,13 @@ const mainNavItems: SidebarNavItem[] = [
         routeName: "admin.frontend-settings.*",
       },
       {
+        title: "Single News Settings",
+        permission: 'frontend.manage',
+        icon: BookText,
+        href: route("admin.single-news-settings.edit"),
+        routeName: "admin.single-news-settings.*",
+      },
+      {
           title: "Header Designs",
       permission: 'frontend.manage',
           href: route("admin.header-designs.index"),

@@ -27,6 +27,7 @@ use App\Http\Controllers\Admin\OfficeInfoController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\RolePermissionController;
 use App\Http\Controllers\Admin\SeoSettingController;
+use App\Http\Controllers\Admin\SingleNewsSettingsController;
 use App\Http\Controllers\Admin\SocialCardTemplateController;
 use App\Http\Controllers\Admin\SocialConnectionController;
 use App\Http\Controllers\Admin\SubCategoryController;
@@ -248,6 +249,9 @@ Route::middleware(['auth'])->group(function () {
         Route::get('frontend-settings', [FrontendSettingController::class, 'edit'])->name('frontend-settings.edit');
 
         Route::post('frontend-settings', [FrontendSettingController::class, 'update'])->name('frontend-settings.update');
+
+        Route::get('single-news-settings', [SingleNewsSettingsController::class, 'edit'])->name('single-news-settings.edit');
+        Route::post('single-news-settings', [SingleNewsSettingsController::class, 'update'])->name('single-news-settings.update');
 
         Route::get('homepage-designs/{layout}/preview', HomepagePreviewController::class)
             ->name('homepage-designs.preview');
