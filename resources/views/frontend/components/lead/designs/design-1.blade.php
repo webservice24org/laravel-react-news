@@ -12,11 +12,13 @@
                     'news' => $leadNews->slice(1)
                 ])
 
-                <div class="mt-10">
-                    @include('frontend.components.advertisement', [
-                        'ad' => $ads['below_lead_news_grid']
-                    ])
-                </div>
+                @if(($homepageSettings['show_advertisements'] ?? true) && ($ads['below_lead_news_grid'] ?? null))
+                    <div class="mt-10">
+                        @include('frontend.components.advertisement', [
+                            'ad' => $ads['below_lead_news_grid']
+                        ])
+                    </div>
+                @endif
 
             </div>
 
