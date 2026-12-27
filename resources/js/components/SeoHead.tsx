@@ -327,7 +327,7 @@ export default function SeoHead({
 
             <meta
                 property="og:site_name"
-                content={seo?.site_name || "BazarZatkaran"}
+                content={seo?.site_name || "The Hill Express"}
             />
 
             <meta

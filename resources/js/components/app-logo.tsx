@@ -7,7 +7,7 @@ export default function AppLogo() {
         seo?: { site_name?: string | null } | null;
         name?: string | null;
     };
-    const siteName = seo?.site_name?.trim() || name?.trim() || 'Bazarzatkaran';
+    const siteName = seo?.site_name?.trim() || name?.trim() || 'The Hill Express';
     const dashboardLogo = logos?.dashboard;
     
     return (

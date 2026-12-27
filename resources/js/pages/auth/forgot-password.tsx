@@ -24,7 +24,7 @@ interface ForgotPasswordSharedData extends SharedData {
 export default function ForgotPassword({ status }: { status?: string }) {
     const { logos, name, seo } = usePage<ForgotPasswordSharedData>().props;
     const loginLogo = logos?.login;
-    const siteName = seo?.site_name?.trim() || name?.trim() || 'Bazarzatkaran';
+    const siteName = seo?.site_name?.trim() || name?.trim() || 'The Hill Express';
 
     return (
         <main className="login-page">

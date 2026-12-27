@@ -17,7 +17,7 @@
                     </time>
 
                     <p class="mt-1 text-xs text-gray-500">
-                        ঢাকা, বাংলাদেশ
+                        বাংলাদেশ
                     </p>
                 </div>
 
@@ -40,12 +40,6 @@
 
                 {{-- Right: English, social links and search --}}
                 <div class="flex min-w-0 items-center justify-end gap-2 sm:gap-4">
-
-                    {{-- English button: visible on mobile and desktop --}}
-                    <a href="https://thenationalpost.net" target="_blank" rel="noopener noreferrer"
-                        class="inline-flex shrink-0 items-center justify-center rounded-md bg-red-600 px-2.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:px-5 sm:text-sm">
-                        বাংলা
-                    </a>
 
                     {{-- Social links: desktop only --}}
                     <div class="hidden lg:block">
@@ -93,7 +87,7 @@
                 <button type="button" @click="mobileOpen = !mobileOpen" :aria-expanded="mobileOpen.toString()"
                     aria-controls="design-two-mobile-menu"
                     :aria-label="mobileOpen ? 'Close navigation' : 'Open navigation'"
-                    class="shrink-0 border-r border-red-500 p-2 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                    class="shrink-0 border-r border-red-500 p-2 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                     <svg x-show="!mobileOpen" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2"
                         viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -105,7 +99,7 @@
                     </svg>
                 </button>
 
-                <div class="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <div class="min-w-0 flex-1 overflow-x-auto [scrollbar-none] [&::-webkit-scrollbar]:hidden">
                     <ul class="flex items-center gap-1 whitespace-nowrap">
                         <li>
                             <a href="{{ route('home') }}" aria-label="Home" class="inline-flex px-3 py-2 text-white">

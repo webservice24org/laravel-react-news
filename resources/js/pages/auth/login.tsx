@@ -35,7 +35,7 @@ export default function Login({
 }: LoginProps) {
     const { logos, name, seo } = usePage<LoginSharedData>().props;
     const loginLogo = logos?.login;
-    const siteName = seo?.site_name?.trim() || name?.trim() || 'Bazarzatkaran';
+    const siteName = seo?.site_name?.trim() || name?.trim() || 'The Hill Express';
 
     return (
         <main className="login-page">
